@@ -297,9 +297,13 @@ const Q=[
   parts:[['donde','Dónde',['Desde casa, con el ordenador o el móvil','Al aire libre o sobre el terreno','Las dos cosas']],['quien','Con quién',['Por mi cuenta','En grupo','Las dos cosas']],['ritmo','Con qué ritmo',['En actividades puntuales (bioblitz, eventos…)','De forma continuada','Las dos cosas']]]},
  {id:'stack',sec:'proy',type:'chips',search:1,title:'¿Qué herramientas usas?',help:'Marca las que usas con frecuencia. Si falta alguna, escríbela y pulsa Enter.',past:{title:'¿Qué herramientas usabas?',help:'Marca las que usabas con frecuencia. Si falta alguna, escríbela y pulsa Enter.'},ph:'Buscar o añadir una herramienta…',
   groups:[['Plataformas',['iNaturalist','Zooniverse','eBird','SciStarter','CitSci.org','Epicollect','KoboToolbox','ODK','Observation.org','Natusfera']],
-          ['Datos y análisis',['Excel u hojas de cálculo','Google Forms','R','Python','QGIS','Asistentes de IA']],
+          ['Datos y análisis',['Excel u hojas de cálculo','Google Forms','R','Python','QGIS']],
           ['Sensores y hardware',['Arduino','Raspberry Pi','Sensor.Community','Drones']],
           ['Comunicación',['WhatsApp','Telegram','Email o newsletter','Discord','Redes sociales']]]},
+ {id:'ia',sec:'proy',type:'single',title:'¿Usas inteligencia artificial en tu actividad de ciencia ciudadana?',help:'Por ejemplo, asistentes como ChatGPT, el reconocimiento automático de especies o el análisis automático de imágenes y datos.',past:{title:'¿Usabas inteligencia artificial en tu actividad de ciencia ciudadana?',help:'Por ejemplo, asistentes como ChatGPT, el reconocimiento automático de especies o el análisis automático de imágenes y datos.'},
+  opts:[['No, nunca'],['Alguna vez'],['Cada semana'],['A diario'],['No lo sé']],...SAMPLE(0,[34,29,21,9,7])},
+ {id:'iapara',sec:'proy',type:'chips',show:a=>/^(Alguna|Cada|A diario)/.test(a.ia||''),sample:[['Identificar especies u objetos',58],['Buscar información o aprender',37],['Escribir, traducir o comunicar',33],['Analizar datos',24],['Programar',12],['Diseñar proyectos o materiales',10]],title:'¿Para qué usas la IA en tu actividad de ciencia ciudadana?',help:'Elige todas las que quieras.',past:{title:'¿Para qué la usabas en tu actividad de ciencia ciudadana?',help:'Elige todas las que quieras.'},
+  groups:[['',['Identificar especies u objetos','Analizar datos','Programar','Escribir, traducir o comunicar','Buscar información o aprender','Diseñar proyectos o materiales','Otro']]]},
  /* Motivaciones */
  {id:'motivos',sec:'motiv',type:'chips',title:'¿Qué te motiva a hacer ciencia ciudadana?',help:'Elige todas las que encajen contigo.',
   groups:[['',['Contribuir a la ciencia','Proteger la naturaleza y el medio ambiente','Aprender cosas nuevas','Curiosidad y diversión','Conocer gente y sentirme parte de una comunidad','Mejorar mi barrio o mi entorno','Influir en decisiones públicas','Estar al aire libre','Crecer profesionalmente','Es mi trabajo','Que se reconozca mi aportación']]]},
@@ -396,7 +400,7 @@ function consent(){
   <p class="help">Lo esencial sobre tu participación. Son dos minutos de lectura.</p>
   <ul class="info">
    <li><b>Quién la organiza y para qué</b><p>${TODO('Entidad responsable')} estudia cómo se vive la ciencia ciudadana en el mundo, sobre todo qué motiva a la gente y por qué abandona. Financiación: ${TODO('fuente de financiación')}.</p></li>
-   <li><b>Qué te pedimos</b><p>Unos 7 minutos y hasta 27 preguntas. Participar es voluntario: puedes saltar cualquier pregunta y dejar la encuesta cuando quieras.</p></li>
+   <li><b>Qué te pedimos</b><p>Unos 8 minutos y hasta 29 preguntas. Participar es voluntario: puedes saltar cualquier pregunta y dejar la encuesta cuando quieras.</p></li>
    <li><b>Qué datos recogemos</b><p>No pedimos tu nombre ni tu email, y no guardamos tu IP. Algunas respuestas juntas (país, papel, edad, sueldo en franjas) podrían llegar a señalar a una persona, así que las tratamos como datos personales y las protegemos.</p></li>
    <li><b>Qué haremos con ellos</b><p>Análisis estadístico y un informe público. Publicaremos los datos en abierto solo tras anonimizarlos: agrupando países con pocas respuestas, quitando combinaciones poco frecuentes y revisando a mano las respuestas abiertas. Nunca se publicará una respuesta individual identificable.</p></li>
    <li><b>Dónde y cuánto tiempo</b><p>En servidores de ${TODO('ubicación, p. ej. la Unión Europea')}, con acceso solo para el equipo investigador, durante ${TODO('plazo de conservación')}.</p></li>
@@ -603,7 +607,7 @@ function rank(q,b){
   draw();setOk('OK',true);hint.innerHTML='Arrastra <kbd>⠿</kbd> o usa las flechas';
 }
 
-const RT={rol:'Papel principal',anios:'Años en ciencia ciudadana',formacion:'Formación',nproy:'Proyectos activos',temas:'Temas más frecuentes',motivo1:'Motivación principal',empezar:'Cómo empezó la gente',fases:'Fases en las que participan',valorado:'Qué les gustaría recibir',retorno:'¿Saben qué pasó con sus datos?',publica:'¿Han firmado una publicación revisada?',dejado:'¿Han dejado algún proyecto?',porque:'Por qué lo dejaron',frena:'Qué les haría dejarlo hoy',futuro:'¿Seguirán dentro de 5 años?',horas:'Tiempo que le dedican',pago:'¿Cobran por ello?',sueldo:'Sueldo bruto anual',ingresos:'Ingresos anuales del hogar',justo:'¿Les parece justo lo que cobran?',feliz:'Felicidad con la ciencia ciudadana'};
+const RT={rol:'Papel principal',anios:'Años en ciencia ciudadana',formacion:'Formación',nproy:'Proyectos activos',temas:'Temas más frecuentes',motivo1:'Motivación principal',empezar:'Cómo empezó la gente',fases:'Fases en las que participan',ia:'¿Usan inteligencia artificial?',iapara:'Para qué usan la IA',valorado:'Qué les gustaría recibir',retorno:'¿Saben qué pasó con sus datos?',publica:'¿Han firmado una publicación revisada?',dejado:'¿Han dejado algún proyecto?',porque:'Por qué lo dejaron',frena:'Qué les haría dejarlo hoy',futuro:'¿Seguirán dentro de 5 años?',horas:'Tiempo que le dedican',pago:'¿Cobran por ello?',sueldo:'Sueldo bruto anual',ingresos:'Ingresos anuales del hogar',justo:'¿Les parece justo lo que cobran?',feliz:'Felicidad con la ciencia ciudadana'};
 const low=x=>x.charAt(0).toLowerCase()+x.slice(1);
 /* Tamaño mínimo de grupo: en la versión real, una comparativa con menos respuestas que esto se sustituye por la de la región o la global (30 para sueldo por país). */
 const MIN_N=10,MIN_N_SUELDO=30;

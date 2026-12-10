@@ -2,7 +2,7 @@
 
 **Foco principal:** motivaciones y abandono.
 **Público:** cualquier persona que haga **o haya hecho** ciencia ciudadana (coordinación, investigación, voluntariado, tecnología…). Quien ya lo dejó ve las preguntas en pasado.
-**Duración:** 22–27 preguntas según los saltos · ≈ 7 min.
+**Duración:** 23–29 preguntas según los saltos · ≈ 7–8 min.
 **Anónima:** sin nombre, email ni IP. Las preguntas sensibles tienen "Prefiero no decirlo".
 
 ## Titulares que debe permitir
@@ -38,7 +38,9 @@ Cruces estrella: **motivación × abandono**, **retorno de resultados × intenci
 | temas | ¿Sobre qué temas son tus proyectos? | Varias + buscador + añadir | Biología y ecología · Medio ambiente: aire, agua, ruido, residuos · Ciencias de la Tierra y clima · Agricultura, alimentación y veterinaria · Medicina y salud · Psicología y ciencias cognitivas · Astronomía y física · Química · Matemáticas y estadística · Ingeniería y tecnología · Informática y datos · Sociedad, economía y derecho · Lengua, comunicación y cultura · Arte, historia, filosofía y religión | Versión reducida de PPSR Core (ver abajo) |
 | fases | ¿En qué fases de los proyectos participas? | Varias + comparativa | Elegir la pregunta de investigación · Diseñar el método · Recoger datos · Analizar los datos · Interpretar los resultados · Comunicar los resultados | Permite clasificar en contributivo / colaborativo / cocreado |
 | modo | ¿Cómo te gusta participar? (tres en una pantalla) | Una por grupo, opcional | Dónde: Desde casa, con el ordenador o el móvil · Al aire libre o sobre el terreno · Las dos cosas. Con quién: Por mi cuenta · En grupo · Las dos cosas. Con qué ritmo: En actividades puntuales (bioblitz, eventos…) · De forma continuada · Las dos cosas | Solo si participa como voluntario/a (papel principal u otro papel) |
-| stack | ¿Qué herramientas usas? | Varias + buscador + añadir | Plataformas, datos y análisis (incluye IA), sensores, comunicación | En el análisis, Natusfera se unifica con iNaturalist |
+| stack | ¿Qué herramientas usas? | Varias + buscador + añadir | Plataformas, datos y análisis, sensores, comunicación | En el análisis, Natusfera se unifica con iNaturalist. La IA se pregunta aparte |
+| ia | ¿Usas inteligencia artificial en tu actividad de ciencia ciudadana? | Una + comparativa | No, nunca · Alguna vez · Cada semana · A diario · No lo sé | Frecuencia en lugar de horas: las horas de IA son difíciles de estimar (mucha va integrada en las apps) |
+| iapara | ¿Para qué usas la IA en tu actividad de ciencia ciudadana? | Varias + comparativa | Identificar especies u objetos · Analizar datos · Programar · Escribir, traducir o comunicar · Buscar información o aprender · Diseñar proyectos o materiales · Otro | Solo si usa IA |
 
 **Temas (PPSR Core).** Las 14 opciones agrupan las 18 áreas del vocabulario `projectScienceType` de PPSR Core (v2020.0): Biological Sciences → Biología y ecología; Environmental Sciences → Medio ambiente; Earth Sciences → Tierra y clima; Agricultural and Veterinary → Agricultura…; Medical and Health → Medicina y salud; Psychology and Cognitive → Psicología…; Physical Sciences (incluye astronomía) → Astronomía y física; Chemical → Química; Mathematical + Statistics → Matemáticas y estadística; Engineering + Technology → Ingeniería y tecnología; Information and Computing → Informática y datos; Studies in Human Society + Law → Sociedad, economía y derecho; Language, Communication and Culture → Lengua…; Art Theory + Philosophy and Religious Studies → Arte, historia, filosofía y religión. Así los datos se pueden cruzar con los catálogos de proyectos que usan PPSR Core.
 
@@ -103,7 +105,7 @@ Con «Prefiero no decirlo» en *pago* no se pregunta ni sueldo ni ingresos.
 - **Años de experiencia**: franjas sin solapes (10–20, 20–30, más de 30).
 - **Perfil**: se añaden situación laboral y entorno urbano/rural en la misma pantalla.
 - **Temas**: lista reducida de PPSR Core, con buscador para añadir los que falten.
-- **Nuevas**: *fases* del proyecto, *modo* de participar (solo voluntariado) y *publica* (publicación revisada por pares).
+- **Nuevas**: *fases* del proyecto, *modo* de participar (solo voluntariado), uso de *IA* y para qué, y *publica* (publicación revisada por pares).
 - **valorado**: ahora solo pregunta qué le gustaría recibir; antes mezclaba lo que tiene con lo que querría.
 - **Horas**: franjas en lugar del deslizador semanal, que no servía para el voluntariado esporádico.
 - **Sueldo**: el sueldo total para profesionales, lo recibido por becas o contratos para la opción 3 e ingresos del hogar para el voluntariado.
