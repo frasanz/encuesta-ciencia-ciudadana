@@ -1,21 +1,21 @@
-# Encuesta mundial de ciencia ciudadana — Cuestionario v3
+# Encuesta mundial de ciencia ciudadana — Cuestionario v4
 
 **Foco principal:** motivaciones y abandono.
-**Público:** cualquier persona que haga ciencia ciudadana (coordinación, investigación, voluntariado, tecnología…).
-**Duración:** 22–25 preguntas según los saltos · ≈ 6 min.
+**Público:** cualquier persona que haga **o haya hecho** ciencia ciudadana (coordinación, investigación, voluntariado, tecnología…). Quien ya lo dejó ve las preguntas en pasado.
+**Duración:** 22–27 preguntas según los saltos · ≈ 7 min.
 **Anónima:** sin nombre, email ni IP. Las preguntas sensibles tienen "Prefiero no decirlo".
 
 ## Titulares que debe permitir
 
 | # | Titular | Preguntas clave |
 |---|---|---|
-| T1 | Qué mueve a la gente | motivos, motivo1, empezar, valorado |
+| T1 | Qué mueve a la gente | motivos, motivo1, empezar, valorado, modo |
 | T2 | Por qué se va la gente (y qué la retiene) | dejado, porque, frena, futuro, retorno |
-| T3 | Quién hace ciencia ciudadana | rol, otrosroles, anios, pais, formacion, perfil |
-| T4 | Condiciones: tiempo y dinero | horas, pago, sueldo, justo |
+| T3 | Quién hace ciencia ciudadana | rol, otrosroles, anios, pais, formacion, perfil, fases, publica |
+| T4 | Condiciones y perfil socioeconómico | horas, pago, sueldo, ingresos, justo, perfil (situación laboral, entorno) |
 | T5 | El ánimo del sector | feliz, cambiar |
 
-Cruces estrella: **motivación × abandono**, **retorno de resultados × intención de seguir**, **años de experiencia × felicidad**, **cobra/no cobra × motivos para dejarlo**.
+Cruces estrella: **motivación × abandono**, **retorno de resultados × intención de seguir**, **años de experiencia × felicidad**, **cobra/no cobra × motivos para dejarlo**, **fases en las que participa (contributivo / colaborativo / cocreado) × motivación y abandono**.
 
 ---
 
@@ -23,20 +23,26 @@ Cruces estrella: **motivación × abandono**, **retorno de resultados × intenci
 
 | id | Pregunta | Tipo | Opciones | Lógica |
 |---|---|---|---|---|
-| rol | ¿Cuál es tu papel principal en la ciencia ciudadana? | Una | Coordino proyectos · Investigo · Participo como voluntario/a · Tecnología y desarrollo · Educación y divulgación · Gestión pública o financiación · Otro | |
+| rol | ¿Cuál es tu papel principal en la ciencia ciudadana? | Una | Coordino proyectos · Investigo · Participo como voluntario/a · Tecnología y desarrollo · Educación y divulgación · Gestión pública o financiación · Otro | Si ya no participa, el que tenía |
 | otrosroles | ¿Tienes otros papeles en ciencia ciudadana? | Varias | Los mismos roles menos el principal · Otro · Ninguno, solo el principal (excluyente) | Se adapta al rol principal |
-| anios | ¿Desde cuándo haces ciencia ciudadana? | Una + comparativa | Menos de 1 año · 1–3 · 3–5 · 5–10 · Más de 10 | |
-| pais | ¿Desde dónde participas? | Mapa + buscador | Lista de países | Define la moneda y las franjas de sueldo |
+| anios | ¿Cuánto tiempo llevas haciendo ciencia ciudadana? | Una + comparativa | Menos de 1 año · 1–3 · 3–5 · 5–10 · 10–20 · 20–30 · Más de 30 | Si lo dejó, cuánto tiempo estuvo |
+| pais | ¿Desde dónde participas? | Mapa + buscador | Lista de países | Define la moneda y las franjas de sueldo e ingresos |
 | formacion | ¿Cuál es tu formación principal? | Una | Ciencias naturales · Ciencias de la salud · Ingeniería y tecnología · Ciencias sociales · Humanidades y artes · Educación · Sin formación científica formal · Otra | |
-| perfil | Edad y género (misma pantalla) | Una por grupo, opcional | Edad: 18–24 · 25–34 · 35–44 · 45–54 · 55–64 · 65+ · Prefiero no decirlo. Género: Mujer · Hombre · No binario · Otro · Prefiero no decirlo | |
+| perfil | Edad, género, situación laboral y entorno (misma pantalla) | Una por grupo, opcional | Edad: 18–24 · 25–34 · 35–44 · 45–54 · 55–64 · 65+ · Prefiero no decirlo. Género: Mujer · Hombre · No binario · Otro · Prefiero no decirlo. Situación laboral: Trabajo · Estudio · Jubilado/a · En paro · Otra · Prefiero no decirlo. Dónde vives: Ciudad grande · Ciudad mediana o pequeña · Pueblo o zona rural · Prefiero no decirlo | |
 
 ## 2. Tus proyectos
 
 | id | Pregunta | Tipo | Opciones | Lógica |
 |---|---|---|---|---|
-| nproy | ¿En cuántos proyectos participas ahora mismo? | Una + comparativa | Uno · 2–3 · 4–10 · Más de 10 · Ahora mismo en ninguno | |
-| temas | ¿Sobre qué temas son tus proyectos? | Varias | Biodiversidad · Clima · Calidad del aire · Agua · Salud · Astronomía · Humanidades e historia · Ciencias sociales · Urbanismo · Agricultura y alimentación · Ruido · Residuos y plásticos · Genética · Matemáticas | |
-| stack | ¿Qué herramientas usas? | Varias + buscador + añadir | Plataformas, datos y análisis (incluye IA), sensores, comunicación | |
+| nproy | ¿En cuántos proyectos participas ahora mismo? | Una + comparativa | Uno · 2–3 · 4–10 · Más de 10 · Ahora mismo en ninguno | «Ninguno» activa el modo pasado (ver abajo) |
+| temas | ¿Sobre qué temas son tus proyectos? | Varias + buscador + añadir | Biología y ecología · Medio ambiente: aire, agua, ruido, residuos · Ciencias de la Tierra y clima · Agricultura, alimentación y veterinaria · Medicina y salud · Psicología y ciencias cognitivas · Astronomía y física · Química · Matemáticas y estadística · Ingeniería y tecnología · Informática y datos · Sociedad, economía y derecho · Lengua, comunicación y cultura · Arte, historia, filosofía y religión | Versión reducida de PPSR Core (ver abajo) |
+| fases | ¿En qué fases de los proyectos participas? | Varias + comparativa | Elegir la pregunta de investigación · Diseñar el método · Recoger datos · Analizar los datos · Interpretar los resultados · Comunicar los resultados | Permite clasificar en contributivo / colaborativo / cocreado |
+| modo | ¿Cómo te gusta participar? (tres en una pantalla) | Una por grupo, opcional | Dónde: Desde casa, con el ordenador o el móvil · Al aire libre o sobre el terreno · Las dos cosas. Con quién: Por mi cuenta · En grupo · Las dos cosas. Con qué ritmo: En actividades puntuales (bioblitz, eventos…) · De forma continuada · Las dos cosas | Solo si participa como voluntario/a (papel principal u otro papel) |
+| stack | ¿Qué herramientas usas? | Varias + buscador + añadir | Plataformas, datos y análisis (incluye IA), sensores, comunicación | En el análisis, Natusfera se unifica con iNaturalist |
+
+**Temas (PPSR Core).** Las 14 opciones agrupan las 18 áreas del vocabulario `projectScienceType` de PPSR Core (v2020.0): Biological Sciences → Biología y ecología; Environmental Sciences → Medio ambiente; Earth Sciences → Tierra y clima; Agricultural and Veterinary → Agricultura…; Medical and Health → Medicina y salud; Psychology and Cognitive → Psicología…; Physical Sciences (incluye astronomía) → Astronomía y física; Chemical → Química; Mathematical + Statistics → Matemáticas y estadística; Engineering + Technology → Ingeniería y tecnología; Information and Computing → Informática y datos; Studies in Human Society + Law → Sociedad, economía y derecho; Language, Communication and Culture → Lengua…; Art Theory + Philosophy and Religious Studies → Arte, historia, filosofía y religión. Así los datos se pueden cruzar con los catálogos de proyectos que usan PPSR Core.
+
+**Modo pasado.** Si en *nproy* responde «Ahora mismo en ninguno», *temas, fases, modo, stack, retorno, futuro, horas* y *pago* se muestran en pasado, y *frena* («¿Qué te haría dejarlo hoy?») no aparece.
 
 ## 3. Motivaciones
 
@@ -45,8 +51,9 @@ Cruces estrella: **motivación × abandono**, **retorno de resultados × intenci
 | motivos | ¿Qué te motiva a hacer ciencia ciudadana? | Varias | Contribuir a la ciencia · Proteger la naturaleza · Aprender · Curiosidad y diversión · Comunidad · Mejorar mi entorno · Influir en decisiones públicas · Aire libre · Crecer profesionalmente · Es mi trabajo · Reconocimiento | |
 | motivo1 | Y si tuvieras que quedarte con una sola… | Una + comparativa | Las marcadas en *motivos* | Solo si marcó 2 o más |
 | empezar | ¿Cómo empezaste? | Una + comparativa | Me lo propuso alguien · Universidad o trabajo · Redes o medios · Evento o taller · Por mi cuenta · Colegio o hijos/as · Otro | |
-| valorado | ¿Qué te hace sentir que tu aportación vale la pena? | Varias | Ver resultados · Que me den las gracias · Aparecer en publicaciones · Formación · Encuentros presenciales · Reconocimiento formal · Ver cambios en mi entorno · Uso en decisiones públicas · Nada en especial | |
+| valorado | ¿Qué te gustaría recibir a cambio de tu aportación? | Varias | Ver resultados · Que me den las gracias · Aparecer en publicaciones · Formación · Encuentros presenciales · Reconocimiento formal · Ver cambios en mi entorno · Uso en decisiones públicas · Nada en especial | |
 | retorno | ¿Sabes qué ha pasado con los datos o el trabajo que has aportado? | Una + comparativa | Sí, resultados concretos · Algo, por encima · No, nunca · No aplica | |
+| publica | ¿Has firmado alguna vez una publicación científica con revisión por pares surgida de un proyecto de ciencia ciudadana? | Una + comparativa | Sí, una · Sí, varias · No, pero aparezco en los agradecimientos o en un nombre colectivo · No · No lo sé | |
 
 ## 4. Seguir o dejarlo
 
@@ -55,7 +62,7 @@ Cruces estrella: **motivación × abandono**, **retorno de resultados × intenci
 | dejado | ¿Has dejado alguna vez un proyecto? | Una + comparativa | Sí, más de uno · Sí, uno · No, nunca | |
 | porque | ¿Por qué lo dejaste? | Varias | Falta de tiempo · El proyecto terminó · No sabía para qué servían mis datos · Falta de reconocimiento · Problemas con la tecnología · Mala comunicación · Fin de la financiación · No me sentía parte del grupo · Cansancio · Cambié de intereses · Me mudé | Solo si *dejado* = Sí |
 | frena | ¿Qué te haría dejarlo hoy? | Varias | Mismas causas en futuro + "Nada, no pienso dejarlo" | |
-| futuro | ¿Seguirás dentro de 5 años? | Una + comparativa | Seguro que sí · Probablemente sí · No lo sé · Probablemente no · Seguro que no | |
+| futuro | ¿Seguirás dentro de 5 años? (en modo pasado: ¿Harás…?) | Una + comparativa | Seguro que sí · Probablemente sí · No lo sé · Probablemente no · Seguro que no | |
 
 *porque* (lo que pasó) y *frena* (lo que podría pasar) usan casi las mismas opciones a propósito, para poder comparar el abandono real con el abandono que la gente teme.
 
@@ -63,10 +70,13 @@ Cruces estrella: **motivación × abandono**, **retorno de resultados × intenci
 
 | id | Pregunta | Tipo | Opciones | Lógica |
 |---|---|---|---|---|
-| horas | ¿Cuántas horas a la semana le dedicas? | Deslizador 0–50 + comparativa | | |
-| pago | ¿Cobras por tu trabajo en ciencia ciudadana? | Una + comparativa | Sí, a tiempo completo · Sí, parte de mi trabajo · Becas o contratos puntuales · No, voluntario/a · No, y me cuesta dinero · Prefiero no decirlo | |
-| sueldo | Sueldo bruto anual aproximado | Franjas adaptadas | 7 franjas + Prefiero no decirlo | Solo si cobra |
-| justo | ¿Te parece justo lo que cobras? | Una + comparativa | Sí, totalmente · Más o menos · No mucho · Nada justo · Prefiero no decirlo | Solo si cobra |
+| horas | ¿Cuánto tiempo le dedicas a la ciencia ciudadana? | Una + comparativa | Unas pocas veces al año · Unas horas al mes · Unas horas a la semana · Media jornada · Jornada completa o más | |
+| pago | ¿Cobras por tu trabajo en ciencia ciudadana? | Una + comparativa | 1 Sí, a tiempo completo · 2 Sí, parte de mi trabajo · 3 Becas o contratos puntuales · 4 No, voluntario/a · 5 No, y me cuesta dinero · Prefiero no decirlo | Ayuda: quien cobra y además es voluntario/a fuera del trabajo elige la 2 |
+| sueldo | Opciones 1 y 2: ¿Cuál es tu sueldo bruto anual aproximado? (el total, no solo la parte de ciencia ciudadana). Opción 3: ¿Cuánto recibes al año por ciencia ciudadana? | Franjas adaptadas | 7 franjas + Prefiero no decirlo | Solo si *pago* = 1, 2 o 3 |
+| ingresos | ¿Cuáles son los ingresos anuales de tu hogar, aproximados? | Franjas adaptadas | 7 franjas + Prefiero no decirlo | Solo si *pago* = 4 o 5. Perfil socioeconómico |
+| justo | ¿Te parece justo lo que cobras? | Una + comparativa | Sí, totalmente · Más o menos · No mucho · Nada justo · Prefiero no decirlo | Solo si *pago* = 1, 2 o 3 |
+
+Con «Prefiero no decirlo» en *pago* no se pregunta ni sueldo ni ingresos.
 
 ### Cómo funcionan las franjas de sueldo
 
@@ -74,6 +84,7 @@ Cruces estrella: **motivación × abandono**, **retorno de resultados × intenci
 - Se convierten a la moneda local con el **factor de paridad de poder adquisitivo** del país elegido y se redondean a cifras limpias. Por ejemplo, en España: <6.000 € · 6.000–12.000 € · … · >60.000 €. En México: <100.000 MXN · …
 - Se guarda **el índice de franja**, no la cifra, así que dos respuestas de países distintos son comparables directamente.
 - Si el país no está en la tabla, se muestran en USD. La persona también puede cambiar a USD si lo prefiere.
+- **Ingresos del hogar:** usan las mismas franjas por ahora. Hay que revisar si conviene subirlas, porque suman a varias personas.
 - **Pendiente:** los factores del prototipo son aproximados. Para la versión real hay que usar la tabla completa del Banco Mundial (indicador PA.NUS.PPP), y tratar aparte los países con inflación muy alta (Argentina, Turquía, Nigeria…).
 
 ## 6. Para terminar
@@ -86,7 +97,19 @@ Cruces estrella: **motivación × abandono**, **retorno de resultados × intenci
 
 ---
 
-## Cambios respecto a la versión anterior
+## Cambios en la v4 (comentarios de Maite y Fermín)
+
+- **Público ampliado** a quien *haya hecho* ciencia ciudadana, con modo pasado si ya no participa en ningún proyecto.
+- **Años de experiencia**: franjas sin solapes (10–20, 20–30, más de 30).
+- **Perfil**: se añaden situación laboral y entorno urbano/rural en la misma pantalla.
+- **Temas**: lista reducida de PPSR Core, con buscador para añadir los que falten.
+- **Nuevas**: *fases* del proyecto, *modo* de participar (solo voluntariado) y *publica* (publicación revisada por pares).
+- **valorado**: ahora solo pregunta qué le gustaría recibir; antes mezclaba lo que tiene con lo que querría.
+- **Horas**: franjas en lugar del deslizador semanal, que no servía para el voluntariado esporádico.
+- **Sueldo**: el sueldo total para profesionales, lo recibido por becas o contratos para la opción 3 e ingresos del hogar para el voluntariado.
+- **Retrato en PDF**: botón «Descargar mi retrato en PDF» con la impresión del navegador (sin terceros). El PDF no incluye el código de respuesta.
+
+## Cambios en la v3
 
 - **Nueva sección "Seguir o dejarlo"**: abandono real, por qué, qué lo provocaría y la intención de seguir.
 - **Motivaciones ampliada** con *cómo empezaste*, *qué te hace sentir valorado* y *retorno de resultados*, que sustituye a la vaga "¿tienes impacto?".
