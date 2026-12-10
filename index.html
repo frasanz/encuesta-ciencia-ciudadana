@@ -82,10 +82,8 @@ body.done footer{display:none}
 .ss .si>*{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
 .ss .si>:nth-child(2){animation-delay:.38s}.ss .si>:nth-child(3){animation-delay:.46s}.ss .si>:nth-child(4){animation-delay:.54s}.ss .si>:nth-child(5){animation-delay:.62s}
 .ss .si>:first-child{animation-delay:.3s}
-.ss .fin{margin:0 0 30px;padding:14px 16px;border-radius:14px;background:var(--p);box-shadow:0 0 0 1.5px rgba(255,255,255,.45);max-width:56ch}
-.ss .fin .ft{margin:0;font-size:16px;font-weight:700}
-.ss .fin .fd{margin:8px 0 0;font-size:15px;line-height:1.45;opacity:.95}
-@media (max-height:700px){.ss .fin{margin-bottom:18px}.ss .fin .fd{font-size:14px}.ss h1{font-size:clamp(36px,7vw,64px)}}
+.q .rg .cmp{--acc:var(--c)}
+.dato{margin:22px 0 0;padding:14px 16px;border-left:4px solid var(--acc);border-radius:0 12px 12px 0;background:var(--card);font-size:15px;max-width:70ch}
 @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 .ss .sn{font-size:16px;font-weight:600;opacity:.85;margin:0 0 10px}
 .ss h1{font-size:clamp(44px,8vw,84px);line-height:1;letter-spacing:-.03em;margin:0 0 18px}
@@ -353,12 +351,13 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const vis=()=>Q.filter(q=>!q.show||q.show(S.a));
 let revealed=false,onKey=null;
 
-const steps=()=>{const out=[{type:'consent'}];let last=null;for(const q of vis()){if(q.sec!==last){out.push({type:'sec',sec:q.sec});last=q.sec}out.push(q)}return out};
+const steps=()=>{const out=[{type:'consent'}];let last=null;for(const q of vis()){if(q.sec!==last){if(last)out.push({type:'fb',sec:last});out.push({type:'sec',sec:q.sec});last=q.sec}out.push(q)}return out};
+const isQ=x=>x.type!=='sec'&&x.type!=='consent'&&x.type!=='fb';
 const secKeys=()=>[...new Set(vis().map(q=>q.sec))];
 function setSec(k,label){const o=SEC[k]||{n:'Bienvenida',c:'#2457ff'};document.documentElement.style.setProperty('--acc',o.c);$('#sec').textContent=label||o.n}
 function chrome(){
   const st=steps(),v=vis(),i=S.i,end=i>=st.length;
-  const done=end?v.length:i<0?0:st.slice(0,i).filter(x=>x.type!=='sec'&&x.type!=='consent').length;
+  const done=end?v.length:i<0?0:st.slice(0,i).filter(isQ).length;
   let acc=0;
   $('#prog').innerHTML=secKeys().map(k=>{const n=v.filter(q=>q.sec===k).length,d=Math.max(0,Math.min(n,done-acc));acc+=n;return `<span style="flex:${n}"><i style="width:${d/n*100}%;background:${SEC[k].c}"></i></span>`}).join('');
   const left=v.length-done;
@@ -380,6 +379,7 @@ function render(){
   const q=st[S.i];
   if(q.type==='consent')return consent();
   if(q.type==='sec')return secScreen(q.sec);
+  if(q.type==='fb')return fbScreen(q.sec);
   skip.hidden=false;skip.onclick=()=>{delete S.a[q.id];save();go(1)};
   setSec(q.sec);
   const v=vis(),qi=v.indexOf(q);
@@ -428,9 +428,7 @@ function minorEnd(){
 }
 function secScreen(k){
   setSec(k);const o=SEC[k],ks=secKeys(),j=ks.indexOf(k),n=vis().filter(q=>q.sec===k).length;
-  const prev=ks[j-1],pq=prev?vis().filter(q=>q.sec===prev):[],resp=pq.filter(q=>{const a=S.a[q.id];return a!=null&&a!==''&&!(Array.isArray(a)&&!a.length)}).length;
-  const fin=prev?`<div class="fin" style="--p:${SEC[prev].c}"><p class="ft"><span aria-hidden="true">✓</span> Has completado «${esc(SEC[prev].n)}»${resp===pq.length?' · todas respondidas':resp?` · ${resp} de ${pq.length} respondidas`:''}</p>${DATO[prev]?`<p class="fd"><b>¿Sabías que…?</b> ${esc(DATO[prev])}</p>`:''}</div>`:'';
-  stage.innerHTML=`<section class="ss"><svg class="art" viewBox="0 0 100 100" aria-hidden="true">${o.art}</svg><div class="si">${fin}
+  stage.innerHTML=`<section class="ss"><svg class="art" viewBox="0 0 100 100" aria-hidden="true">${o.art}</svg><div class="si">
    <p class="sn">Sección ${j+1} de ${ks.length}</p><h1>${esc(o.n)}</h1><p class="sd">${esc(o.d)}</p>
    <p class="sm">${n} pregunta${n>1?'s':''} · menos de ${Math.max(1,Math.ceil(n*20/60))} min</p>
    <div class="dots" aria-hidden="true">${ks.map((x,m)=>`<span class="${m<j?'done':m==j?'now':''}"></span>`).join('')}</div></div></section>`;
@@ -444,7 +442,7 @@ function intro(){
   const short={tu:'Tu papel, experiencia, país y formación.',proy:'Cuántos proyectos, sobre qué y con qué herramientas.',motiv:'Qué te mueve y qué hace que valga la pena.',seguir:'Qué te hace quedarte y qué te haría irte.',tiempo:'Horas, y si cobras, cuánto (en franjas).',cierre:'Tu felicidad, qué cambiarías y cómo llegaste.'};
   stage.innerHTML=`<div class="q in"><h1>¿Cómo está la ciencia ciudadana en el mundo?</h1>
   <p class="help" style="font-size:19px;margin-bottom:14px">Queremos conocer a las personas que la hacen posible: quién eres, con qué trabajas, cuánto tiempo le dedicas y cómo te sientes. También si ya lo has dejado: tu experiencia nos importa igual.</p>
-  <p class="lead"><span><b>≈ 7 min</b> en total</span><span><b>Sin nombre ni email</b> · no guardamos tu IP</span><span><b>Al final</b>, tu retrato frente al resto del mundo</span></p>
+  <p class="lead"><span><b>≈ 7 min</b> en total</span><span><b>Sin nombre ni email</b> · no guardamos tu IP</span><span><b>Tras cada sección</b>, cómo encajas; <b>al final</b>, tu retrato completo</span></p>
   <p class="secttl">Recorrerás ${ks.length} secciones</p>
   <ol class="secs">${ks.map(k=>{const n=v.filter(q=>q.sec===k).length;return `<li style="--c:${SEC[k].c}"><svg viewBox="0 0 100 100" aria-hidden="true">${SEC[k].art}</svg><b>${esc(SEC[k].n)}</b><p>${esc(short[k])}</p><small>${n} pregunta${n>1?'s':''}</small></li>`}).join('')}</ol>
   <p class="note" style="margin-top:18px">Prototipo · los porcentajes que verás son datos de ejemplo.</p></div>`;
@@ -619,6 +617,23 @@ function rowsFor(q){
   if(q.type==='salary'){const {lab}=bandLabels(a.mode);return lab.map((l,k)=>({l,p:SAL[k],me:a.band===k}))}
   return null;
 }
+function blockFor(q){
+  const rows=rowsFor(q);if(!rows)return '';
+  const sub=q.type==='salary'?(S.a[q.id].mode==='local'&&PPP[S.a.pais]?`Comparado con quienes responden desde ${S.a.pais}`:'Comparado con quienes responden en USD'):q.type==='chips'?'Se podía elegir más de una':'';
+  return cmpHTML(RT[q.id]||txt(q).title,rows,sub);
+}
+/* Resumen al terminar cada sección: tus respuestas frente a las del resto */
+function fbScreen(k){
+  setSec(k,'Tu resumen · '+SEC[k].n);
+  const qs=vis().filter(q=>q.sec===k),resp=qs.filter(q=>{const a=S.a[q.id];return a!=null&&a!==''&&!(Array.isArray(a)&&!a.length)}).length;
+  const blocks=qs.map(blockFor).join('');
+  stage.innerHTML=`<div class="q wide in" style="--c:${SEC[k].c}"><p class="num">✓ Sección completada${resp===qs.length?' · todas respondidas':` · ${resp} de ${qs.length} respondidas`}</p>
+   <h1>Así encajas en «${esc(SEC[k].n)}»</h1><p class="help">Tus respuestas frente a las del resto. Al final verás tu retrato completo.</p>
+   ${blocks?`<div class="rg">${blocks}</div>`:'<p class="help">En esta sección no hay comparativas con lo que has respondido.</p>'}
+   ${DATO[k]?`<p class="dato"><b>¿Sabías que…?</b> ${esc(DATO[k])}</p>`:''}
+   <p class="note">Prototipo · los porcentajes son datos de ejemplo.</p></div>`;
+  grow(stage);setOk('Continuar',true);hint.innerHTML='Pulsa <kbd>Enter ↵</kbd>';
+}
 const URL0='https://frasanz.github.io/encuesta-ciencia-ciudadana/';
 /* Frases para la tarjeta: en primera persona y solo con datos no sensibles (nunca sueldo, edad, género ni si cobra) */
 const CP={
@@ -667,9 +682,7 @@ function end(){
   const tu=t=>t.replace(/ Yo (también|tampoco)\.$/,' Como tú.').replace(/ Como yo\.$/,' Como tú.').replace(/Yo le doy un (\d+)\.$/,'Tú le das un $1.');
   const hl=opts.slice(0,4);
   const secHTML=secKeys().map(k=>{
-    const blocks=v.filter(q=>q.sec===k).map(q=>{const rows=rowsFor(q);if(!rows)return '';
-      const sub=q.type==='salary'?(S.a[q.id].mode==='local'&&PPP[S.a.pais]?`Comparado con quienes responden desde ${S.a.pais}`:'Comparado con quienes responden en USD'):q.type==='chips'?'Se podía elegir más de una':'';
-      return cmpHTML(RT[q.id]||q.title,rows,sub)}).join('');
+    const blocks=v.filter(q=>q.sec===k).map(blockFor).join('');
     return blocks?`<section class="rs" style="--c:${SEC[k].c}"><h2><i></i>${esc(SEC[k].n)}</h2><div class="rg">${blocks}</div></section>`:'';
   }).join('');
   const share=opts.length?`<aside><div class="sp"><h2>Comparte tu resultado</h2><p class="sub">Elige la frase que más te represente.</p>

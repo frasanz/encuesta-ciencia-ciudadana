@@ -107,7 +107,7 @@ Con «Prefiero no decirlo» en *pago* no se pregunta ni sueldo ni ingresos.
 - **valorado**: ahora solo pregunta qué le gustaría recibir; antes mezclaba lo que tiene con lo que querría.
 - **Horas**: franjas en lugar del deslizador semanal, que no servía para el voluntariado esporádico.
 - **Sueldo**: el sueldo total para profesionales, lo recibido por becas o contratos para la opción 3 e ingresos del hogar para el voluntariado.
-- **Cierre de cada sección**: la pantalla de entrada de la sección siguiente indica «Has completado…», cuántas preguntas se respondieron y un dato curioso de la historia de la ciencia ciudadana. Nunca muestra comparativas, para no influir en las respuestas; la comparativa completa sigue al final.
+- **Resumen tras cada sección**: pantalla «Así encajas en…» con las respuestas de esa sección comparadas con las del resto, cuántas preguntas se respondieron y un dato curioso de la historia de la ciencia ciudadana. Al final se mantiene el retrato completo.
 - **Retrato en PDF**: botón «Descargar mi retrato en PDF» con la impresión del navegador (sin terceros). El PDF no incluye el código de respuesta.
 
 ## Cambios en la v3
@@ -126,10 +126,12 @@ Con «Prefiero no decirlo» en *pago* no se pregunta ni sueldo ni ingresos.
 - Si se pregunta por el **tipo de organización** (universidad, ONG, administración…). Sería útil para T4 pero alarga la encuesta.
 - Validación con 10–15 personas de 3–4 países antes del lanzamiento.
 
-## Feedback: solo al final ("Tu retrato")
+## Feedback: tras cada sección y al final ("Tu retrato")
 
-- Durante la encuesta **no se muestra ninguna comparativa**, para no influir en las respuestas siguientes (sobre todo en motivaciones y abandono). Todas las preguntas avanzan igual.
-- En la portada se avisa: "Al final, tu retrato frente al resto del mundo".
+- **Dentro de una sección no se muestra ninguna comparativa**, para no influir en las preguntas de esa sección.
+- **Al terminar cada sección** (menos la última, que lleva directamente al retrato) hay una pantalla «Así encajas en…» con las comparativas de esa sección y un dato curioso.
+- **Riesgo asumido:** ver las comparativas de una sección puede influir en las siguientes (por ejemplo, las de *Motivaciones* en *Seguir o dejarlo* o en la felicidad). Conviene tenerlo en cuenta en el análisis y comprobarlo en el piloto.
+- En la portada se avisa: "Tras cada sección, cómo encajas; al final, tu retrato completo".
 - Pantalla final:
   1. **Hasta 4 frases destacadas**: las respuestas en las que la persona es más minoritaria (p. ej. "Eres del 14 % que lleva más de 10 años…").
   2. **Una sección por bloque** con las comparativas y la respuesta propia marcada como "Tú".
