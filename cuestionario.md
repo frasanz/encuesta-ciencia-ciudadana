@@ -28,7 +28,7 @@ Cruces estrella: **motivación × abandono**, **retorno de resultados × intenci
 | anios | ¿Desde cuándo haces ciencia ciudadana? | Una + comparativa | Menos de 1 año · 1–3 · 3–5 · 5–10 · Más de 10 | |
 | pais | ¿Desde dónde participas? | Mapa + buscador | Lista de países | Define la moneda y las franjas de sueldo |
 | formacion | ¿Cuál es tu formación principal? | Una | Ciencias naturales · Ciencias de la salud · Ingeniería y tecnología · Ciencias sociales · Humanidades y artes · Educación · Sin formación científica formal · Otra | |
-| perfil | Edad y género (misma pantalla) | Una por grupo, opcional | Edad: <18 · 18–24 · 25–34 · 35–44 · 45–54 · 55–64 · 65+ · Prefiero no decirlo. Género: Mujer · Hombre · No binario · Otro · Prefiero no decirlo | |
+| perfil | Edad y género (misma pantalla) | Una por grupo, opcional | Edad: 18–24 · 25–34 · 35–44 · 45–54 · 55–64 · 65+ · Prefiero no decirlo. Género: Mujer · Hombre · No binario · Otro · Prefiero no decirlo | |
 
 ## 2. Tus proyectos
 
@@ -54,7 +54,7 @@ Cruces estrella: **motivación × abandono**, **retorno de resultados × intenci
 |---|---|---|---|---|
 | dejado | ¿Has dejado alguna vez un proyecto? | Una + comparativa | Sí, más de uno · Sí, uno · No, nunca | |
 | porque | ¿Por qué lo dejaste? | Varias | Falta de tiempo · El proyecto terminó · No sabía para qué servían mis datos · Falta de reconocimiento · Problemas con la tecnología · Mala comunicación · Fin de la financiación · No me sentía parte del grupo · Cansancio · Cambié de intereses · Me mudé | Solo si *dejado* = Sí |
-| frena | ¿Qué te haría dejarlo hoy? | Varias | Mismas causas en futuro + "Nada, ¡me quedo!" | |
+| frena | ¿Qué te haría dejarlo hoy? | Varias | Mismas causas en futuro + "Nada, no pienso dejarlo" | |
 | futuro | ¿Seguirás dentro de 5 años? | Una + comparativa | Seguro que sí · Probablemente sí · No lo sé · Probablemente no · Seguro que no | |
 
 *porque* (lo que pasó) y *frena* (lo que podría pasar) usan casi las mismas opciones a propósito, para poder comparar el abandono real con el abandono que la gente teme.
@@ -119,3 +119,14 @@ Cruces estrella: **motivación × abandono**, **retorno de resultados × intenci
 - **La tarjeta nunca incluye sueldo, edad, género ni si cobra.**
 - Para compartir: menú nativo del móvil con la imagen adjunta, descargar la imagen, copiar el texto, y botones a LinkedIn, X, Bluesky y WhatsApp con el texto y el enlace ya escritos.
 - El enlace de la encuesta tiene imagen de vista previa (`og.png`) para cuando se pega en cualquier red.
+
+## Cambios tras la revisión ética
+
+- **Pantalla "Antes de empezar"** con la información esencial, la información completa desplegable y dos casillas obligatorias: mayoría de edad y consentimiento. Los datos de la entidad están marcados para completar.
+- **Filtro de edad al principio**: quien tiene menos de 18 años termina con un agradecimiento y no se guarda nada. Se quita "Menos de 18" de la pregunta de edad.
+- **Todas las preguntas se pueden saltar** con "Saltar pregunta".
+- **Los deslizadores empiezan sin valor**: no se registra nada hasta que la persona mueve el control.
+- **Sin terceros**: tipografía, librerías y mapa se sirven desde la propia web, así que nadie más recibe la IP.
+- **Textos corregidos**: "no guardamos tu IP" en lugar de "anónima"; "Tu respuesta nunca se publicará de forma individual"; "Nada, no pienso dejarlo".
+- **Al final**: código de respuesta para pedir la eliminación y botón para borrar las respuestas del dispositivo.
+- **Tamaño mínimo de grupo** para las comparativas (10 respuestas; 30 para sueldo por país), a aplicar en la versión con datos reales.

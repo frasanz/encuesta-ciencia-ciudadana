@@ -13,8 +13,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <title>Encuesta ciencia ciudadana</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/figtree.css">
 <style>
 /* VOICE  sobria, cercana, pulida: estilo Typeform / State of JS, sin tematizar
    IDEA   una pregunta por pantalla, fluida, que te devuelve algo al responder
@@ -108,6 +107,28 @@ body.done footer{display:none}
 .secttl{font-size:17px;font-weight:700;margin:0 0 4px}
 @media (prefers-reduced-motion:reduce){.secs li{animation:none}}
 footer.onsec{border-top-color:transparent}
+.lnk{min-height:44px;padding:0 6px;border:0;background:none;color:var(--mute);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:15px}
+.lnk:hover{color:var(--ink)}
+input[type=range].untouched::-webkit-slider-thumb{opacity:.45}
+input[type=range].untouched::-moz-range-thumb{opacity:.45}
+.info{display:grid;gap:14px;margin:0 0 24px;padding:0;list-style:none}
+.info li{padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.info b{display:block;margin-bottom:2px}
+.info p{margin:0;font-size:15px;color:var(--mute)}
+.todo{padding:0 5px;border-radius:4px;background:color-mix(in srgb,#ffb400 32%,transparent);color:var(--ink);font-weight:600}
+details.full{margin:0 0 24px;font-size:15px}
+details.full summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;list-style:none}
+details.full summary::-webkit-details-marker{display:none}
+details.full summary::before{content:'▸';margin-right:8px;transition:transform .2s}
+details.full[open] summary::before{transform:rotate(90deg)}
+details.full p{color:var(--mute);margin:8px 0}
+.chk{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;margin:0 0 10px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer}
+.chk:has(input:checked){border-color:var(--acc);background:var(--accs)}
+.chk input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--acc)}
+.code{display:inline-block;font-size:22px;font-weight:800;letter-spacing:.06em;padding:4px 12px;border:1.5px dashed var(--line);border-radius:10px;margin:6px 0}
+.priv{margin-top:28px;padding:18px;border:1px solid var(--line);border-radius:14px}
+.priv h2{font-size:18px;margin:0 0 6px}
+.priv p{margin:6px 0;font-size:15px;color:var(--mute)}
 .num{font-size:15px;font-weight:700;color:var(--acc);margin:0 0 8px}
 h1{font-size:clamp(28px,4.4vw,42px);line-height:1.08;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance;font-weight:800}
 .help{color:var(--mute);margin:0 0 28px;max-width:60ch}
@@ -199,12 +220,15 @@ footer{display:flex;align-items:center;gap:12px;padding:12px max(4vw,16px) calc(
   <footer>
     <button class="ghost" id="back" aria-label="Pregunta anterior">← Atrás</button>
     <button class="btn" id="ok">Empezar</button>
+    <button class="lnk" id="skip" hidden>Saltar pregunta</button>
     <span class="hint" id="hint">Pulsa <kbd>Enter ↵</kbd></span>
   </footer>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<!-- Todo se sirve desde la propia web: ninguna petición a terceros, ninguna IP compartida -->
+<script src="vendor/d3.min.js"></script>
+<script src="vendor/topojson-client.min.js"></script>
+<script src="vendor/countries-110m.js"></script>
 <script>
 {
 const SEC={
@@ -231,7 +255,7 @@ const Q=[
  {id:'formacion',sec:'tu',type:'single',grid:1,title:'¿Cuál es tu formación principal?',help:'La que más se acerca, aunque no trabajes en ello.',
   opts:[['Ciencias naturales'],['Ciencias de la salud'],['Ingeniería y tecnología'],['Ciencias sociales'],['Humanidades y artes'],['Educación'],['Sin formación científica formal'],['Otra']],cmp:[37,8,14,14,8,6,10,3]},
  {id:'perfil',sec:'tu',type:'multi',title:'Un par de datos más sobre ti',help:'Los dos son opcionales.',
-  parts:[['edad','Edad',['Menos de 18','18–24','25–34','35–44','45–54','55–64','65 o más',NO]],['genero','Género',['Mujer','Hombre','No binario','Otro',NO]]]},
+  parts:[['edad','Edad',['18–24','25–34','35–44','45–54','55–64','65 o más',NO]],['genero','Género',['Mujer','Hombre','No binario','Otro',NO]]]},
  /* Tus proyectos */
  {id:'nproy',sec:'proy',type:'single',title:'¿En cuántos proyectos participas ahora mismo?',help:'Cuenta solo los que están activos.',
   opts:[['En uno'],['En 2 o 3'],['Entre 4 y 10'],['En más de 10'],['Ahora mismo en ninguno']],...SAMPLE(0,[34,33,18,7,8])},
@@ -258,15 +282,15 @@ const Q=[
   opts:[['Sí, más de uno'],['Sí, uno'],['No, nunca']],...SAMPLE(0,[24,31,45])},
  {id:'porque',sec:'seguir',type:'chips',sample:[['Falta de tiempo',46],['El proyecto terminó',28],['No sabía para qué servían mis datos',19],['Mala comunicación con el proyecto',14],['Cansancio o desgaste',12],['Cambié de intereses',10]],show:a=>(a.dejado||'').startsWith('Sí'),title:'¿Por qué lo dejaste?',help:'Piensa en la última vez. Elige todas las que quieras.',
   groups:[['',['Falta de tiempo','El proyecto terminó','No sabía para qué servían mis datos','No se reconocía mi aportación','Problemas con la tecnología o las apps','Mala comunicación con el proyecto','Se acabó la financiación','No me sentía parte del grupo','Cansancio o desgaste','Cambié de intereses','Me mudé']]]},
- {id:'frena',sec:'seguir',type:'chips',sample:[['Falta de tiempo',52],['No saber para qué sirven mis datos',23],['Cansancio o desgaste',18],['Que se acabe la financiación',16],['Nada, ¡me quedo!',15],['Mala comunicación con el proyecto',11]],title:'¿Qué te haría dejarlo hoy?',help:'O lo que ya te está frenando. Elige todas las que quieras.',
-  groups:[['',['Falta de tiempo','No saber para qué sirven mis datos','Que no se reconozca mi aportación','Problemas con la tecnología o las apps','Mala comunicación con el proyecto','Que se acabe la financiación','Sentir que no encajo','Cansancio o desgaste','Nada, ¡me quedo!']]]},
+ {id:'frena',sec:'seguir',type:'chips',sample:[['Falta de tiempo',52],['No saber para qué sirven mis datos',23],['Cansancio o desgaste',18],['Que se acabe la financiación',16],['Nada, no pienso dejarlo',15],['Mala comunicación con el proyecto',11]],title:'¿Qué te haría dejarlo hoy?',help:'O lo que ya te está frenando. Elige todas las que quieras.',
+  groups:[['',['Falta de tiempo','No saber para qué sirven mis datos','Que no se reconozca mi aportación','Problemas con la tecnología o las apps','Mala comunicación con el proyecto','Que se acabe la financiación','Sentir que no encajo','Cansancio o desgaste','Nada, no pienso dejarlo']]]},
  {id:'futuro',sec:'seguir',type:'single',title:'¿Seguirás haciendo ciencia ciudadana dentro de 5 años?',help:'Tu mejor intuición.',
   opts:[['Seguro que sí'],['Probablemente sí'],['No lo sé'],['Probablemente no'],['Seguro que no']],...SAMPLE(0,[41,33,17,6,3])},
  /* Tiempo y dinero */
  {id:'horas',sec:'tiempo',type:'slider',min:0,max:50,step:1,def:6,unit:'h/semana',title:'¿Cuántas horas a la semana le dedicas?',help:'Una media aproximada vale.',
   ends:['0 h','50 h o más'],word:v=>v==0?'De vez en cuando':v<3?'Un ratito':v<10?'Una parte de tu semana':v<25?'Media jornada, más o menos':v<40?'Casi a jornada completa':'Jornada completa (o más)',
   buckets:[[0,2,'Menos de 2 h',31],[2,5,'2–5 h',26],[5,10,'5–10 h',17],[10,20,'10–20 h',12],[20,40,'20–40 h',9],[40,99,'40 h o más',5]]},
- {id:'pago',sec:'tiempo',type:'single',title:'¿Cobras por tu trabajo en ciencia ciudadana?',help:'Nadie verá tu respuesta individual.',
+ {id:'pago',sec:'tiempo',type:'single',title:'¿Cobras por tu trabajo en ciencia ciudadana?',help:'Tu respuesta nunca se publicará de forma individual.',
   opts:[['Sí, es mi trabajo a tiempo completo'],['Sí, es parte de mi trabajo'],['Con becas o contratos puntuales'],['No, lo hago como voluntario/a'],['No, y además me cuesta dinero'],[NO]],...SAMPLE(0,[16,25,13,36,5,5])},
  {id:'sueldo',sec:'tiempo',type:'salary',show:a=>/^(Sí|Con becas)/.test(a.pago||''),title:'¿Cuál es tu sueldo bruto anual aproximado?',help:'Solo la parte que corresponde a ciencia ciudadana. Las franjas se adaptan a tu país para que se puedan comparar.'},
  {id:'justo',sec:'tiempo',type:'single',show:a=>/^(Sí|Con becas)/.test(a.pago||''),title:'¿Te parece justo lo que cobras?',help:'Para el trabajo que haces y el país en el que vives.',
@@ -280,7 +304,7 @@ const Q=[
   opts:[['Una asociación de ciencia ciudadana'],['Un proyecto en el que participo'],['Redes sociales'],['Una lista de correo o newsletter'],['Me la pasó alguien'],['Otro']]}
 ];
 
-const KEY='cc-encuesta-proto-v3';
+const KEY='cc-encuesta-proto-v4';
 let S={i:-1,a:{},cur:'EUR'};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -290,16 +314,16 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const vis=()=>Q.filter(q=>!q.show||q.show(S.a));
 let revealed=false,onKey=null;
 
-const steps=()=>{const out=[];let last=null;for(const q of vis()){if(q.sec!==last){out.push({type:'sec',sec:q.sec});last=q.sec}out.push(q)}return out};
+const steps=()=>{const out=[{type:'consent'}];let last=null;for(const q of vis()){if(q.sec!==last){out.push({type:'sec',sec:q.sec});last=q.sec}out.push(q)}return out};
 const secKeys=()=>[...new Set(vis().map(q=>q.sec))];
 function setSec(k,label){const o=SEC[k]||{n:'Bienvenida',c:'#2457ff'};document.documentElement.style.setProperty('--acc',o.c);$('#sec').textContent=label||o.n}
 function chrome(){
   const st=steps(),v=vis(),i=S.i,end=i>=st.length;
-  const done=end?v.length:i<0?0:st.slice(0,i).filter(x=>x.type!=='sec').length;
+  const done=end?v.length:i<0?0:st.slice(0,i).filter(x=>x.type!=='sec'&&x.type!=='consent').length;
   let acc=0;
   $('#prog').innerHTML=secKeys().map(k=>{const n=v.filter(q=>q.sec===k).length,d=Math.max(0,Math.min(n,done-acc));acc+=n;return `<span style="flex:${n}"><i style="width:${d/n*100}%;background:${SEC[k].c}"></i></span>`}).join('');
   const left=v.length-done;
-  $('#eta').textContent=end?'Terminado':i<0?`${v.length} preguntas`:`Pregunta ${Math.min(done+1,v.length)} de ${v.length} · ≈ ${Math.max(1,Math.round(left*20/60))} min`;
+  $('#eta').textContent=end?'Terminado':i<1?`${v.length} preguntas · ≈ ${Math.round(v.length*20/60)} min`:`Pregunta ${Math.min(done+1,v.length)} de ${v.length} · ≈ ${Math.max(1,Math.round(left*20/60))} min`;
   back.disabled=i<=0||end;
   $('footer').classList.toggle('onsec',!!(st[i]&&st[i].type==='sec'));
 }
@@ -310,15 +334,58 @@ function render(){
   revealed=false;onKey=null;document.body.classList.remove('done');
   const st=steps();chrome();
   stage.scrollTop=0;
+  const skip=$('#skip');skip.hidden=true;
+  if(S.minor)return minorEnd();
   if(S.i<0)return intro();
   if(S.i>=st.length)return end();
   const q=st[S.i];
+  if(q.type==='consent')return consent();
   if(q.type==='sec')return secScreen(q.sec);
+  skip.hidden=false;skip.onclick=()=>{delete S.a[q.id];save();go(1)};
   setSec(q.sec);
   const v=vis(),qi=v.indexOf(q);
   const head=`<p class="num">${SEC[q.sec].n} · ${v.filter(x=>x.sec===q.sec).indexOf(q)+1} de ${v.filter(x=>x.sec===q.sec).length}</p><h1>${esc(q.title)}</h1><p class="help">${esc(q.help)}</p>`;
   stage.innerHTML=`<div class="q in">${head}<div id="body"></div></div>`;
   ({single,chips,slider,map,rank,multi,text,salary})[q.type](q,$('#body'));
+}
+/* Información y consentimiento. Los textos resaltados están por completar con los datos de la entidad. */
+const TODO=t=>`<span class="todo">${t}</span>`;
+function consent(){
+  setSec();$('#sec').textContent='Antes de empezar';
+  const c=S.consent||{};
+  stage.innerHTML=`<div class="q in"><h1>Antes de empezar</h1>
+  <p class="help">Lo esencial sobre tu participación. Son dos minutos de lectura.</p>
+  <ul class="info">
+   <li><b>Quién la organiza y para qué</b><p>${TODO('Entidad responsable')} estudia cómo se vive la ciencia ciudadana en el mundo, sobre todo qué motiva a la gente y por qué abandona. Financiación: ${TODO('fuente de financiación')}.</p></li>
+   <li><b>Qué te pedimos</b><p>Unos 6 minutos y hasta 25 preguntas. Participar es voluntario: puedes saltar cualquier pregunta y dejar la encuesta cuando quieras.</p></li>
+   <li><b>Qué datos recogemos</b><p>No pedimos tu nombre ni tu email, y no guardamos tu IP. Algunas respuestas juntas (país, papel, edad, sueldo en franjas) podrían llegar a señalar a una persona, así que las tratamos como datos personales y las protegemos.</p></li>
+   <li><b>Qué haremos con ellos</b><p>Análisis estadístico y un informe público. Publicaremos los datos en abierto solo tras anonimizarlos: agrupando países con pocas respuestas, quitando combinaciones poco frecuentes y revisando a mano las respuestas abiertas. Nunca se publicará una respuesta individual identificable.</p></li>
+   <li><b>Dónde y cuánto tiempo</b><p>En servidores de ${TODO('ubicación, p. ej. la Unión Europea')}, con acceso solo para el equipo investigador, durante ${TODO('plazo de conservación')}.</p></li>
+   <li><b>Tus derechos</b><p>Como no sabemos quién eres, al enviar te daremos un código para que puedas pedir que eliminemos tu respuesta. Contacto: ${TODO('email de contacto')} · Protección de datos: ${TODO('delegado/a de protección de datos')}.</p></li>
+  </ul>
+  <details class="full"><summary>Información completa</summary>
+   <p><b>Riesgos y beneficios.</b> El riesgo es bajo: no hay preguntas sobre salud, ideología ni otros datos especialmente protegidos. No hay compensación económica. A cambio, al final verás cómo encajan tus respuestas con las del resto y podrás leer el informe.</p>
+   <p><b>Base legal.</b> Tu consentimiento (art. 6.1.a del RGPD). Puedes retirarlo en cualquier momento antes de enviar simplemente cerrando la página.</p>
+   <p><b>Tu dispositivo.</b> Mientras respondes, tus respuestas se guardan solo en tu navegador para que puedas continuar si cierras la página. Al final podrás borrarlas de este dispositivo.</p>
+   <p><b>Difusión.</b> Si alguien te ha pedido que respondas (tu organización, tu proyecto), no tienes ninguna obligación de hacerlo.</p>
+   <p><b>Aprobación ética.</b> Estudio aprobado por ${TODO('comité de ética')} con referencia ${TODO('número de referencia')}.</p>
+  </details>
+  <label class="chk"><input type="checkbox" id="c18" ${c.adult?'checked':''}><span>Tengo 18 años o más</span></label>
+  <label class="chk"><input type="checkbox" id="cok" ${c.ok?'checked':''}><span>He leído la información y acepto participar de forma voluntaria</span></label>
+  <button class="lnk" id="minor">Tengo menos de 18 años</button></div>`;
+  const upd=()=>{S.consent={adult:$('#c18').checked,ok:$('#cok').checked};save();setOk('Acepto y empiezo',S.consent.adult&&S.consent.ok)};
+  $('#c18').onchange=upd;$('#cok').onchange=upd;upd();
+  $('#minor').onclick=()=>{S.minor=true;save();render()};
+  hint.innerHTML='Marca las dos casillas para continuar';
+}
+function minorEnd(){
+  setSec();$('#sec').textContent='Gracias';
+  stage.innerHTML=`<div class="q in"><h1>Gracias por tu interés</h1>
+  <p class="help" style="font-size:19px">Esta encuesta es solo para mayores de 18 años, así que no podemos recoger tus respuestas. Nos alegra mucho que hagas ciencia ciudadana: ¡sigue así!</p>
+  <p class="help">No hemos guardado ninguna respuesta tuya.</p>
+  <button class="ghost" id="back18">Me he equivocado, tengo 18 años o más</button></div>`;
+  $('#back18').onclick=()=>{S.minor=false;S.i=0;save();render()};
+  document.body.classList.add('done');
 }
 function secScreen(k){
   setSec(k);const o=SEC[k],ks=secKeys(),j=ks.indexOf(k),n=vis().filter(q=>q.sec===k).length;
@@ -336,7 +403,7 @@ function intro(){
   const short={tu:'Tu papel, experiencia, país y formación.',proy:'Cuántos proyectos, sobre qué y con qué herramientas.',motiv:'Qué te mueve y qué hace que valga la pena.',seguir:'Qué te hace quedarte y qué te haría irte.',tiempo:'Horas, y si cobras, cuánto (en franjas).',cierre:'Tu felicidad, qué cambiarías y cómo llegaste.'};
   stage.innerHTML=`<div class="q in"><h1>¿Cómo está la ciencia ciudadana en el mundo?</h1>
   <p class="help" style="font-size:19px;margin-bottom:14px">Queremos conocer a las personas que la hacen posible: quién eres, con qué trabajas, cuánto tiempo le dedicas y cómo te sientes.</p>
-  <p class="lead"><span><b>≈ 5 min</b> en total</span><span><b>Anónima</b>: sin nombre, email ni IP</span><span><b>Al final</b>, tu retrato frente al resto del mundo</span></p>
+  <p class="lead"><span><b>≈ 5 min</b> en total</span><span><b>Sin nombre ni email</b> · no guardamos tu IP</span><span><b>Al final</b>, tu retrato frente al resto del mundo</span></p>
   <p class="secttl">Recorrerás ${ks.length} secciones</p>
   <ol class="secs">${ks.map(k=>{const n=v.filter(q=>q.sec===k).length;return `<li style="--c:${SEC[k].c}"><svg viewBox="0 0 100 100" aria-hidden="true">${SEC[k].art}</svg><b>${esc(SEC[k].n)}</b><p>${esc(short[k])}</p><small>${n} pregunta${n>1?'s':''}</small></li>`}).join('')}</ol>
   <p class="note" style="margin-top:18px">Prototipo · los porcentajes que verás son datos de ejemplo.</p></div>`;
@@ -383,14 +450,16 @@ function chips(q,b){
 }
 
 function slider(q,b){
-  let v=S.a[q.id]??q.def;
-  b.innerHTML=`<div class="big" id="bv"></div><div class="word" id="bw"></div><input type="range" id="rg" min="${q.min}" max="${q.max}" step="${q.step}" value="${v}" aria-label="${esc(q.title)}"><div class="ends"><span>${esc(q.ends[0])}</span><span>${esc(q.ends[1])}</span></div>`;
+  let v=S.a[q.id];const touched=()=>v!=null;
+  b.innerHTML=`<div class="big" id="bv"></div><div class="word" id="bw"></div><input type="range" id="rg" min="${q.min}" max="${q.max}" step="${q.step}" value="${v??q.def}" aria-label="${esc(q.title)}"><div class="ends"><span>${esc(q.ends[0])}</span><span>${esc(q.ends[1])}</span></div>`;
   const rg=$('#rg');
-  const show=()=>{v=+rg.value;$('#bv').innerHTML=`${v}${q.max===50&&v===50?'+':''}<small>${esc(q.unit)}</small>`;$('#bw').textContent=q.word(v);rg.style.setProperty('--f',((v-q.min)/(q.max-q.min)*100)+'%')};
-  rg.oninput=()=>{show();S.a[q.id]=v;save()};
+  const show=()=>{
+    rg.classList.toggle('untouched',!touched());
+    if(!touched()){$('#bv').innerHTML=`–<small>${esc(q.unit)}</small>`;$('#bw').textContent='Mueve el control para responder';rg.style.setProperty('--f','0%');setOk('OK',false);return}
+    $('#bv').innerHTML=`${v}${q.max===50&&v===50?'+':''}<small>${esc(q.unit)}</small>`;$('#bw').textContent=q.word(v);rg.style.setProperty('--f',((v-q.min)/(q.max-q.min)*100)+'%');setOk('OK',true)};
+  rg.oninput=()=>{v=+rg.value;S.a[q.id]=v;save();show()};
   show();
-  q._next=()=>{S.a[q.id]=v;save();return false};
-  setOk('OK',true);hint.innerHTML='<kbd>←</kbd> <kbd>→</kbd> para ajustar · <kbd>Enter ↵</kbd>';
+  hint.innerHTML='<kbd>←</kbd> <kbd>→</kbd> para ajustar · <kbd>Enter ↵</kbd>';
   setTimeout(()=>rg.focus({preventScroll:true}),50);
 }
 
@@ -418,7 +487,7 @@ function map(q,b){
   };
   const ready=()=>{const feats=topojson.feature(world,world.objects.countries).features.filter(f=>f.id!=='010');names=feats.map(f=>ES[f.properties.name]||f.properties.name).sort((a,b)=>a.localeCompare(b,'es'));drawMap(feats);const mro=new ResizeObserver(()=>drawMap(feats));mro.observe(mf)};
   if(!window.d3||!window.topojson){mt.textContent='Mapa no disponible sin conexión: usa el buscador.';return}
-  if(world)ready();else fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json').then(r=>r.json()).then(j=>{world=j;if(document.body.contains(mf))ready()}).catch(()=>mt.textContent='Mapa no disponible: usa el buscador.');
+  world=world||window.WORLD;if(world)ready();else mt.textContent='Mapa no disponible: usa el buscador.';
   hint.innerHTML='Escribe y pulsa <kbd>Enter ↵</kbd>';
 }
 
@@ -497,21 +566,8 @@ function rank(q,b){
 
 const RT={rol:'Papel principal',anios:'Años en ciencia ciudadana',formacion:'Formación',nproy:'Proyectos activos',temas:'Temas más frecuentes',motivo1:'Motivación principal',empezar:'Cómo empezó la gente',valorado:'Qué hace que valga la pena',retorno:'¿Saben qué pasó con sus datos?',dejado:'¿Han dejado algún proyecto?',porque:'Por qué lo dejaron',frena:'Qué les haría dejarlo hoy',futuro:'¿Seguirán dentro de 5 años?',horas:'Horas a la semana',pago:'¿Cobran por ello?',sueldo:'Sueldo bruto anual',justo:'¿Les parece justo lo que cobran?',feliz:'Felicidad con la ciencia ciudadana'};
 const low=x=>x.charAt(0).toLowerCase()+x.slice(1);
-/* Frases del retrato: devuelven el texto o null si no aplica */
-const PH={
- anios:(l,p)=>`Eres del ${p} % que lleva ${low(l)} haciendo ciencia ciudadana`,
- rol:(l,p)=>({'Coordino proyectos':`Eres del ${p} % que coordina proyectos`,'Investigo':`Eres del ${p} % que investiga`,'Participo como voluntario/a':`Eres del ${p} % que participa como voluntario/a`,'Tecnología y desarrollo':`Eres del ${p} % que se dedica a la tecnología`,'Educación y divulgación':`Eres del ${p} % que se dedica a educar y divulgar`,'Gestión pública o financiación':`Eres del ${p} % que trabaja en gestión pública o financiación`})[l],
- nproy:(l,p)=>({'En uno':`Como el ${p} %, participas en un solo proyecto`,'En 2 o 3':`Como el ${p} %, participas en 2 o 3 proyectos`,'Entre 4 y 10':`Estás en el ${p} % que participa en entre 4 y 10 proyectos`,'En más de 10':`Estás en el ${p} % que participa en más de 10 proyectos`,'Ahora mismo en ninguno':`Eres del ${p} % que ahora mismo no está en ningún proyecto`})[l],
- motivo1:(l,p)=>`Como el ${p} %, lo que más te mueve es «${low(l)}»`,
- empezar:(l,p)=>l==='Otro'?null:`Empezaste igual que el ${p} %: «${low(l)}»`,
- retorno:(l,p)=>({'Sí, he visto resultados concretos':`Formas parte del ${p} % que ha visto resultados concretos de su trabajo`,'Algo, me lo han contado por encima':`Eres del ${p} % que solo sabe por encima qué pasó con sus datos`,'No, nunca me lo han contado':`Eres del ${p} % al que nunca le han contado qué pasó con sus datos`})[l],
- dejado:(l,p)=>({'Sí, más de uno':`Eres del ${p} % que ha dejado más de un proyecto`,'Sí, uno':`Como el ${p} %, has dejado algún proyecto`,'No, nunca':`Eres del ${p} % que nunca ha dejado un proyecto`})[l],
- futuro:(l,p)=>({'Seguro que sí':`Como el ${p} %, tienes claro que seguirás dentro de 5 años`,'Probablemente sí':`Como el ${p} %, crees que probablemente seguirás`,'No lo sé':`Eres del ${p} % que no sabe si seguirá dentro de 5 años`,'Probablemente no':`Eres del ${p} % que cree que probablemente lo dejará`,'Seguro que no':`Eres del ${p} % que tiene claro que lo dejará`})[l],
- pago:(l,p)=>({'Sí, es mi trabajo a tiempo completo':`Eres del ${p} % que vive a tiempo completo de la ciencia ciudadana`,'Sí, es parte de mi trabajo':`Como el ${p} %, cobras por ello como parte de tu trabajo`,'Con becas o contratos puntuales':`Eres del ${p} % que cobra con becas o contratos puntuales`,'No, lo hago como voluntario/a':`Como el ${p} %, lo haces como voluntariado`,'No, y además me cuesta dinero':`Eres del ${p} % que pone dinero de su bolsillo`})[l],
- justo:(l,p)=>({'Sí, totalmente':`Eres del ${p} % que cree que cobra lo justo`,'No mucho':`Como el ${p} %, crees que tu sueldo no es muy justo`,'Nada justo':`Eres del ${p} % que cree que su sueldo no es nada justo`})[l],
- horas:(l,p)=>`Le dedicas ${low(l)} a la semana, como el ${p} %`,
- feliz:(l,p,v)=>`Tu felicidad (${v}/10) está en la franja del ${p} %`
-};
+/* Tamaño mínimo de grupo: en la versión real, una comparativa con menos respuestas que esto se sustituye por la de la región o la global (30 para sueldo por país). */
+const MIN_N=10,MIN_N_SUELDO=30;
 const SAL=[9,17,27,22,13,8,4];
 function rowsFor(q){
   const a=S.a[q.id];if(a==null||a==='')return null;
@@ -581,15 +637,24 @@ function end(){
      <div class="seg" role="group" aria-label="Formato"><button data-f="sq" aria-pressed="true">Cuadrada</button><button data-f="ls" aria-pressed="false">Apaisada</button></div>
      <div class="sb"><button class="btn" id="nshare" hidden>Compartir imagen</button><button class="${navigator.canShare?'ghost':'btn'}" id="dl">Descargar imagen</button><button class="ghost" id="cp">Copiar texto</button>
       <div class="nets"><a id="n-li" target="_blank" rel="noopener">LinkedIn</a><a id="n-x" target="_blank" rel="noopener">X</a><a id="n-bs" target="_blank" rel="noopener">Bluesky</a><a id="n-wa" target="_blank" rel="noopener">WhatsApp</a></div></div>
-     <p class="note" id="sh">Tu tarjeta nunca incluye sueldo, edad ni género.</p></div></aside>`:'';
+     <p class="note" id="sh">Compartir es opcional. La imagen muestra una de tus respuestas, nunca sueldo, edad ni género.</p></div></aside>`:'';
   stage.innerHTML=`<div class="q wide in"><h1>¡Gracias! Este es tu retrato.</h1>
-  <p class="help">Así encajas entre las personas que hacen ciencia ciudadana en el mundo. Tu respuesta se ha guardado de forma anónima.</p>
+  <p class="help">Así encajas entre las personas que hacen ciencia ciudadana en el mundo. Tu respuesta se ha enviado sin datos que te identifiquen directamente.</p>
   ${hl.length?`<p class="secttl" style="margin-top:24px">Lo que te hace distinto · toca una frase para ponerla en tu tarjeta</p><div class="hl" style="margin-top:10px">${hl.map((h,j)=>`<button data-k="${j}" style="--c:${h.c}" aria-pressed="${j===0}"><b>${h.p} %</b><span>${esc(tu(h.t))}</span></button>`).join('')}</div>`:''}
   <div class="eg">${share}<div class="res">${secHTML}
   <p class="note" style="margin-top:28px">Basado en 1.247 respuestas hasta hoy (datos de ejemplo en este prototipo). Se irá actualizando: vuelve cuando quieras. El informe completo se publicará en abierto.</p>
-  <div class="split" style="margin-top:18px"><button class="ghost" id="again">Volver a empezar</button></div></div></div></div>`;
+  <div class="priv"><h2>Tu privacidad</h2>
+   <p>Tu código de respuesta es</p><div class="code" id="rcode"></div>
+   <p>Guárdalo: si algún día quieres que eliminemos tu respuesta, escríbenos a ${TODO('email de contacto')} con este código. Sin él no podemos saber cuál es la tuya.</p>
+   <div class="split" style="margin-top:12px"><button class="ghost" id="ccode">Copiar código</button><button class="ghost" id="wipe">Borrar mis respuestas de este dispositivo</button><button class="ghost" id="again">Volver a empezar</button></div>
+   <p id="pmsg" aria-live="polite"></p></div></div></div></div>`;
   grow(stage);
   $('#again').onclick=()=>{S={i:-1,a:{}};save();render()};
+  /* Código aleatorio para pedir la eliminación. En la versión real se envía junto con la respuesta. */
+  if(!S.code){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r=crypto.getRandomValues(new Uint8Array(8));const c=[...r].map(x=>A[x%A.length]).join('');S.code=c.slice(0,4)+'-'+c.slice(4);save()}
+  $('#rcode').textContent=S.code;
+  $('#ccode').onclick=()=>navigator.clipboard?.writeText(S.code).then(()=>$('#pmsg').textContent='Código copiado.',()=>$('#pmsg').textContent='Apúntalo: '+S.code);
+  $('#wipe').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}$('#pmsg').textContent='Hecho: tus respuestas ya no están guardadas en este dispositivo. Si recargas la página, empezarás de cero.'};
   document.body.classList.add('done');
   if(!opts.length)return;
   let k=0,fmt='sq';
