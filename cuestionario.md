@@ -111,3 +111,11 @@ Cruces estrella: **motivación × abandono**, **retorno de resultados × intenci
   2. **Una sección por bloque** con las comparativas y la respuesta propia marcada como "Tú".
   3. **El sueldo se compara con el país** (o con quienes responden en USD), nunca con el mundo.
   4. Aviso de datos provisionales y de que el informe se publicará en abierto.
+
+## Compartir el resultado
+
+- Junto al retrato (a la derecha en pantalla ancha, arriba en el móvil) hay una **tarjeta para compartir**, cuadrada o apaisada.
+- La persona elige la frase: las 4 más distintivas aparecen destacadas y se pueden tocar para ponerlas en la tarjeta, o se recorren todas con las flechas.
+- **La tarjeta nunca incluye sueldo, edad, género ni si cobra.**
+- Para compartir: menú nativo del móvil con la imagen adjunta, descargar la imagen, copiar el texto, y botones a LinkedIn, X, Bluesky y WhatsApp con el texto y el enlace ya escritos.
+- El enlace de la encuesta tiene imagen de vista previa (`og.png`) para cuando se pega en cualquier red.

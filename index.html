@@ -3,6 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Encuesta anónima sobre cómo se vive la ciencia ciudadana en el mundo: motivaciones, abandono, tiempo y dinero. 5 minutos y, al final, tu retrato.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="¿Cómo está la ciencia ciudadana en el mundo?">
+<meta property="og:description" content="Encuesta anónima · 5 minutos · al final, descubre cómo encajas tú.">
+<meta property="og:url" content="https://frasanz.github.io/encuesta-ciencia-ciudadana/">
+<meta property="og:image" content="https://frasanz.github.io/encuesta-ciencia-ciudadana/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <title>Encuesta ciencia ciudadana</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -31,17 +40,40 @@ main{position:relative;overflow-y:auto;padding:clamp(24px,6vh,72px) max(4vw,16px
 .q{max-width:720px;margin:0 auto}
 .q.wide{max-width:1060px}
 .hl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:24px 0 36px}
-.hl div{padding:18px;border-radius:14px;background:var(--c);color:#fff;animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
-.hl div:nth-child(2){animation-delay:.08s}.hl div:nth-child(3){animation-delay:.16s}.hl div:nth-child(4){animation-delay:.24s}
+.hl button{padding:18px;border:0;border-radius:14px;background:var(--c);color:#fff;text-align:left;cursor:pointer;outline-offset:3px;transition:transform .15s,box-shadow .15s;animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
+.hl button[aria-pressed=true]{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--c)}
+.hl button:hover{transform:translateY(-2px)}
+body.done footer{display:none}
+.hl button:nth-child(2){animation-delay:.08s}.hl button:nth-child(3){animation-delay:.16s}.hl button:nth-child(4){animation-delay:.24s}
 .hl b{display:block;font-size:40px;line-height:1;letter-spacing:-.02em;margin-bottom:8px}
-.hl span{font-size:16px;line-height:1.35}
+.hl span{display:block;font-size:16px;line-height:1.35}
 .rs{margin:34px 0 0}
 .rs h2{display:flex;align-items:center;gap:10px;font-size:24px;letter-spacing:-.01em;margin:0 0 12px}
 .rs h2 i{width:14px;height:14px;border-radius:4px;background:var(--c)}
 .rg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px}
 .rg .cmp{margin:0;--acc:var(--c)}
 .rg .cmp .sub{font-size:13px;color:var(--mute);margin:-8px 0 10px}
-@media (prefers-reduced-motion:reduce){.hl div{animation:none}}
+@media (prefers-reduced-motion:reduce){.hl button{animation:none}}
+.eg{display:grid;gap:28px;align-items:start}
+.eg .res .rs:first-child{margin-top:0}
+.eg .res .rg{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+@media (min-width:980px){.eg{grid-template-columns:minmax(0,1fr) 380px}.eg aside{grid-column:2;grid-row:1;position:sticky;top:0}.eg .res{grid-column:1;grid-row:1}}
+.sp{padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.sp h2{font-size:20px;margin:0 0 4px}
+.sp .sub{font-size:14px;color:var(--mute);margin:0 0 14px}
+.sp canvas{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.14)}
+.pk{display:flex;align-items:center;gap:8px;margin:12px 0}
+.pk button{flex:none;width:44px;height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer;font-size:18px}
+.pk span{flex:1;text-align:center;font-size:14px;color:var(--mute)}
+.seg{display:flex;padding:3px;border:1.5px solid var(--line);border-radius:11px;background:var(--bg);margin-bottom:12px}
+.seg button{flex:1;min-height:38px;border:0;border-radius:8px;background:transparent;cursor:pointer;font-weight:600;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.sb{display:grid;gap:8px}
+.sb .btn{width:100%}
+.nets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.nets a,.sb .ghost{display:grid;place-items:center;min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;cursor:pointer}
+.nets a:hover,.sb .ghost:hover{border-color:var(--ink)}
+.sp .note{margin-top:12px}
 .q.in{animation:in .45s cubic-bezier(.2,.8,.2,1)}
 @keyframes in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.q.in,.ss,.ss .si>*,.ss .art{animation:none!important}.bar i,.cmp i{transition:none}}
@@ -275,7 +307,7 @@ function go(d){
   const n=steps().length;S.i=Math.max(-1,Math.min(n,S.i+d));save();render();
 }
 function render(){
-  revealed=false;onKey=null;
+  revealed=false;onKey=null;document.body.classList.remove('done');
   const st=steps();chrome();
   stage.scrollTop=0;
   if(S.i<0)return intro();
@@ -490,31 +522,101 @@ function rowsFor(q){
   if(q.type==='salary'){const {lab}=bandLabels(a.mode);return lab.map((l,k)=>({l,p:SAL[k],me:a.band===k}))}
   return null;
 }
+const URL0='https://frasanz.github.io/encuesta-ciencia-ciudadana/';
+/* Frases para la tarjeta: en primera persona y solo con datos no sensibles (nunca sueldo, edad, género ni si cobra) */
+const CP={
+ anios:l=>`lleva ${low(l)} en ella. Yo también.`,
+ rol:l=>({'Coordino proyectos':'coordina proyectos. Yo también.','Investigo':'investiga. Yo también.','Participo como voluntario/a':'participa como voluntario/a. Yo también.','Tecnología y desarrollo':'se dedica a la tecnología. Yo también.','Educación y divulgación':'se dedica a educar y divulgar. Yo también.','Gestión pública o financiación':'trabaja en gestión pública o financiación. Yo también.'})[l],
+ nproy:l=>({'En uno':'participa en un solo proyecto. Yo también.','En 2 o 3':'participa en 2 o 3 proyectos. Yo también.','Entre 4 y 10':'participa en entre 4 y 10 proyectos. Yo también.','En más de 10':'participa en más de 10 proyectos. Yo también.'})[l],
+ motivo1:l=>`lo hace sobre todo por esto: «${low(l)}». Como yo.`,
+ empezar:l=>l==='Otro'?null:`empezó así: «${low(l)}». Como yo.`,
+ retorno:l=>({'Sí, he visto resultados concretos':'ha visto resultados concretos de su trabajo. Yo también.','Algo, me lo han contado por encima':'solo sabe por encima qué pasó con sus datos. Yo también.','No, nunca me lo han contado':'nunca ha sabido qué pasó con sus datos. Yo tampoco.'})[l],
+ dejado:l=>({'Sí, más de uno':'ha dejado más de un proyecto. Yo también.','Sí, uno':'ha dejado algún proyecto. Yo también.','No, nunca':'nunca ha dejado un proyecto. Yo tampoco.'})[l],
+ futuro:l=>({'Seguro que sí':'tiene claro que seguirá dentro de 5 años. Yo también.','Probablemente sí':'cree que seguirá dentro de 5 años. Yo también.','No lo sé':'no sabe si seguirá dentro de 5 años. Yo tampoco.','Probablemente no':'cree que lo dejará en 5 años. Yo también.','Seguro que no':'tiene claro que lo dejará. Yo también.'})[l],
+ horas:l=>`le dedica ${low(l)} a la semana. Yo también.`,
+ feliz:(l,v)=>`puntúa su felicidad entre ${l} sobre 10. Yo le doy un ${v}.`
+};
+function cardOptions(){
+  const out=[];
+  for(const q of vis()){const f=CP[q.id],rows=rowsFor(q);if(!f||!rows)continue;const me=rows.find(x=>x.me);if(!me)continue;const t=f(me.l,S.a[q.id]);if(t)out.push({p:me.p,t:`de quienes hacen ciencia ciudadana ${t}`,c:SEC[q.sec].c})}
+  return out.sort((a,b)=>a.p-b.p);
+}
+function wrap(ctx,text,maxW){const words=text.split(' '),lines=[];let line='';for(const w of words){const t=line?line+' '+w:w;if(ctx.measureText(t).width>maxW&&line){lines.push(line);line=w}else line=t}if(line)lines.push(line);return lines}
+function drawCard(cv,o,fmt){
+  const sq=fmt==='sq',W=sq?1080:1200,H=sq?1080:630,P=sq?84:64;
+  cv.width=W;cv.height=H;const x=cv.getContext('2d');
+  x.fillStyle=o.c;x.fillRect(0,0,W,H);
+  const strip=sq?22:16,keys=Object.keys(SEC);
+  keys.forEach((k,i)=>{x.fillStyle=SEC[k].c;x.fillRect(i*W/keys.length,H-strip,W/keys.length+1,strip)});
+  x.fillStyle='rgba(255,255,255,.35)';x.fillRect(0,H-strip-3,W,3);
+  x.fillStyle='#fff';x.textBaseline='alphabetic';
+  x.globalAlpha=.88;x.font=`600 ${sq?34:26}px Figtree, sans-serif`;x.fillText('Encuesta mundial de ciencia ciudadana',P,P+(sq?20:14));x.globalAlpha=1;
+  const big=sq?300:180;x.font=`800 ${big}px Figtree, sans-serif`;
+  const by=sq?P+90+big*.8:P+30+big*.8;
+  x.fillText(`${o.p} %`,P-8,by);
+  const bottom=H-strip-(sq?P:46);
+  const maxW=sq?W-2*P:W-2*P-60;
+  const top=by+(sq?96:58),maxH=bottom-(sq?130:90)-top;
+  let fs=sq?68:44,lines;
+  do{x.font=`600 ${fs}px Figtree, sans-serif`;lines=wrap(x,o.t,maxW);if(lines.length*fs*1.22<=maxH)break;fs-=2}while(fs>20);
+  lines.forEach((l,i)=>x.fillText(l,P,top+i*fs*1.22));
+  x.font=`500 ${sq?32:24}px Figtree, sans-serif`;x.globalAlpha=.9;x.fillText('¿Y tú? Responde la encuesta en',P,bottom-(sq?44:32));x.globalAlpha=1;
+  x.font=`700 ${sq?36:27}px Figtree, sans-serif`;x.fillText(URL0.replace('https://','').replace(/\/$/,''),P,bottom);
+}
 function end(){
   setSec('cierre','Tu retrato');
   const v=vis();
-  /* Frases destacadas: las respuestas menos comunes primero */
-  const cand=[];
-  for(const q of v){const ph=PH[q.id],rows=rowsFor(q);if(!ph||!rows)continue;const me=rows.find(x=>x.me);if(!me)continue;const t=ph(me.l,me.p,S.a[q.id]);if(t)cand.push({p:me.p,t,c:SEC[q.sec].c})}
-  cand.sort((x,y)=>x.p-y.p);
-  const hl=cand.slice(0,4);
+  const opts=cardOptions();
+  const tu=t=>t.replace(/ Yo (también|tampoco)\.$/,' Como tú.').replace(/ Como yo\.$/,' Como tú.').replace(/Yo le doy un (\d+)\.$/,'Tú le das un $1.');
+  const hl=opts.slice(0,4);
   const secHTML=secKeys().map(k=>{
     const blocks=v.filter(q=>q.sec===k).map(q=>{const rows=rowsFor(q);if(!rows)return '';
       const sub=q.id==='sueldo'?(S.a.sueldo.mode==='local'&&PPP[S.a.pais]?`Comparado con quienes responden desde ${S.a.pais}`:'Comparado con quienes responden en USD'):q.type==='chips'?'Se podía elegir más de una':'';
       return cmpHTML(RT[q.id]||q.title,rows,sub)}).join('');
     return blocks?`<section class="rs" style="--c:${SEC[k].c}"><h2><i></i>${esc(SEC[k].n)}</h2><div class="rg">${blocks}</div></section>`:'';
   }).join('');
+  const share=opts.length?`<aside><div class="sp"><h2>Comparte tu resultado</h2><p class="sub">Elige la frase que más te represente.</p>
+     <canvas id="cv" role="img" aria-label="Tarjeta para compartir"></canvas>
+     <div class="pk"><button id="pv" aria-label="Frase anterior">‹</button><span id="pn"></span><button id="nx" aria-label="Frase siguiente">›</button></div>
+     <div class="seg" role="group" aria-label="Formato"><button data-f="sq" aria-pressed="true">Cuadrada</button><button data-f="ls" aria-pressed="false">Apaisada</button></div>
+     <div class="sb"><button class="btn" id="nshare" hidden>Compartir imagen</button><button class="${navigator.canShare?'ghost':'btn'}" id="dl">Descargar imagen</button><button class="ghost" id="cp">Copiar texto</button>
+      <div class="nets"><a id="n-li" target="_blank" rel="noopener">LinkedIn</a><a id="n-x" target="_blank" rel="noopener">X</a><a id="n-bs" target="_blank" rel="noopener">Bluesky</a><a id="n-wa" target="_blank" rel="noopener">WhatsApp</a></div></div>
+     <p class="note" id="sh">Tu tarjeta nunca incluye sueldo, edad ni género.</p></div></aside>`:'';
   stage.innerHTML=`<div class="q wide in"><h1>¡Gracias! Este es tu retrato.</h1>
   <p class="help">Así encajas entre las personas que hacen ciencia ciudadana en el mundo. Tu respuesta se ha guardado de forma anónima.</p>
-  ${hl.length?`<div class="hl">${hl.map(h=>`<div style="--c:${h.c}"><b>${h.p} %</b><span>${esc(h.t)}</span></div>`).join('')}</div>`:''}
-  ${secHTML}
+  ${hl.length?`<p class="secttl" style="margin-top:24px">Lo que te hace distinto · toca una frase para ponerla en tu tarjeta</p><div class="hl" style="margin-top:10px">${hl.map((h,j)=>`<button data-k="${j}" style="--c:${h.c}" aria-pressed="${j===0}"><b>${h.p} %</b><span>${esc(tu(h.t))}</span></button>`).join('')}</div>`:''}
+  <div class="eg">${share}<div class="res">${secHTML}
   <p class="note" style="margin-top:28px">Basado en 1.247 respuestas hasta hoy (datos de ejemplo en este prototipo). Se irá actualizando: vuelve cuando quieras. El informe completo se publicará en abierto.</p>
-  <div class="split" style="margin-top:18px"><button class="btn" id="share">Copiar enlace de la encuesta</button><button class="ghost" id="again">Volver a empezar</button></div>
-  <p class="note" id="sh"></p></div>`;
+  <div class="split" style="margin-top:18px"><button class="ghost" id="again">Volver a empezar</button></div></div></div></div>`;
   grow(stage);
-  $('#share').onclick=()=>{navigator.clipboard?.writeText(location.href).then(()=>$('#sh').textContent='Enlace copiado.',()=>$('#sh').textContent='No se pudo copiar: '+location.href)};
   $('#again').onclick=()=>{S={i:-1,a:{}};save();render()};
-  ok.textContent='Enviada ✓';ok.disabled=true;hint.innerHTML='';
+  document.body.classList.add('done');
+  if(!opts.length)return;
+  let k=0,fmt='sq';
+  const cv=$('#cv'),msg=$('#sh');
+  const txt=()=>`El ${opts[k].p} % ${opts[k].t} ¿Y tú? Participa en la encuesta mundial de ciencia ciudadana:`;
+  const tags='#CienciaCiudadana #CitSci';
+  const upd=()=>{
+    drawCard(cv,opts[k],fmt);$('#pn').textContent=`Frase ${k+1} de ${opts.length}`;
+    document.querySelectorAll('.hl button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===k));
+    const t=txt(),u=encodeURIComponent(URL0);
+    $('#n-li').href=`https://www.linkedin.com/sharing/share-offsite/?url=${u}`;
+    $('#n-x').href=`https://twitter.com/intent/tweet?text=${encodeURIComponent(t+' '+tags)}&url=${u}`;
+    $('#n-bs').href=`https://bsky.app/intent/compose?text=${encodeURIComponent(t+' '+URL0+' '+tags)}`;
+    $('#n-wa').href=`https://wa.me/?text=${encodeURIComponent(t+' '+URL0)}`;
+  };
+  const blob=()=>new Promise(res=>cv.toBlob(res,'image/png'));
+  document.querySelectorAll('.hl button').forEach(b=>b.onclick=()=>{k=+b.dataset.k;upd();if(innerWidth<980)$('#cv').scrollIntoView({behavior:'smooth',block:'center'})});
+  $('#pv').onclick=()=>{k=(k-1+opts.length)%opts.length;upd()};
+  $('#nx').onclick=()=>{k=(k+1)%opts.length;upd()};
+  document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{fmt=b.dataset.f;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));upd()});
+  $('#dl').onclick=async()=>{const u=URL.createObjectURL(await blob());const a=document.createElement('a');a.href=u;a.download=`mi-ciencia-ciudadana-${fmt==='sq'?'cuadrada':'apaisada'}.png`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);msg.textContent='Imagen descargada.'};
+  $('#cp').onclick=()=>navigator.clipboard?.writeText(`${txt()} ${URL0} ${tags}`).then(()=>msg.textContent='Texto copiado. Pégalo junto a la imagen.',()=>msg.textContent='No se pudo copiar el texto.');
+  const ns=$('#nshare');
+  blob().then(b=>{const f=new File([b],'mi-ciencia-ciudadana.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]}))ns.hidden=false});
+  ns.onclick=async()=>{try{const f=new File([await blob()],'mi-ciencia-ciudadana.png',{type:'image/png'});await navigator.share({files:[f],text:`${txt()} ${URL0} ${tags}`})}catch(e){}};
+  upd();
+  if(document.fonts)document.fonts.load('800 100px Figtree').then(()=>document.fonts.load('600 40px Figtree')).then(upd,()=>{});
 }
 
 ok.onclick=()=>{const q=steps()[S.i];if(q&&q._next&&q._next())return;go(1)};
