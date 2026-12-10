@@ -107,6 +107,7 @@ Con «Prefiero no decirlo» en *pago* no se pregunta ni sueldo ni ingresos.
 - **valorado**: ahora solo pregunta qué le gustaría recibir; antes mezclaba lo que tiene con lo que querría.
 - **Horas**: franjas en lugar del deslizador semanal, que no servía para el voluntariado esporádico.
 - **Sueldo**: el sueldo total para profesionales, lo recibido por becas o contratos para la opción 3 e ingresos del hogar para el voluntariado.
+- **Cierre de cada sección**: la pantalla de entrada de la sección siguiente indica «Has completado…», cuántas preguntas se respondieron y un dato curioso de la historia de la ciencia ciudadana. Nunca muestra comparativas, para no influir en las respuestas; la comparativa completa sigue al final.
 - **Retrato en PDF**: botón «Descargar mi retrato en PDF» con la impresión del navegador (sin terceros). El PDF no incluye el código de respuesta.
 
 ## Cambios en la v3

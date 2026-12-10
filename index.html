@@ -82,6 +82,10 @@ body.done footer{display:none}
 .ss .si>*{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
 .ss .si>:nth-child(2){animation-delay:.38s}.ss .si>:nth-child(3){animation-delay:.46s}.ss .si>:nth-child(4){animation-delay:.54s}.ss .si>:nth-child(5){animation-delay:.62s}
 .ss .si>:first-child{animation-delay:.3s}
+.ss .fin{margin:0 0 30px;padding:14px 16px;border-radius:14px;background:var(--p);box-shadow:0 0 0 1.5px rgba(255,255,255,.45);max-width:56ch}
+.ss .fin .ft{margin:0;font-size:16px;font-weight:700}
+.ss .fin .fd{margin:8px 0 0;font-size:15px;line-height:1.45;opacity:.95}
+@media (max-height:700px){.ss .fin{margin-bottom:18px}.ss .fin .fd{font-size:14px}.ss h1{font-size:clamp(36px,7vw,64px)}}
 @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 .ss .sn{font-size:16px;font-weight:600;opacity:.85;margin:0 0 10px}
 .ss h1{font-size:clamp(44px,8vw,84px);line-height:1;letter-spacing:-.03em;margin:0 0 18px}
@@ -251,6 +255,13 @@ const SEC={
  seguir:{n:'Seguir o dejarlo',c:'#b86e00',d:'Lo que hace que la gente se quede y lo que hace que se vaya. Tu experiencia cuenta mucho aquí.',art:'<path d="M10 70h30l20-40h30"/><path d="M78 20l12 10-12 10M10 30h30l6 12M62 60l-2 10h30M78 60l12 10-12 10"/>'},
  tiempo:{n:'Tiempo y dinero',c:'#0a8a96',d:'Cuántas horas le dedicas y, si cobras, cuánto. En franjas adaptadas a tu país y siempre anónimo.',art:'<circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="34"/><path d="M50 26v24l16 10"/>'},
  cierre:{n:'Para terminar',c:'#3d4a5c',d:'Cómo te sientes, qué cambiarías y cómo llegaste hasta aquí.',art:'<path d="M20 52l20 20 40-44"/><circle cx="50" cy="50" r="46"/>'}};
+/* Al terminar cada sección: dato curioso, nunca una comparativa con otras personas */
+const DATO={
+ tu:'La expresión «ciencia ciudadana» se popularizó a mediados de los años 90, con los trabajos de Alan Irwin en Reino Unido y de Rick Bonney en Estados Unidos.',
+ proy:'El Christmas Bird Count de la Audubon Society se celebra cada invierno desde 1900. Es uno de los proyectos de ciencia ciudadana más antiguos que siguen activos.',
+ motiv:'En 2007, Hanny van Arkel, una profesora neerlandesa voluntaria de Galaxy Zoo, descubrió un objeto astronómico desconocido. Hoy lleva su nombre: Hanny\'s Voorwerp.',
+ seguir:'En 2011, jugadores de Foldit resolvieron en unas tres semanas la estructura de una proteína de un virus parecido al del sida, un problema que llevaba más de diez años abierto.',
+ tiempo:'Los registros de la floración de los cerezos en Kioto se remontan al siglo IX. Hoy se usan para estudiar el cambio climático.'};
 const IC={coord:'<path d="M12 3v4M5 21v-4a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v4M12 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/>',inv:'<circle cx="10" cy="10" r="6"/><path d="M14.5 14.5 20 20"/>',vol:'<path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/>',tec:'<path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 4l-4 16"/>',edu:'<path d="M3 9l9-5 9 5-9 5-9-5zM7 11v5c3 2 7 2 10 0v-5"/>',pub:'<path d="M3 21h18M5 21V10M19 21V10M9 21v-7M15 21v-7M3 10l9-6 9 6z"/>',otro:'<circle cx="6" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="18" cy="12" r="1.5"/>'};
 
 /* Preguntas. cmp = distribución de ejemplo para la barra comparativa */
@@ -417,7 +428,9 @@ function minorEnd(){
 }
 function secScreen(k){
   setSec(k);const o=SEC[k],ks=secKeys(),j=ks.indexOf(k),n=vis().filter(q=>q.sec===k).length;
-  stage.innerHTML=`<section class="ss"><svg class="art" viewBox="0 0 100 100" aria-hidden="true">${o.art}</svg><div class="si">
+  const prev=ks[j-1],pq=prev?vis().filter(q=>q.sec===prev):[],resp=pq.filter(q=>{const a=S.a[q.id];return a!=null&&a!==''&&!(Array.isArray(a)&&!a.length)}).length;
+  const fin=prev?`<div class="fin" style="--p:${SEC[prev].c}"><p class="ft"><span aria-hidden="true">✓</span> Has completado «${esc(SEC[prev].n)}»${resp===pq.length?' · todas respondidas':resp?` · ${resp} de ${pq.length} respondidas`:''}</p>${DATO[prev]?`<p class="fd"><b>¿Sabías que…?</b> ${esc(DATO[prev])}</p>`:''}</div>`:'';
+  stage.innerHTML=`<section class="ss"><svg class="art" viewBox="0 0 100 100" aria-hidden="true">${o.art}</svg><div class="si">${fin}
    <p class="sn">Sección ${j+1} de ${ks.length}</p><h1>${esc(o.n)}</h1><p class="sd">${esc(o.d)}</p>
    <p class="sm">${n} pregunta${n>1?'s':''} · menos de ${Math.max(1,Math.ceil(n*20/60))} min</p>
    <div class="dots" aria-hidden="true">${ks.map((x,m)=>`<span class="${m<j?'done':m==j?'now':''}"></span>`).join('')}</div></div></section>`;
