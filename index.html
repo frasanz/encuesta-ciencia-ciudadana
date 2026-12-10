@@ -35,6 +35,12 @@ button,input,select{font:inherit;color:inherit}
 .bar i{display:block;height:100%;width:0;transition:width .5s ease}
 .meta{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:14px;color:var(--mute)}
 .meta b{color:var(--acc);font-weight:700;transition:color .4s}
+.mr{display:flex;align-items:center;gap:10px}
+.rst{min-height:32px;padding:0 4px;border:0;background:none;color:var(--mute);font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.rst:hover{color:var(--ink)}
+.rst.warn{color:#c62828;font-weight:700}
+.meta b,.mr{white-space:nowrap}
+@media (max-width:600px){.mr:has(.warn) #eta{display:none}}
 main{position:relative;overflow-y:auto;padding:clamp(24px,6vh,72px) max(4vw,16px) 32px}
 .q{max-width:720px;margin:0 auto}
 .q.wide{max-width:1060px}
@@ -229,7 +235,7 @@ footer{display:flex;align-items:center;gap:12px;padding:12px max(4vw,16px) calc(
 <div class="app">
   <div class="top">
     <div class="bar" id="prog"></div>
-    <div class="meta"><b id="sec">Bienvenida</b><span id="eta"></span></div>
+    <div class="meta"><b id="sec">Bienvenida</b><span class="mr"><span id="eta"></span><button class="rst" id="rst" hidden>Reiniciar</button></span></div>
   </div>
   <main id="stage" aria-live="polite"></main>
   <footer>
@@ -367,6 +373,7 @@ function chrome(){
   const left=v.length-done;
   $('#eta').textContent=end?'Terminado':i<1?`${v.length} preguntas · ≈ ${Math.round(v.length*20/60)} min`:`Pregunta ${Math.min(done+1,v.length)} de ${v.length} · ≈ ${Math.max(1,Math.round(left*20/60))} min`;
   back.disabled=i<=0||end;
+  const rst=$('#rst');rst.hidden=i<1||end;rst.classList.remove('warn');rst.textContent='Reiniciar';
   $('footer').classList.toggle('onsec',!!(st[i]&&st[i].type==='sec'));
 }
 function go(d){
@@ -401,7 +408,7 @@ function consent(){
   <ul class="info">
    <li><b>Quién la organiza y para qué</b><p>${TODO('Entidad responsable')} estudia cómo se vive la ciencia ciudadana en el mundo, sobre todo qué motiva a la gente y por qué abandona. Financiación: ${TODO('fuente de financiación')}.</p></li>
    <li><b>Qué te pedimos</b><p>Unos 8 minutos y hasta 29 preguntas. Participar es voluntario: puedes saltar cualquier pregunta y dejar la encuesta cuando quieras.</p></li>
-   <li><b>Qué datos recogemos</b><p>No pedimos tu nombre ni tu email, y no guardamos tu IP. Algunas respuestas juntas (país, papel, edad, sueldo en franjas) podrían llegar a señalar a una persona, así que las tratamos como datos personales y las protegemos.</p></li>
+   <li><b>Qué datos recogemos</b><p>No pedimos tu nombre ni tu email, y no guardamos tu IP. Algunas respuestas juntas (país, papel, edad, sueldo en franjas) podrían llegar a señalar a una persona, así que las tratamos como datos personales y las protegemos. Recuerda que puedes saltarte estas preguntas.</p></li>
    <li><b>Qué haremos con ellos</b><p>Análisis estadístico y un informe público. Publicaremos los datos en abierto solo tras anonimizarlos: agrupando países con pocas respuestas, quitando combinaciones poco frecuentes y revisando a mano las respuestas abiertas. Nunca se publicará una respuesta individual identificable.</p></li>
    <li><b>Dónde y cuánto tiempo</b><p>En servidores de ${TODO('ubicación, p. ej. la Unión Europea')}, con acceso solo para el equipo investigador, durante ${TODO('plazo de conservación')}.</p></li>
    <li><b>Tus derechos</b><p>Como no sabemos quién eres, al enviar te daremos un código para que puedas pedir que eliminemos tu respuesta. Contacto: ${TODO('email de contacto')} · Protección de datos: ${TODO('delegado/a de protección de datos')}.</p></li>
@@ -747,6 +754,8 @@ function end(){
 
 ok.onclick=()=>{const q=steps()[S.i];if(q&&q._next&&q._next())return;go(1)};
 back.onclick=()=>go(-1);
+/* Reiniciar: un segundo clic confirma; borra las respuestas de este dispositivo y vuelve a la portada */
+$('#rst').onclick=e=>{const b=e.currentTarget;if(!b.classList.contains('warn')){b.classList.add('warn');b.textContent='¿Borrar todo? Pulsa otra vez';clearTimeout(b._t);b._t=setTimeout(()=>{b.classList.remove('warn');b.textContent='Reiniciar'},4000);return}S={i:-1,a:{}};save();render()};
 document.addEventListener('keydown',e=>{
   if(e.metaKey||e.ctrlKey||e.altKey)return;
   const tag=e.target.tagName;
