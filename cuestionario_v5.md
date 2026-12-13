@@ -12,14 +12,14 @@ Borrador, 13/12/2026. Implementado en el prototipo (index.html), todavía sin su
 
 | # | Titular | Preguntas |
 |---|---|---|
-| T1 | **Cuánto y cómo se cobra por hacer ciencia ciudadana.** Entre quienes cobran: cuánto, en qué organizaciones y si les parece justo; entre quienes no, si creen que deberían cobrar; y de qué viven los proyectos. | pago, organizacion, sueldo, justo, deberia, apoyo; bloque de coordinación |
-| T2 | **Amor a la ciencia o ganas de cambiar las cosas.** | motivos, motivo3, impacto, logrado |
-| T3 | **Gobernanza.** Quién decide en los proyectos, a quién le importa decidir y si se prefieren proyectos de arriba abajo o de abajo arriba. | decide, influir, prefiere; propio, trato, origen |
-| T4 | **Cuánta ciencia hay en la ciencia ciudadana.** Si se leen artículos, si se conoce el método, quién firma y si la academia se fía de los datos. | fases, publica; lee, metodo, retorno, confia, credito |
+| T1 | **Quién hace ciencia ciudadana.** | rol, anios, pais, temas, horas, perfil |
+| T2 | **Cuánta ciencia hay en la ciencia ciudadana.** Si se leen artículos, si se conoce el método, quién firma y si la academia se fía de los datos. | fases, publica; lee, metodo, retorno, confia, credito |
+| T3 | **Amor a la ciencia o ganas de cambiar las cosas.** | motivos, motivo3, impacto, logrado |
+| T4 | **Gobernanza.** Quién decide en los proyectos, a quién le importa decidir y si se prefieren proyectos de arriba abajo o de abajo arriba. | decide, influir, prefiere; propio, trato, origen |
 | T5 | **La tecnología y la IA: ayuda o barrera.** | stack, ia, iaopina, tecno; bloque de tecnología |
 | T6 | **La ética: cuánto importa y cuánto frena.** | etica, eticafreno, abiertos, consiente |
-| T7 | **Qué frena al sector y cómo está de ánimo.** | situacion, frena, porque, futuro, feliz, cambiar |
-| T8 | **Quién hace ciencia ciudadana.** | rol, anios, pais, temas, horas, perfil |
+| T7 | **Cuánto y cómo se cobra por hacer ciencia ciudadana.** Entre quienes cobran: cuánto, en qué organizaciones y si les parece justo; entre quienes no, si creen que deberían cobrar; y de qué viven los proyectos. | pago, organizacion, sueldo, justo, deberia, apoyo; bloque de coordinación |
+| T8 | **Qué frena al sector y cómo está de ánimo.** | situacion, frena, porque, futuro, feliz, cambiar |
 
 Casi todos los titulares se leen **por país y por papel**, y siempre se redactan como «entre quienes han respondido…». La encuesta describe a quienes respondan, no a todo el sector: no puede estimar qué parte de la gente cobra en cada país ni el tamaño del sector (Pateman et al. 2021; de Pedraza et al. 2010).
 
@@ -87,6 +87,7 @@ Este cruce da el titular de la profesionalización: **qué parte de quienes coor
 - **«Tu proyecto».** Las secciones que preguntan por un proyecto concreto (Gobernanza y los bloques de voluntariado, coordinación e investigación) lo dicen en su pantalla de entrada: «Piensa en tu proyecto principal: el que más tiempo te ocupa ahora» o, en pasado, «Piensa en el último proyecto en el que participaste. Si eran varios, en el que más tiempo te ocupaba».
 - **Orden de las opciones.** Las listas largas sin orden natural, en orden aleatorio para cada persona; las demográficas, en orden alfabético; las escalas, en su orden.
 - **«Prefiero describirlo con mis palabras»** sustituye a todos los «Otro» y abre un campo de texto. Esos textos nunca se publican.
+- **Botones y scroll.** «Atrás», «OK» y «Saltar pregunta» van justo debajo de la pregunta, no al pie de la pantalla. Si el contenido no cabe, se quedan fijos abajo y aparece una flecha «Sigue abajo» que avisa de que hay más opciones. En pantallas bajas, todo se muestra más compacto para evitar el scroll.
 
 ---
 

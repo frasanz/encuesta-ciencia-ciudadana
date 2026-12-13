@@ -28,7 +28,7 @@
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;transition:background .4s}
 button,input,select{font:inherit;color:inherit}
-.app{display:grid;grid-template-rows:auto 1fr auto auto;height:100%}
+.app{display:grid;grid-template-rows:auto 1fr auto;height:100%}
 .top{padding:14px max(4vw,16px) 0}
 .bar{display:flex;gap:4px;height:5px}
 .bar span{flex:1;background:var(--line);border-radius:4px;overflow:hidden}
@@ -41,7 +41,9 @@ button,input,select{font:inherit;color:inherit}
 .rst.warn{color:#c62828;font-weight:700}
 .meta b,.mr{white-space:nowrap}
 @media (max-width:600px){.mr:has(.warn) #eta{display:none}}
-main{position:relative;overflow-y:auto;padding:clamp(24px,6vh,72px) max(4vw,16px) 32px}
+.sc{position:relative;display:flex;flex-direction:column;overflow:hidden auto;min-height:0}
+main{position:relative;flex:none;padding:clamp(18px,4vh,56px) max(4vw,16px) 12px}
+main:has(.ss){flex:1}
 .q{max-width:720px;margin:0 auto}
 .q.wide{max-width:1060px}
 .hl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:24px 0 36px}
@@ -114,7 +116,7 @@ body.done footer{display:none}
 .lead b{color:var(--ink)}
 .secttl{font-size:17px;font-weight:700;margin:0 0 4px}
 @media (prefers-reduced-motion:reduce){.secs li{animation:none}}
-footer.onsec{border-top-color:transparent}
+footer.onsec::before{border-top-color:transparent!important}
 .lnk{min-height:44px;padding:0 6px;border:0;background:none;color:var(--mute);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:15px}
 .lnk:hover{color:var(--ink)}
 input[type=range].untouched::-webkit-slider-thumb{opacity:.45}
@@ -194,11 +196,23 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 .picked{margin-top:12px;font-weight:700;min-height:1.5em}
 .cur{display:flex;gap:8px;align-items:center;margin:-12px 0 20px;font-size:15px;color:var(--mute)}
 .cur select{height:40px;padding:0 10px;border:1.5px solid var(--line);border-radius:9px;background:var(--bg)}
-footer{display:flex;align-items:center;gap:12px;padding:12px max(4vw,16px) calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+/* Los botones van justo debajo de la pregunta; si el contenido no cabe, se quedan pegados abajo. */
+footer{position:sticky;bottom:0;z-index:5;flex:none;display:flex;align-items:center;gap:12px;box-sizing:border-box;width:100%;max-width:calc(720px + 2*max(4vw,16px));margin:0 auto;padding:12px max(4vw,16px) 14px;border-top:1px solid transparent}
+footer::before{content:"";position:absolute;z-index:-1;inset:-1px -100vmax 0;background:var(--bg);border-top:1px solid transparent;transition:background .4s}
+footer.wide{max-width:calc(1060px + 2*max(4vw,16px))}
+footer.more::before{border-top-color:var(--line)}
+#more{position:absolute;left:50%;top:-52px;translate:-50% 0;display:none;align-items:center;gap:8px;min-height:40px;padding:0 16px 0 12px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.22)}
+#more svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;animation:nudge 1.4s ease-in-out infinite}
+footer.more #more{display:inline-flex}
+@keyframes nudge{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+@media (prefers-reduced-motion:reduce){#more svg{animation:none}}
+/* Pantallas bajas (portátiles): todo un poco más compacto para evitar el scroll. */
+@media (max-height:820px){main{padding-top:18px}h1{font-size:clamp(24px,3.4vw,34px)}.help{margin-bottom:16px}.opts{gap:7px}.opt{min-height:46px;padding:7px 14px}}
+@media (min-width:900px){.q:has(.info){max-width:1000px}.info{grid-template-columns:1fr 1fr;gap:10px}.info li{padding:11px 14px}.q:has(.info) .chk{display:inline-flex;width:calc(50% - 8px);margin-right:6px;box-sizing:border-box;vertical-align:top}}
 .btn{min-height:46px;padding:0 22px;border:0;border-radius:11px;background:var(--acc);color:#fff;font-weight:700;cursor:pointer;transition:opacity .15s,background .4s}
 .btn:disabled{opacity:.35;cursor:default}
 .ghost{min-height:46px;padding:0 14px;border:1.5px solid var(--line);border-radius:11px;background:transparent;cursor:pointer}
-.ghost:disabled{visibility:hidden}
+.ghost:disabled{display:none}
 .hint{margin-left:auto;font-size:14px;color:var(--mute)}
 .hint kbd{font:inherit;font-weight:700;padding:1px 6px;border:1px solid var(--line);border-radius:5px}
 :focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 60%,transparent);outline-offset:2px}
@@ -211,7 +225,7 @@ footer{display:flex;align-items:center;gap:12px;padding:12px max(4vw,16px) calc(
 @media (max-width:600px){.hint{display:none}.k{display:none}footer .btn{flex:1}}
 @media print{
  :root{color-scheme:light}
- html,body,.app{height:auto;display:block;background:#fff}
+ html,body,.app,.sc{height:auto;display:block;background:#fff;overflow:visible}
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact;animation:none!important;transition:none!important}
  .top,footer,.eg aside,.priv,.noprint{display:none!important}
  main{overflow:visible;padding:0}
@@ -277,13 +291,16 @@ footer{display:flex;align-items:center;gap:12px;padding:12px max(4vw,16px) calc(
     <div class="bar" id="prog"></div>
     <div class="meta"><b id="sec">Bienvenida</b><span class="mr"><span id="eta"></span><button class="rst" id="rst" hidden>Reiniciar</button></span></div>
   </div>
+  <div class="sc" id="sc">
   <main id="stage" aria-live="polite"></main>
   <footer>
+    <button id="more" type="button" aria-label="Hay más contenido abajo: bajar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>Sigue abajo</button>
     <button class="ghost" id="back" aria-label="Pregunta anterior">← Atrás</button>
     <button class="btn" id="ok">Empezar</button>
     <button class="lnk" id="skip" hidden>Saltar pregunta</button>
     <span class="hint" id="hint">Pulsa <kbd>Enter ↵</kbd></span>
   </footer>
+  </div>
   <!-- Pie común a todas las páginas (mismo marcado y estilo que en tools/paginas.py) -->
   <nav class="sf" aria-label="Más información"><a href="para-que.html">Para qué</a><a href="privacidad.html">Privacidad</a><a href="datos.html">Datos abiertos</a><a href="metodologia.html">Metodología</a><a href="preguntas.html">Preguntas frecuentes</a><a href="difundir.html">Difundir</a><a href="aviso-legal.html">Aviso legal</a><a href="resultados.html">Resultados</a></nav>
 </div>
@@ -528,7 +545,13 @@ try{Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
 if(CTRL!=null)S.ctrl=CTRL==='1';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const $=s=>document.querySelector(s);
-const stage=$('#stage'),ok=$('#ok'),back=$('#back'),hint=$('#hint');
+const stage=$('#stage'),ok=$('#ok'),back=$('#back'),hint=$('#hint'),sc=$('#sc');
+/* Flecha «Sigue abajo»: aparece cuando queda contenido por debajo de lo que se ve. */
+function moreCheck(){const f=$('footer');f.classList.toggle('wide',!!stage.querySelector('.q.wide,.info'));f.classList.toggle('more',sc.scrollHeight-sc.scrollTop-sc.clientHeight>12)}
+sc.addEventListener('scroll',moreCheck,{passive:true});addEventListener('resize',moreCheck);
+new MutationObserver(moreCheck).observe(stage,{childList:true,subtree:true,attributes:true});
+if(window.ResizeObserver)new ResizeObserver(moreCheck).observe(stage);
+$('#more').onclick=()=>sc.scrollBy({top:sc.clientHeight*.75,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const vis=()=>Q.filter(q=>!q.show||q.show(S.a));
 let revealed=false,onKey=null;
@@ -554,7 +577,7 @@ function go(d){
 function render(){
   revealed=false;onKey=null;document.body.classList.remove('done');
   const st=steps();chrome();
-  stage.scrollTop=0;
+  sc.scrollTop=0;
   const skip=$('#skip');skip.hidden=true;
   if(S.minor)return minorEnd();
   if(S.i<0)return intro();
