@@ -1,0 +1,22 @@
+Eres metodólogo/a de encuestas especializado/a en ciencia ciudadana. Estamos diseñando la encuesta mundial «El estado de la ciencia ciudadana en el mundo»: anónima, en línea, unos 10 minutos, para personas adultas que hacen o han hecho ciencia ciudadana en cualquier papel (voluntariado, coordinación, investigación, tecnología, educación, gestión pública). Sigue el modelo de las encuestas de estado de un sector, como la de Stack Overflow: quién participa, dónde está profesionalizada, cuánto se cobra por país (en franjas), quién decide en los proyectos (gobernanza, de arriba abajo o de abajo arriba), ciencia frente a cambio social o político, si se leen artículos científicos y se conoce el método, herramientas e IA, ética y datos, barreras.
+
+Abajo tienes el texto completo de un artículo, con marcas [[PÁGINA n]] al inicio de cada página del PDF. Extrae SOLO lo que el artículo dice o muestra, en estas categorías:
+
+1. Constructos medidos y cómo (enunciados de los ítems, escalas, opciones de respuesta).
+2. Hallazgos que afectan al diseño de preguntas: qué motivaciones o razones de abandono pesan más, qué cambia con el tiempo, la intensidad, el papel o el país.
+3. Recomendaciones de diseño: redacción, orden, formato, longitud, demografía, consentimiento, privacidad.
+4. Advertencias metodológicas: sesgos, validez intercultural, limitaciones de la muestra.
+5. Ítems que podríamos reutilizar literalmente, en su idioma original.
+
+Reglas:
+- Cada afirmación lleva una cita literal copiada exactamente del texto (máx. 40 palabras) y su número de página según las marcas [[PÁGINA n]]. Sin cita, no la incluyas.
+- No completes con conocimiento general ni con otros estudios.
+- Si el artículo no dice nada de una categoría, no inventes entradas para ella.
+- Escribe en español, pero deja las citas y los ítems en el idioma original.
+
+Devuelve solo JSON válido con este esquema:
+{"articulo": "autores, año, título", "tipo_estudio": "...", "muestra": "...",
+ "items": [{"categoria": 1, "afirmacion": "...", "cita": "...", "pagina": 1,
+            "aplica_a": "profesionalizacion|sueldo|gobernanza|ciencia_vs_cambio|ciencia_por_dentro|tecnologia|ia|etica|barreras|motivaciones|demografia|consentimiento|metodo_encuesta|otro"}]}
+
+ARTÍCULO:

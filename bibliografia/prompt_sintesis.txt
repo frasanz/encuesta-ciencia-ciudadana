@@ -1,0 +1,11 @@
+Tienes las extracciones JSON de 20 artículos sobre participantes en ciencia ciudadana (cada ítem trae una cita literal ya verificada contra el PDF y su página), y el borrador de cambios de la v5 de nuestra encuesta: mundial, anónima, en línea, unos 10 minutos, para adultos que hacen o han hecho ciencia ciudadana en cualquier papel.
+
+Produce en español, en Markdown:
+
+1. Las 10–15 mejores prácticas para la encuesta, ordenadas por impacto en la calidad de los datos. En cada una: qué hacer, por qué, y los artículos y citas que la apoyan. Si solo la apoya un estudio, dilo.
+2. Pregunta a pregunta del borrador: qué respalda la literatura, qué contradice y qué cambiarías, con cita. Señala en negrita los cambios que consideres IMPORTANTES (afectan a la validez o a la comparabilidad), separados de los menores.
+3. Desacuerdos entre artículos, sin resolverlos artificialmente.
+4. Huecos: decisiones del borrador que ningún artículo respalda.
+
+Reglas: usa solo las extracciones, sin conocimiento externo. Cada afirmación cita [Autor año, p. n]. No inventes citas: usa las de las extracciones. Ten en cuenta que la encuesta es mundial y dura unos 10 minutos; cada pregunta nueva tiene coste.
+
