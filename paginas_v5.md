@@ -33,14 +33,14 @@ Esta encuesta quiere ser un retrato del sector hecho con las respuestas de quien
 
 ### Qué queremos saber
 
-1. **Cuánto y cómo se cobra.** Quién trabaja en esto, en qué organizaciones, con qué sueldo y si le parece justo. Y quién lo hace sin cobrar.
-2. **Amor a la ciencia o ganas de cambiar las cosas.** Qué mueve a la gente y qué impacto le importa.
-3. **Gobernanza.** Si los proyectos nacen dentro o fuera de las instituciones, quién puede intervenir en las decisiones y a quién le importa.
-4. **Cuánta ciencia hay dentro.** Si se leen artículos, si se conoce el método, quién firma las publicaciones.
+1. **Quién hace ciencia ciudadana.** En qué papel, desde dónde y desde cuándo.
+2. **Cuánta ciencia hay dentro.** Si se leen artículos, si se conoce el método, quién firma las publicaciones.
+3. **Amor a la ciencia o ganas de cambiar las cosas.** Qué mueve a la gente y qué impacto le importa.
+4. **Gobernanza.** Si los proyectos nacen dentro o fuera de las instituciones, quién puede intervenir en las decisiones y a quién le importa.
 5. **Tecnología e inteligencia artificial.** Qué herramientas se usan y si ayudan o son una barrera.
 6. **Ética.** Qué aspectos importan y cuándo frenan.
-7. **Qué frena al sector** y cómo está de ánimo.
-8. **Quién hace ciencia ciudadana.**
+7. **Cuánto y cómo se cobra.** Quién trabaja en esto, en qué organizaciones, con qué sueldo y si le parece justo. Y quién lo hace sin cobrar.
+8. **Qué frena al sector** y cómo está de ánimo.
 
 ### Para quién es
 
