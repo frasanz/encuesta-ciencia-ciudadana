@@ -4,6 +4,8 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
 a{color:var(--acc);text-underline-offset:3px}
 .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;padding:14px max(4vw,16px);border-bottom:1px solid var(--line)}
+.tr{display:flex;align-items:center;gap:8px 16px}
+.lang{font-size:14px;font-weight:600;color:var(--mute);text-decoration:underline;text-underline-offset:3px}
 .home{font-weight:800;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
 .go,a.cta{display:inline-grid;place-items:center;min-height:44px;padding:0 18px;border-radius:11px;background:var(--acc);color:#fff;font-weight:700;text-decoration:none;font-size:16px}
 main{max-width:760px;margin:0 auto;padding:clamp(28px,6vh,64px) max(4vw,16px) 56px}
@@ -33,4 +35,4 @@ main a{overflow-wrap:anywhere}
 @media (min-width:900px){.sf{justify-content:center}}
 @media print{.sf{display:none}}
 :focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 60%,transparent);outline-offset:2px}
-@media print{.top .go{display:none}}
+@media print{.top .go,.top .lang{display:none}}

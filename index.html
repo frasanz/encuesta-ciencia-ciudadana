@@ -33,9 +33,9 @@ button,input,select{font:inherit;color:inherit}
 .bar{display:flex;gap:4px;height:5px}
 .bar span{flex:1;background:var(--line);border-radius:4px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;transition:width .5s ease}
-.meta{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:14px;color:var(--mute)}
+.meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;margin-top:10px;font-size:14px;color:var(--mute)}
 .meta b{color:var(--acc);font-weight:700;transition:color .4s}
-.mr{display:flex;align-items:center;gap:10px}
+.mr{display:flex;align-items:center;gap:10px;margin-left:auto}
 .rst{min-height:32px;padding:0 4px;border:0;background:none;color:var(--mute);font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .rst:hover{color:var(--ink)}
 .rst.warn{color:#c62828;font-weight:700}
@@ -234,7 +234,7 @@ footer.more #more{display:inline-flex}
  .hl button{box-shadow:none!important}
  .cmp,.hl button{break-inside:avoid}
  .rs h2{break-after:avoid}
- .q.wide::after{content:'El estado de la ciencia ciudadana en el mundo · frasanz.github.io/encuesta-ciencia-ciudadana';display:block;margin-top:24px;font-size:12px;color:#646b73}
+ .q.wide::after{content:var(--pf,'El estado de la ciencia ciudadana en el mundo · frasanz.github.io/encuesta-ciencia-ciudadana');display:block;margin-top:24px;font-size:12px;color:#646b73}
 }
 /* v5: ordenar tocando, esto o aquello, «Prefiero describirlo» */
 .tap .opt .k:empty{background:transparent}
@@ -289,7 +289,7 @@ footer.more #more{display:inline-flex}
 <div class="app">
   <div class="top">
     <div class="bar" id="prog"></div>
-    <div class="meta"><b id="sec">Bienvenida</b><span class="mr"><span id="eta"></span><button class="rst" id="rst" hidden>Reiniciar</button></span></div>
+    <div class="meta"><b id="sec">Bienvenida</b><span class="mr"><span id="eta"></span><button class="rst" id="lang" type="button"></button><button class="rst" id="rst" hidden>Reiniciar</button></span></div>
   </div>
   <div class="sc" id="sc">
   <main id="stage" aria-live="polite"></main>
@@ -309,8 +309,25 @@ footer.more #more{display:inline-flex}
 <script src="vendor/d3.min.js"></script>
 <script src="vendor/topojson-client.min.js"></script>
 <script src="vendor/countries-110m.js"></script>
+<script src="i18n/en.js"></script>
 <script>
 {
+/* Idiomas. El español es el idioma de origen: las respuestas se guardan siempre con su texto en español,
+   así que los saltos y las comparativas no dependen del idioma y se puede cambiar a mitad de encuesta.
+   Las traducciones están en i18n/<idioma>.js, indexadas por el texto español. Lo que falte se ve en español
+   y queda apuntado en window.ccI18nMissing; window.ccI18nCheck() revisa todos los textos de las preguntas. */
+const LANGS={es:'Español',en:'English'};
+const I18N=window.CC_I18N||{};
+const TITLE='El estado de la ciencia ciudadana en el mundo';
+let LANG=(()=>{const p=new URLSearchParams(location.search).get('lang');let st=null;try{st=localStorage.getItem('cc-lang')}catch(e){}
+  const l=p||st||((navigator.language||'es').toLowerCase().startsWith('es')?'es':'en');return LANGS[l]&&(l==='es'||I18N[l])?l:'es'})();
+const MISS=window.ccI18nMissing=new Set();
+/* DONE: textos ya traducidos con variables (p. ej. un título que lleva una cifra), para no darlos por pendientes si pasan otra vez por tr() */
+const DONE=new Set();
+const tr=(t,v)=>{let o=t;if(LANG!=='es'&&t!=null&&t!==''){const d=I18N[LANG].s;if(d[t]!=null)o=d[t];else if(!DONE.has(t))MISS.add(t)}if(!v)return o;o=String(o).replace(/\{(\w+)\}/g,(m,k)=>v[k]??m);DONE.add(o);return o};
+const PRE=()=>LANG==='es'?'':LANG+'/';
+const NAV=[['para-que','Para qué'],['privacidad','Privacidad'],['datos','Datos abiertos'],['metodologia','Metodología'],['preguntas','Preguntas frecuentes'],['difundir','Difundir'],['aviso-legal','Aviso legal'],['resultados','Resultados']];
+const ML=a=>`<a href="mailto:${a}">${a}</a>`;
 const BLK='<circle cx="50" cy="36" r="14"/><path d="M24 86c0-15 12-26 26-26s26 11 26 26"/><rect x="8" y="8" width="84" height="84" rx="16"/>';
 const SEC={
  tu:{n:'Sobre ti',c:'#2457ff',d:'Empezamos por lo básico: si participas ahora, qué haces, desde cuándo y desde dónde.',art:'<circle cx="50" cy="36" r="16"/><path d="M18 92c0-18 14-32 32-32s32 14 32 32"/><circle cx="50" cy="50" r="46"/>'},
@@ -513,7 +530,7 @@ const Q=[
   past:{title:'¿Cuál era tu sueldo bruto anual aproximado?'},
   alt:a=>/^A veces/.test(a.pago||'')&&{title:past(a)?'¿Cuánto recibías al año por ciencia ciudadana?':'¿Cuánto recibes al año por ciencia ciudadana?',help:'Es anónimo. La suma aproximada, en bruto, de becas, contratos y encargos en un año. Las franjas se adaptan a tu país.'}},
  {id:'sueldo2',sec:'dinero',type:'single',why:'Para saber cuánto se paga por este trabajo en cada país: hoy nadie lo sabe. Solo comparamos con tu país cuando hay al menos 30 respuestas, y nunca publicamos la respuesta de nadie.',show:a=>cobra(a)&&(a.sueldo||{}).label===NO,title:'¿Y aproximadamente?',help:'Solo una idea, sin cifras. Es la cifra central de tu país (dato de ejemplo en este prototipo).',
-  alt:a=>{const [cur,f]=PPP[a.pais]||['USD',1];const v=new Intl.NumberFormat('es',{style:'currency',currency:cur,maximumFractionDigits:0}).format(niceN(30000*f));return {title:`¿Y aproximadamente? ¿${past(a)?'Ganabas':'Ganas'} más o menos de ${v} al año?`}},
+  alt:a=>{const [cur,f]=PPP[a.pais]||['USD',1];const v=new Intl.NumberFormat(LANG,{style:'currency',currency:cur,maximumFractionDigits:0}).format(niceN(30000*f));return {title:tr(past(a)?'¿Y aproximadamente? ¿Ganabas más o menos de {v} al año?':'¿Y aproximadamente? ¿Ganas más o menos de {v} al año?',{v})}},
   opts:[['Menos'],['Más o menos eso'],['Más'],[NO]]},
  {id:'ingresos',sec:'dinero',type:'salary',show:voluntario,why:'Para saber quién puede permitirse, o quiere, hacer ciencia ciudadana sin remuneración. Si casi todo el voluntariado viniera de hogares con ingresos altos, eso diría mucho del sector. Solo publicamos resultados de grupos grandes, nunca la respuesta de nadie.',title:'¿Cuáles son los ingresos anuales de tu hogar, aproximados?',help:'Es anónimo. En bruto, sumando a todas las personas que viven contigo.'},
  {id:'justo',sec:'dinero',type:'single',show:cobra,title:'¿Te parece justo lo que cobras?',help:'Para el trabajo que haces y el país en el que vives.',past:{title:'¿Te parecía justo lo que cobrabas?',help:'Para el trabajo que hacías y el país en el que vivías.'},
@@ -568,16 +585,16 @@ let revealed=false,onKey=null;
 const steps=()=>{const out=[{type:'consent'}];let last=null;for(const q of vis()){if(q.sec!==last){if(last&&!S.ctrl)out.push({type:'fb',sec:last});out.push({type:'sec',sec:q.sec});last=q.sec}out.push(q)}return out};
 const isQ=x=>x.type!=='sec'&&x.type!=='consent'&&x.type!=='fb';
 const secKeys=()=>[...new Set(vis().map(q=>q.sec))];
-function setSec(k,label){const o=SEC[k]||{n:'Bienvenida',c:'#2457ff'};document.documentElement.style.setProperty('--acc',o.c);$('#sec').textContent=label||o.n}
+function setSec(k,label){const o=SEC[k]||{n:'Bienvenida',c:'#2457ff'};document.documentElement.style.setProperty('--acc',o.c);$('#sec').textContent=label||tr(o.n)}
 function chrome(){
   const st=steps(),v=vis(),i=S.i,end=i>=st.length;
   const done=end?v.length:i<0?0:st.slice(0,i).filter(isQ).length;
   let acc=0;
   $('#prog').innerHTML=secKeys().map(k=>{const n=v.filter(q=>q.sec===k).length,d=Math.max(0,Math.min(n,done-acc));acc+=n;return `<span style="flex:${n}"><i style="width:${d/n*100}%;background:${SEC[k].c}"></i></span>`}).join('');
   const left=v.length-done;
-  $('#eta').textContent=end?'Terminado':i<1?`${v.length} preguntas · ≈ ${Math.round(v.length*17/60)} min`:`Pregunta ${Math.min(done+1,v.length)} de ${v.length} · ≈ ${Math.max(1,Math.round(left*17/60))} min`;
+  $('#eta').textContent=end?tr('Terminado'):i<1?tr('{n} preguntas · ≈ {m} min',{n:v.length,m:Math.round(v.length*17/60)}):tr('Pregunta {a} de {b} · ≈ {m} min',{a:Math.min(done+1,v.length),b:v.length,m:Math.max(1,Math.round(left*17/60))});
   back.disabled=i<=0||end;
-  const rst=$('#rst');rst.hidden=i<1||end;rst.classList.remove('warn');rst.textContent='Reiniciar';
+  const rst=$('#rst');rst.hidden=i<1||end;rst.classList.remove('warn');rst.textContent=tr('Reiniciar');
   $('footer').classList.toggle('onsec',!!(st[i]&&st[i].type==='sec'));
 }
 function go(d){
@@ -598,60 +615,61 @@ function render(){
   skip.hidden=false;skip.onclick=()=>{delete S.a[q.id];save();go(1)};
   setSec(q.sec);
   const v=vis(),qi=v.indexOf(q);
-  const head=`<p class="num">${SEC[q.sec].n} · ${v.filter(x=>x.sec===q.sec).indexOf(q)+1} de ${v.filter(x=>x.sec===q.sec).length}</p><h1>${esc(txt(q).title)}</h1><p class="help">${esc(txt(q).help)}</p>${q.why?`<details class="why"><summary><span class="qm" aria-hidden="true">?</span>Esta pregunta es voluntaria. ¿Por qué te la hacemos?</summary><p>${esc(q.why)}</p><p><b>No tienes que responderla.</b> Puedes pulsar «Saltar pregunta», abajo, o elegir «Prefiero no decirlo». Seguirás con la encuesta exactamente igual.</p></details>`:''}`;
+  const head=`<p class="num">${esc(tr(SEC[q.sec].n))} · ${tr('{a} de {b}',{a:v.filter(x=>x.sec===q.sec).indexOf(q)+1,b:v.filter(x=>x.sec===q.sec).length})}</p><h1>${esc(tr(txt(q).title))}</h1><p class="help">${esc(tr(txt(q).help))}</p>${q.why?`<details class="why"><summary><span class="qm" aria-hidden="true">?</span>${tr('Esta pregunta es voluntaria. ¿Por qué te la hacemos?')}</summary><p>${esc(tr(q.why))}</p><p>${tr('<b>No tienes que responderla.</b> Puedes pulsar «Saltar pregunta», abajo, o elegir «Prefiero no decirlo». Seguirás con la encuesta exactamente igual.')}</p></details>`:''}`;
   stage.innerHTML=`<div class="q in">${head}<div id="body"></div></div>`;
   ({single,chips,slider,map,tap,pair,multi,text,salary})[q.type](q,$('#body'));
 }
 /* Información y consentimiento. Los textos resaltados están por completar con los datos de la entidad. */
 const TODO=t=>`<span class="todo">${t}</span>`;
 function consent(){
-  setSec();$('#sec').textContent='Antes de empezar';
+  setSec();$('#sec').textContent=tr('Antes de empezar');
   const c=S.consent||{};
-  stage.innerHTML=`<div class="q in"><h1>Antes de empezar</h1>
-  <p class="help">Lo esencial sobre tu participación. Son dos minutos de lectura.</p>
+  const LI=(t,k,v)=>`<li><b>${tr(t)}</b><p>${tr(k,v)}</p></li>`,FP=(t,k,v)=>`<p><b>${tr(t)}</b> ${tr(k,v)}</p>`;
+  stage.innerHTML=`<div class="q in"><h1>${tr('Antes de empezar')}</h1>
+  <p class="help">${tr('Lo esencial sobre tu participación. Son dos minutos de lectura.')}</p>
   <ul class="info">
-   <li><b>Quién la organiza y para qué</b><p>La Fundación Ibercivis quiere conocer el estado de la ciencia ciudadana en el mundo: quién la hace, en qué condiciones, qué la favorece y qué la frena. Financiación: ${TODO('fuente de financiación')}.</p></li>
-   <li><b>Qué te pedimos</b><p>Unos 11 minutos y alrededor de 40 preguntas, según tu papel. Participar es voluntario: puedes saltar cualquier pregunta y dejar la encuesta cuando quieras.</p></li>
-   <li><b>Qué datos recogemos</b><p>No pedimos tu nombre ni tu email, y no guardamos tu IP. Algunas respuestas juntas (país, papel, edad, sueldo en franjas) podrían llegar a señalar a una persona, así que las tratamos como datos personales y las protegemos. Recuerda que puedes saltarte estas preguntas.</p></li>
-   <li><b>Qué haremos con ellos</b><p>Análisis estadístico y un informe público. Dos meses después del cierre publicaremos los datos en abierto (licencia CC BY 4.0), solo tras anonimizarlos: agrupando países con pocas respuestas, quitando combinaciones poco frecuentes y revisando a mano las respuestas abiertas. Nunca se publicará una respuesta individual identificable ni los textos que escribas.</p></li>
-   <li><b>Dónde y cuánto tiempo</b><p>En servidores de ${TODO('ubicación, p. ej. la Unión Europea')}, con acceso solo para el equipo de investigación de Ibercivis. Los datos sin anonimizar se borran 12 meses después del cierre de la encuesta.</p></li>
-   <li><b>Tus derechos</b><p>Puedes abandonar la encuesta o retirar tu consentimiento en cualquier momento, sin que eso afecte a lo ya tratado. Como no sabemos quién eres, al finalizar la encuesta recibirás un código con el que puedes solicitar que eliminemos tu respuesta, hasta que se publiquen los datos anonimizados. Con ese código puedes ejercer también tus derechos de acceso, rectificación, supresión, limitación y portabilidad escribiendo a <a href="mailto:ethics@ibercivis.es">ethics@ibercivis.es</a>, y puedes reclamar ante la autoridad de protección de datos competente. Contacto: <a href="mailto:info@ibercivis.es">info@ibercivis.es</a> · Protección de datos: ${TODO('delegado/a de protección de datos')}.</p></li>
+   ${LI('Quién la organiza y para qué','La Fundación Ibercivis quiere conocer el estado de la ciencia ciudadana en el mundo: quién la hace, en qué condiciones, qué la favorece y qué la frena. Financiación: {f}.',{f:TODO(tr('fuente de financiación'))})}
+   ${LI('Qué te pedimos','Unos 11 minutos y alrededor de 40 preguntas, según tu papel. Participar es voluntario: puedes saltar cualquier pregunta y dejar la encuesta cuando quieras.')}
+   ${LI('Qué datos recogemos','No pedimos tu nombre ni tu email, y no guardamos tu IP. Algunas respuestas juntas (país, papel, edad, sueldo en franjas) podrían llegar a señalar a una persona, así que las tratamos como datos personales y las protegemos. Recuerda que puedes saltarte estas preguntas.')}
+   ${LI('Qué haremos con ellos','Análisis estadístico y un informe público. Dos meses después del cierre publicaremos los datos en abierto (licencia CC BY 4.0), solo tras anonimizarlos: agrupando países con pocas respuestas, quitando combinaciones poco frecuentes y revisando a mano las respuestas abiertas. Nunca se publicará una respuesta individual identificable ni los textos que escribas.')}
+   ${LI('Dónde y cuánto tiempo','En servidores de {u}, con acceso solo para el equipo de investigación de Ibercivis. Los datos sin anonimizar se borran 12 meses después del cierre de la encuesta.',{u:TODO(tr('ubicación, p. ej. la Unión Europea'))})}
+   ${LI('Tus derechos','Puedes abandonar la encuesta o retirar tu consentimiento en cualquier momento, sin que eso afecte a lo ya tratado. Como no sabemos quién eres, al finalizar la encuesta recibirás un código con el que puedes solicitar que eliminemos tu respuesta, hasta que se publiquen los datos anonimizados. Con ese código puedes ejercer también tus derechos de acceso, rectificación, supresión, limitación y portabilidad escribiendo a {e}, y puedes reclamar ante la autoridad de protección de datos competente. Contacto: {i} · Protección de datos: {d}.',{e:ML('ethics@ibercivis.es'),i:ML('info@ibercivis.es'),d:TODO(tr('delegado/a de protección de datos'))})}
   </ul>
-  <details class="full"><summary>Información completa</summary>
-   <p><b>Riesgos y beneficios.</b> El riesgo es bajo: no hay preguntas sobre salud, ideología ni otros datos especialmente protegidos. No hay compensación económica. A cambio, al final verás tus respuestas en relación con las del resto y podrás leer el informe.</p>
-   <p><b>Resúmenes de sección.</b> Para saber si los resúmenes que aparecen al terminar cada sección influyen en las respuestas, a un 15 % de las personas, elegidas al azar, no se los mostramos. Todo el mundo ve el retrato final.</p>
-   <p><b>Base legal.</b> Tu consentimiento (art. 6.1.a del RGPD). Puedes retirarlo en cualquier momento antes de enviar simplemente cerrando la página.</p>
-   <p><b>Tu dispositivo.</b> Mientras respondes, tus respuestas se guardan solo en tu navegador para que puedas continuar si cierras la página. Al final podrás borrarlas de este dispositivo.</p>
-   <p><b>Difusión.</b> Si alguien te ha pedido que respondas (tu organización, tu proyecto), no tienes ninguna obligación de hacerlo.</p>
-   <p><b>Aprobación ética.</b> Estudio aprobado por ${TODO('comité de ética')} con referencia ${TODO('número de referencia')}.</p>
+  <details class="full"><summary>${tr('Información completa')}</summary>
+   ${FP('Riesgos y beneficios.','El riesgo es bajo: no hay preguntas sobre salud, ideología ni otros datos especialmente protegidos. No hay compensación económica. A cambio, al final verás tus respuestas en relación con las del resto y podrás leer el informe.')}
+   ${FP('Resúmenes de sección.','Para saber si los resúmenes que aparecen al terminar cada sección influyen en las respuestas, a un 15 % de las personas, elegidas al azar, no se los mostramos. Todo el mundo ve el retrato final.')}
+   ${FP('Base legal.','Tu consentimiento (art. 6.1.a del RGPD). Puedes retirarlo en cualquier momento antes de enviar simplemente cerrando la página.')}
+   ${FP('Tu dispositivo.','Mientras respondes, tus respuestas se guardan solo en tu navegador para que puedas continuar si cierras la página. Al final podrás borrarlas de este dispositivo.')}
+   ${FP('Difusión.','Si alguien te ha pedido que respondas (tu organización, tu proyecto), no tienes ninguna obligación de hacerlo.')}
+   ${FP('Aprobación ética.','Estudio aprobado por {c} con referencia {r}.',{c:TODO(tr('comité de ética')),r:TODO(tr('número de referencia'))})}
   </details>
-  <p class="note" style="margin:14px 0">Todo el detalle en <a href="privacidad.html" target="_blank">Privacidad</a> y <a href="datos.html" target="_blank">Datos abiertos</a> (se abren en otra pestaña).</p>
-  <label class="chk"><input type="checkbox" id="c18" ${c.adult?'checked':''}><span>Tengo 18 años o más</span></label>
-  <label class="chk"><input type="checkbox" id="cok" ${c.ok?'checked':''}><span>He leído la información y acepto participar de forma voluntaria</span></label>
-  <button class="lnk" id="minor">Tengo menos de 18 años</button></div>`;
+  <p class="note" style="margin:14px 0">${tr('Todo el detalle en {p} y {d} (se abren en otra pestaña).',{p:`<a href="${PRE()}privacidad.html" target="_blank">${tr('Privacidad')}</a>`,d:`<a href="${PRE()}datos.html" target="_blank">${tr('Datos abiertos')}</a>`})}</p>
+  <label class="chk"><input type="checkbox" id="c18" ${c.adult?'checked':''}><span>${tr('Tengo 18 años o más')}</span></label>
+  <label class="chk"><input type="checkbox" id="cok" ${c.ok?'checked':''}><span>${tr('He leído la información y acepto participar de forma voluntaria')}</span></label>
+  <button class="lnk" id="minor">${tr('Tengo menos de 18 años')}</button></div>`;
   const upd=()=>{S.consent={adult:$('#c18').checked,ok:$('#cok').checked};save();setOk('Acepto y empiezo',S.consent.adult&&S.consent.ok)};
   $('#c18').onchange=upd;$('#cok').onchange=upd;upd();
   $('#minor').onclick=()=>{S.minor=true;save();render()};
-  hint.innerHTML='Marca las dos casillas para continuar';
+  hint.innerHTML=tr('Marca las dos casillas para continuar');
 }
 function minorEnd(){
-  setSec();$('#sec').textContent='Gracias';
-  stage.innerHTML=`<div class="q in"><h1>Gracias por tu interés</h1>
-  <p class="help" style="font-size:19px">Esta encuesta es solo para mayores de 18 años, así que no podemos recoger tus respuestas. Nos alegra mucho que hagas ciencia ciudadana: ¡sigue así!</p>
-  <p class="help">No hemos guardado ninguna respuesta tuya.</p>
-  <button class="ghost" id="back18">Me he equivocado, tengo 18 años o más</button></div>`;
+  setSec();$('#sec').textContent=tr('Gracias');
+  stage.innerHTML=`<div class="q in"><h1>${tr('Gracias por tu interés')}</h1>
+  <p class="help" style="font-size:19px">${tr('Esta encuesta es solo para mayores de 18 años, así que no podemos recoger tus respuestas. Nos alegra mucho que hagas ciencia ciudadana: ¡sigue así!')}</p>
+  <p class="help">${tr('No hemos guardado ninguna respuesta tuya.')}</p>
+  <button class="ghost" id="back18">${tr('Me he equivocado, tengo 18 años o más')}</button></div>`;
   $('#back18').onclick=()=>{S.minor=false;S.i=0;save();render()};
   document.body.classList.add('done');
 }
 function secScreen(k){
   setSec(k);const o=SEC[k],ks=secKeys(),j=ks.indexOf(k),n=vis().filter(q=>q.sec===k).length;
   stage.innerHTML=`<section class="ss"><svg class="art" viewBox="0 0 100 100" aria-hidden="true">${o.art}</svg><div class="si">
-   <p class="sn">Sección ${j+1} de ${ks.length}</p><h1>${esc(o.n)}</h1><p class="sd">${esc(o.d)}</p>${o.proj?`<p class="sd pj">${k.startsWith('b_')&&!principal(k)?(past(S.a)?'Piensa en el último proyecto en el que tuviste este papel.':'Piensa en el proyecto en el que tienes este papel. Si son varios, en el que más tiempo te ocupa.'):past(S.a)?'Piensa en el último proyecto en el que participaste. Si eran varios, en el que más tiempo te ocupaba.':'Piensa en tu proyecto principal: el que más tiempo te ocupa ahora.'}</p>`:''}
-   <p class="sm">${n} pregunta${n>1?'s':''} · menos de ${Math.max(1,Math.ceil(n*17/60))} min</p>
+   <p class="sn">${tr('Sección {a} de {b}',{a:j+1,b:ks.length})}</p><h1>${esc(tr(o.n))}</h1><p class="sd">${esc(tr(o.d))}</p>${o.proj?`<p class="sd pj">${tr(k.startsWith('b_')&&!principal(k)?(past(S.a)?'Piensa en el último proyecto en el que tuviste este papel.':'Piensa en el proyecto en el que tienes este papel. Si son varios, en el que más tiempo te ocupa.'):past(S.a)?'Piensa en el último proyecto en el que participaste. Si eran varios, en el que más tiempo te ocupaba.':'Piensa en tu proyecto principal: el que más tiempo te ocupa ahora.')}</p>`:''}
+   <p class="sm">${tr(n>1?'{n} preguntas · menos de {m} min':'{n} pregunta · menos de {m} min',{n,m:Math.max(1,Math.ceil(n*17/60))})}</p>
    <div class="dots" aria-hidden="true">${ks.map((x,m)=>`<span class="${m<j?'done':m==j?'now':''}"></span>`).join('')}</div></div></section>`;
-  setOk(j===0?'Empezar':'Continuar',true);hint.innerHTML='Pulsa <kbd>Enter ↵</kbd>';
+  setOk(j===0?'Empezar':'Continuar',true);hint.innerHTML=tr('Pulsa <kbd>Enter ↵</kbd>');
 }
-function setOk(label,en){ok.textContent=label;ok.disabled=!en}
+function setOk(label,en){ok.textContent=tr(label);ok.disabled=!en}
 
 function intro(){
   setSec();
@@ -661,18 +679,18 @@ function intro(){
   const ks=['tu','act','porque','manda','_blk','tec','dinero','cierre','_res'];
   const short={tu:'Tu situación, tu papel, si te pagan y desde dónde.',act:'Temas, fases de la investigación y horas.',porque:'Qué te mueve y qué impacto te importa.',manda:'Quién decide en tus proyectos y cuánto te importa.',_blk:'Unas preguntas por cada papel que tengas.',_res:'Tu perfil respecto al resto del mundo, para descargar y compartir.',tec:'Herramientas, IA y ética: ¿ayudan o frenan?',dinero:'Si cobras, cuánto (en franjas y anónimo).',cierre:'Qué te frena, cómo lo ves y quién eres.'};
   const info=k=>k==='_blk'?{n:'Según tu papel',c:'#b86e00',art:BLK}:k==='_res'?{n:'Resultados',c:'#15171a',art:'<path d="M14 86V54M38 86V30M62 86V44M86 86V14"/><path d="M6 92h88"/>'}:SEC[k];
-  const cnt=k=>{if(k==='_blk')return nb?`${nb} preguntas`:S.a.rol?'Ninguna':'De 5 a 7 por papel';if(k==='_res')return 'Al terminar';if(k==='dinero'&&!S.a.pago)return 'De 1 a 4 preguntas';const n=v.filter(q=>q.sec===k).length;return `${n} pregunta${n>1?'s':''}`};
-  stage.innerHTML=`<div class="q in"><h1>El estado de la ciencia ciudadana en el mundo</h1>
-  <p class="help" style="font-size:19px;margin-bottom:14px">Un retrato de la ciencia ciudadana hecho por quienes la hacen: dónde es una profesión y dónde se hace por amor a la ciencia, quién decide en los proyectos, con qué herramientas se trabaja y qué la frena. También si ya lo has dejado: tu experiencia nos importa igual.</p>
-  <p class="lead"><span><b>≈ 11 min</b> en total</span><span><b>Sin nombre ni email</b> · no guardamos tu IP</span><span><b>Tras cada sección</b>, tus respuestas y las del resto; <b>al final</b>, tu retrato completo</span></p>
-  <p class="secttl">Recorrerás 9 secciones</p>
-  <ol class="secs">${ks.map(k=>{const o=info(k);return `<li style="--c:${o.c}"><svg viewBox="0 0 100 100" aria-hidden="true">${o.art}</svg><b>${esc(o.n)}</b><p>${esc(short[k])}</p><small>${cnt(k)}</small></li>`}).join('')}</ol>
-  <p class="note" style="margin-top:18px">Prototipo · los porcentajes que verás son datos de ejemplo. ${S.ctrl?'Estás en el grupo de control: no verás los resúmenes de sección.':'No estás en el grupo de control.'} Para probar, añade <code>?control=1</code> o <code>?control=0</code> a la dirección.</p></div>`;
-  setOk(S.a.situacion?'Continuar':'Empezar',true);hint.innerHTML='Pulsa <kbd>Enter ↵</kbd>';
+  const cnt=k=>{if(k==='_blk')return nb?tr('{n} preguntas',{n:nb}):tr(S.a.rol?'Ninguna':'De 5 a 7 por papel');if(k==='_res')return tr('Al terminar');if(k==='dinero'&&!S.a.pago)return tr('De 1 a 4 preguntas');const n=v.filter(q=>q.sec===k).length;return tr(n>1?'{n} preguntas':'{n} pregunta',{n})};
+  stage.innerHTML=`<div class="q in"><h1>${tr(TITLE)}</h1>
+  <p class="help" style="font-size:19px;margin-bottom:14px">${tr('Un retrato de la ciencia ciudadana hecho por quienes la hacen: dónde es una profesión y dónde se hace por amor a la ciencia, quién decide en los proyectos, con qué herramientas se trabaja y qué la frena. También si ya lo has dejado: tu experiencia nos importa igual.')}</p>
+  <p class="lead"><span>${tr('<b>≈ 11 min</b> en total')}</span><span>${tr('<b>Sin nombre ni email</b> · no guardamos tu IP')}</span><span>${tr('<b>Tras cada sección</b>, tus respuestas y las del resto; <b>al final</b>, tu retrato completo')}</span></p>
+  <p class="secttl">${tr('Recorrerás 9 secciones')}</p>
+  <ol class="secs">${ks.map(k=>{const o=info(k);return `<li style="--c:${o.c}"><svg viewBox="0 0 100 100" aria-hidden="true">${o.art}</svg><b>${esc(tr(o.n))}</b><p>${esc(tr(short[k]))}</p><small>${cnt(k)}</small></li>`}).join('')}</ol>
+  <p class="note" style="margin-top:18px">${tr('Prototipo · los porcentajes que verás son datos de ejemplo.')} ${tr(S.ctrl?'Estás en el grupo de control: no verás los resúmenes de sección.':'No estás en el grupo de control.')} ${tr('Para probar, añade <code>?control=1</code> o <code>?control=0</code> a la dirección.')}</p></div>`;
+  setOk(S.a.situacion?'Continuar':'Empezar',true);hint.innerHTML=tr('Pulsa <kbd>Enter ↵</kbd>');
 }
 
 function cmpHTML(title,rows,sub){
-  return `<div class="cmp"><h2>${esc(title)}</h2>${sub?`<p class="sub">${esc(sub)}</p>`:''}${rows.map(r=>`<div class="row${r.me?' me':''}"><div class="t"><i data-w="${r.p}"></i>${esc(r.l)}${r.me?'<span class="tag">Tú</span>':''}</div><div class="p">${r.p}%</div></div>`).join('')}</div>`;
+  return `<div class="cmp"><h2>${esc(title)}</h2>${sub?`<p class="sub">${esc(sub)}</p>`:''}${rows.map(r=>`<div class="row${r.me?' me':''}"><div class="t"><i data-w="${r.p}"></i>${esc(tr(r.l))}${r.me?`<span class="tag">${tr('Tú')}</span>`:''}</div><div class="p">${r.p}%</div></div>`).join('')}</div>`;
 }
 function grow(el){requestAnimationFrame(()=>requestAnimationFrame(()=>el.querySelectorAll('[data-w]').forEach(i=>i.style.width=i.dataset.w+'%')))}
 
@@ -686,14 +704,14 @@ function order(q,list){
   return [...o,...fix];
 }
 /* «Prefiero describirlo»: abre un campo de texto que nunca se publica */
-const descHTML=k=>`<div class="desc" data-d="${k}" hidden><input class="search" maxlength="200" placeholder="Descríbelo con tus palabras (opcional)…" autocomplete="off" value="${esc(S.a[k]||'')}"><p class="note">Este texto no se publicará.</p></div>`;
+const descHTML=k=>`<div class="desc" data-d="${k}" hidden><input class="search" maxlength="200" placeholder="${esc(tr('Descríbelo con tus palabras (opcional)…'))}" autocomplete="off" value="${esc(S.a[k]||'')}"><p class="note">${tr('Este texto no se publicará.')}</p></div>`;
 function descShow(b,k,on){const d=b.querySelector(`.desc[data-d="${k}"]`);if(!d)return;d.hidden=!on;const i=d.querySelector('input');i.oninput=()=>{S.a[k]=i.value;save()};if(on&&!d._f){d._f=1;setTimeout(()=>i.focus({preventScroll:true}),50)}}
 function single(q,b){
   const L='ABCDEFGHIJKLMNOP';
   let opts=q.optsFrom?(S.a[q.optsFrom]||[]).map(x=>[x]):q.opts;
   if(q.shuffle){const m=new Map(opts.map(o=>[o[0],o]));opts=order(q,opts.map(o=>o[0])).map(k=>m.get(k))}
   const lab=o=>(past(S.a)&&q.pastOpts&&q.pastOpts[q.opts.indexOf(o)])||o[0];
-  b.innerHTML=`<div class="opts${q.grid?' grid2':''}">${opts.map((o,j)=>`<button class="opt" data-j="${j}" aria-pressed="${S.a[q.id]===o[0]}"><span class="k">${L[j]}</span>${o[1]?`<svg viewBox="0 0 24 24">${IC[o[1]]}</svg>`:''}<span>${esc(lab(o))}</span></button>`).join('')}</div>${opts.some(o=>o[0]===DESC)?descHTML(q.id+'_txt'):''}`;
+  b.innerHTML=`<div class="opts${q.grid?' grid2':''}">${opts.map((o,j)=>`<button class="opt" data-j="${j}" aria-pressed="${S.a[q.id]===o[0]}"><span class="k">${L[j]}</span>${o[1]?`<svg viewBox="0 0 24 24">${IC[o[1]]}</svg>`:''}<span>${esc(tr(lab(o)))}</span></button>`).join('')}</div>${opts.some(o=>o[0]===DESC)?descHTML(q.id+'_txt'):''}`;
   const pick=j=>{
     S.a[q.id]=opts[j][0];save();
     b.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x.dataset.j==j));
@@ -705,7 +723,7 @@ function single(q,b){
   if(S.a[q.id]===DESC)descShow(b,q.id+'_txt',true);
   onKey=e=>{const j=L.indexOf(e.key.toUpperCase());if(j>=0&&j<opts.length){pick(j);return true}};
   setOk('OK',!!S.a[q.id]);
-  hint.innerHTML=`Pulsa <kbd>A</kbd>–<kbd>${L[opts.length-1]}</kbd>`;
+  hint.innerHTML=tr('Pulsa <kbd>A</kbd>–<kbd>{z}</kbd>',{z:L[opts.length-1]});
 }
 
 function chips(q,b){
@@ -716,42 +734,45 @@ function chips(q,b){
   const extra=[...sel].filter(x=>!all.includes(x));
   const lab=x=>(past(S.a)&&q.pastMap&&q.pastMap[x])||x;
   const draw=f=>{
-    const m=x=>!f||x.toLowerCase().includes(f.toLowerCase());
+    const m=x=>!f||tr(x).toLowerCase().includes(f.toLowerCase());
     const groups=[...QG,...(extra.length?[['Añadidas por ti',extra]]:[])];
-    $('#cl').innerHTML=groups.map(([g,xs])=>{const v=xs.filter(m);return v.length?`${g?`<div class="grp">${esc(g)}</div>`:''}<div class="chips">${v.map(x=>`<button class="chip" data-v="${esc(x)}" aria-pressed="${sel.has(x)}">${esc(lab(x))}</button>`).join('')}</div>`:''}).join('')||`<p class="note">Pulsa Enter para añadir «${esc(f)}».</p>`;
+    $('#cl').innerHTML=groups.map(([g,xs])=>{const v=xs.filter(m);return v.length?`${g?`<div class="grp">${esc(tr(g))}</div>`:''}<div class="chips">${v.map(x=>`<button class="chip" data-v="${esc(x)}" aria-pressed="${sel.has(x)}">${esc(tr(lab(x)))}</button>`).join('')}</div>`:''}).join('')||`<p class="note">${tr('Pulsa Enter para añadir «{f}».',{f:esc(f)})}</p>`;
     $('#cl').querySelectorAll('.chip').forEach(c=>c.onclick=()=>{const x=c.dataset.v;if(sel.has(x))sel.delete(x);else{if(EX.includes(x))sel.clear();else EX.forEach(e=>sel.delete(e));sel.add(x)}$('#cl').querySelectorAll('.chip').forEach(y=>y.setAttribute('aria-pressed',sel.has(y.dataset.v)));upd()});
   };
-  const upd=()=>{S.a[q.id]=[...sel];save();descShow(b,q.id+'_txt',sel.has(DESC));$('#cnt').textContent=sel.size?`${sel.size} seleccionada${sel.size>1?'s':''}`:'Ninguna seleccionada todavía';setOk('OK',sel.size>0)};
-  b.innerHTML=(q.search?`<input class="search" id="sq" placeholder="${esc(q.ph||'Buscar o añadir…')}" autocomplete="off">`:'')+`<div id="cl"></div>${all.includes(DESC)?descHTML(q.id+'_txt'):''}<p class="count" id="cnt"></p>`;
+  const upd=()=>{S.a[q.id]=[...sel];save();descShow(b,q.id+'_txt',sel.has(DESC));$('#cnt').textContent=sel.size?tr(sel.size>1?'{n} seleccionadas':'{n} seleccionada',{n:sel.size}):tr('Ninguna seleccionada todavía');setOk('OK',sel.size>0)};
+  b.innerHTML=(q.search?`<input class="search" id="sq" placeholder="${esc(tr(q.ph||'Buscar o añadir…'))}" autocomplete="off">`:'')+`<div id="cl"></div>${all.includes(DESC)?descHTML(q.id+'_txt'):''}<p class="count" id="cnt"></p>`;
   draw('');upd();
   if(q.search){const s=$('#sq');s.oninput=()=>draw(s.value.trim());
-    s.onkeydown=e=>{if(e.key==='Enter'&&s.value.trim()){e.preventDefault();e.stopPropagation();const x=s.value.trim();const hit=all.concat(extra).find(y=>y.toLowerCase()===x.toLowerCase());if(hit)sel.add(hit);else{extra.push(x);sel.add(x)}s.value='';draw('');upd()}}}
-  hint.innerHTML='Marca varias y pulsa <kbd>Enter ↵</kbd>';
+    s.onkeydown=e=>{if(e.key==='Enter'&&s.value.trim()){e.preventDefault();e.stopPropagation();const x=s.value.trim();const hit=all.concat(extra).find(y=>y.toLowerCase()===x.toLowerCase()||tr(y).toLowerCase()===x.toLowerCase());if(hit)sel.add(hit);else{extra.push(x);sel.add(x)}s.value='';draw('');upd()}}}
+  hint.innerHTML=tr('Marca varias y pulsa <kbd>Enter ↵</kbd>');
 }
 
 function slider(q,b){
   let v=S.a[q.id];const touched=()=>v!=null;
-  b.innerHTML=`<div class="big" id="bv"></div><div class="word" id="bw"></div><input type="range" id="rg" min="${q.min}" max="${q.max}" step="${q.step}" value="${v??q.def}" aria-label="${esc(q.title)}"><div class="ends"><span>${esc(q.ends[0])}</span><span>${esc(q.ends[1])}</span></div>`;
+  b.innerHTML=`<div class="big" id="bv"></div><div class="word" id="bw"></div><input type="range" id="rg" min="${q.min}" max="${q.max}" step="${q.step}" value="${v??q.def}" aria-label="${esc(tr(txt(q).title))}"><div class="ends"><span>${esc(tr(q.ends[0]))}</span><span>${esc(tr(q.ends[1]))}</span></div>`;
   const rg=$('#rg');
   const show=()=>{
     rg.classList.toggle('untouched',!touched());
-    if(!touched()){$('#bv').innerHTML=`–<small>${esc(q.unit)}</small>`;$('#bw').textContent='Mueve el control para responder';rg.style.setProperty('--f','0%');setOk('OK',false);return}
-    $('#bv').innerHTML=`${v}${q.max===50&&v===50?'+':''}<small>${esc(q.unit)}</small>`;$('#bw').textContent=q.word(v);rg.style.setProperty('--f',((v-q.min)/(q.max-q.min)*100)+'%');setOk('OK',true)};
+    if(!touched()){$('#bv').innerHTML=`–<small>${esc(q.unit)}</small>`;$('#bw').textContent=tr('Mueve el control para responder');rg.style.setProperty('--f','0%');setOk('OK',false);return}
+    $('#bv').innerHTML=`${v}${q.max===50&&v===50?'+':''}<small>${esc(q.unit)}</small>`;$('#bw').textContent=tr(q.word(v));rg.style.setProperty('--f',((v-q.min)/(q.max-q.min)*100)+'%');setOk('OK',true)};
   rg.oninput=()=>{v=+rg.value;S.a[q.id]=v;save();show()};
   show();
-  hint.innerHTML='<kbd>←</kbd> <kbd>→</kbd> para ajustar · <kbd>Enter ↵</kbd>';
+  hint.innerHTML=tr('<kbd>←</kbd> <kbd>→</kbd> para ajustar · <kbd>Enter ↵</kbd>');
   setTimeout(()=>rg.focus({preventScroll:true}),50);
 }
 
 const ES={Spain:'España',Mexico:'México',Brazil:'Brasil','United States of America':'Estados Unidos','United Kingdom':'Reino Unido',France:'Francia',Germany:'Alemania',Italy:'Italia',Portugal:'Portugal',Argentina:'Argentina',Chile:'Chile',Colombia:'Colombia',Peru:'Perú',Ecuador:'Ecuador',Uruguay:'Uruguay',Paraguay:'Paraguay',Bolivia:'Bolivia',Venezuela:'Venezuela','Costa Rica':'Costa Rica',Cuba:'Cuba',Canada:'Canadá',Japan:'Japón',China:'China',India:'India',Australia:'Australia','South Africa':'Sudáfrica',Kenya:'Kenia',Netherlands:'Países Bajos',Belgium:'Bélgica',Switzerland:'Suiza',Austria:'Austria',Sweden:'Suecia',Norway:'Noruega',Finland:'Finlandia',Denmark:'Dinamarca',Ireland:'Irlanda',Poland:'Polonia',Greece:'Grecia',Morocco:'Marruecos',Egypt:'Egipto',Nigeria:'Nigeria',Russia:'Rusia',Turkey:'Turquía','South Korea':'Corea del Sur','New Zealand':'Nueva Zelanda',Guatemala:'Guatemala',Panama:'Panamá','Dominican Rep.':'República Dominicana',Philippines:'Filipinas',Indonesia:'Indonesia'};
 const FALLBACK=Object.values(ES);
+/* El país se guarda con su nombre en español; en otros idiomas se muestra el nombre del mapa (inglés) */
+const ES_INV=Object.fromEntries(Object.entries(ES).map(([e,x])=>[x,e]));
+const cn=n=>LANG==='es'||!n?n:(ES_INV[n]||n);
 let world=null;
 function map(q,b){
-  b.innerHTML=`<div class="sug"><input class="search" id="ms" placeholder="Escribe tu país…" autocomplete="off"><ul id="ml" hidden></ul></div><div class="picked" id="mp"></div><div class="fig" id="mf"><p class="tip" id="mt">Cargando mapa…</p></div>`;
+  b.innerHTML=`<div class="sug"><input class="search" id="ms" placeholder="${esc(tr('Escribe tu país…'))}" autocomplete="off"><ul id="ml" hidden></ul></div><div class="picked" id="mp"></div><div class="fig" id="mf"><p class="tip" id="mt">${tr('Cargando mapa…')}</p></div>`;
   const ms=$('#ms'),ml=$('#ml'),mp=$('#mp'),mf=$('#mf'),mt=$('#mt');
   let names=FALLBACK,hl=0,list=[];
-  const setP=n=>{S.a.pais=n;save();mp.textContent=n?'📍 '+n:'';setOk('OK',!!n);mf.querySelectorAll('path').forEach(p=>p.classList.toggle('on',p.dataset.n===n))};
-  const sug=()=>{const f=ms.value.trim().toLowerCase();list=f?names.filter(n=>n.toLowerCase().includes(f)).slice(0,6):[];hl=0;ml.hidden=!list.length;ml.innerHTML=list.map((n,k)=>`<li class="${k==hl?'hl':''}">${esc(n)}</li>`).join('');ml.querySelectorAll('li').forEach((li,k)=>li.onmousedown=e=>{e.preventDefault();choose(list[k])})};
+  const setP=n=>{S.a.pais=n;save();mp.textContent=n?'📍 '+cn(n):'';setOk('OK',!!n);mf.querySelectorAll('path').forEach(p=>p.classList.toggle('on',p.dataset.n===n))};
+  const sug=()=>{const f=ms.value.trim().toLowerCase();list=f?names.filter(n=>cn(n).toLowerCase().includes(f)).slice(0,6):[];hl=0;ml.hidden=!list.length;ml.innerHTML=list.map((n,k)=>`<li class="${k==hl?'hl':''}">${esc(cn(n))}</li>`).join('');ml.querySelectorAll('li').forEach((li,k)=>li.onmousedown=e=>{e.preventDefault();choose(list[k])})};
   const choose=n=>{setP(n);ms.value='';ml.hidden=true};
   ms.oninput=sug;ms.onblur=()=>setTimeout(()=>ml.hidden=true,100);
   ms.onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();hl=(hl+(e.key==='ArrowDown'?1:-1)+list.length)%list.length;ml.querySelectorAll('li').forEach((li,k)=>li.classList.toggle('hl',k==hl))}else if(e.key==='Enter'&&list.length){e.preventDefault();e.stopPropagation();choose(list[hl])}};
@@ -761,33 +782,33 @@ function map(q,b){
     const proj=d3.geoNaturalEarth1().fitExtent([[8,8],[W-8,H-8]],{type:'FeatureCollection',features:feats});
     const pth=d3.geoPath(proj);
     mf.querySelector('svg')?.remove();
-    mf.insertAdjacentHTML('afterbegin',`<svg role="img" aria-label="Mapa del mundo">${feats.map(f=>{const n=ES[f.properties.name]||f.properties.name;return `<path d="${pth(f)}" data-n="${esc(n)}" class="${n===S.a.pais?'on':''}"><title>${esc(n)}</title></path>`}).join('')}</svg>`);
-    mf.querySelectorAll('path').forEach(p=>{p.onclick=()=>setP(p.dataset.n);p.onmouseenter=()=>mt.textContent=p.dataset.n;p.onmouseleave=()=>mt.textContent=''});
+    mf.insertAdjacentHTML('afterbegin',`<svg role="img" aria-label="${esc(tr('Mapa del mundo'))}">${feats.map(f=>{const n=ES[f.properties.name]||f.properties.name;return `<path d="${pth(f)}" data-n="${esc(n)}" class="${n===S.a.pais?'on':''}"><title>${esc(cn(n))}</title></path>`}).join('')}</svg>`);
+    mf.querySelectorAll('path').forEach(p=>{p.onclick=()=>setP(p.dataset.n);p.onmouseenter=()=>mt.textContent=cn(p.dataset.n);p.onmouseleave=()=>mt.textContent=''});
     mt.textContent='';
   };
-  const ready=()=>{const feats=topojson.feature(world,world.objects.countries).features.filter(f=>f.id!=='010');names=feats.map(f=>ES[f.properties.name]||f.properties.name).sort((a,b)=>a.localeCompare(b,'es'));drawMap(feats);const mro=new ResizeObserver(()=>drawMap(feats));mro.observe(mf)};
-  if(!window.d3||!window.topojson){mt.textContent='Mapa no disponible sin conexión: usa el buscador.';return}
-  world=world||window.WORLD;if(world)ready();else mt.textContent='Mapa no disponible: usa el buscador.';
-  hint.innerHTML='Escribe y pulsa <kbd>Enter ↵</kbd>';
+  const ready=()=>{const feats=topojson.feature(world,world.objects.countries).features.filter(f=>f.id!=='010');names=feats.map(f=>ES[f.properties.name]||f.properties.name).sort((a,b)=>cn(a).localeCompare(cn(b),LANG));drawMap(feats);const mro=new ResizeObserver(()=>drawMap(feats));mro.observe(mf)};
+  if(!window.d3||!window.topojson){mt.textContent=tr('Mapa no disponible sin conexión: usa el buscador.');return}
+  world=world||window.WORLD;if(world)ready();else mt.textContent=tr('Mapa no disponible: usa el buscador.');
+  hint.innerHTML=tr('Escribe y pulsa <kbd>Enter ↵</kbd>');
 }
 
 /* Varias preguntas cortas en una pantalla */
 function multi(q,b){
   const v=Object.assign({},S.a[q.id]||{});
   const dk=k=>`${q.id}_${k}_txt`;
-  b.innerHTML=q.parts.map(([k,l,os])=>`<div class="grp">${esc(l)}</div><div class="chips" data-k="${k}">${os.map(o=>`<button class="chip one" aria-pressed="${v[k]===o}">${esc(o)}</button>`).join('')}</div>${os.includes(DESC)?descHTML(dk(k)):''}`).join('');
-  b.querySelectorAll('.chips').forEach(g=>{const k=g.dataset.k;if(v[k]===DESC)descShow(b,dk(k),true);g.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{const o=c.textContent;v[k]=v[k]===o?undefined:o;g.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',v[k]===x.textContent));descShow(b,dk(k),v[k]===DESC);S.a[q.id]=v;save()})});
-  setOk('OK',true);hint.innerHTML='Elige y pulsa <kbd>Enter ↵</kbd>';
+  b.innerHTML=q.parts.map(([k,l,os])=>`<div class="grp">${esc(tr(l))}</div><div class="chips" data-k="${k}">${os.map(o=>`<button class="chip one" data-v="${esc(o)}" aria-pressed="${v[k]===o}">${esc(tr(o))}</button>`).join('')}</div>${os.includes(DESC)?descHTML(dk(k)):''}`).join('');
+  b.querySelectorAll('.chips').forEach(g=>{const k=g.dataset.k;if(v[k]===DESC)descShow(b,dk(k),true);g.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{const o=c.dataset.v;v[k]=v[k]===o?undefined:o;g.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',v[k]===x.dataset.v));descShow(b,dk(k),v[k]===DESC);S.a[q.id]=v;save()})});
+  setOk('OK',true);hint.innerHTML=tr('Elige y pulsa <kbd>Enter ↵</kbd>');
 }
 /* Pregunta abierta, opcional */
 function text(q,b){
-  b.innerHTML=`<textarea id="ta" class="ta" maxlength="${q.max||500}" rows="4" placeholder="${esc(q.ph)}">${esc(S.a[q.id]||'')}</textarea><p class="count" id="tc"></p>`;
+  b.innerHTML=`<textarea id="ta" class="ta" maxlength="${q.max||500}" rows="4" placeholder="${esc(tr(q.ph))}">${esc(S.a[q.id]||'')}</textarea><p class="count" id="tc"></p>`;
   const ta=$('#ta'),tc=$('#tc');
   const upd=()=>{S.a[q.id]=ta.value;save();tc.textContent=`${ta.value.length} / ${q.max||500}`;setOk(ta.value.trim()?'OK':'Saltar',true)};
   ta.oninput=upd;upd();
   ta.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();e.stopPropagation();ok.click()}};
   setTimeout(()=>ta.focus({preventScroll:true}),50);
-  hint.innerHTML='<kbd>Enter ↵</kbd> para seguir · <kbd>Shift</kbd>+<kbd>Enter</kbd> nueva línea';
+  hint.innerHTML=tr('<kbd>Enter ↵</kbd> para seguir · <kbd>Shift</kbd>+<kbd>Enter</kbd> nueva línea');
 }
 /* Sueldo: franjas definidas en dólares internacionales (PPA) y convertidas a la moneda local.
    Factores aproximados (unidades de moneda local por $ PPA, orden de magnitud Banco Mundial ~2023).
@@ -799,27 +820,27 @@ const BANDS=[0,10000,20000,35000,50000,75000,100000];
 const niceN=x=>{if(!x)return 0;const m=10**Math.floor(Math.log10(x)-1);return Math.round(x/m)*m};
 function bandLabels(mode){
   const loc=PPP[S.a.pais];const [cur,f]=mode==='local'&&loc?loc:['USD',1];
-  const fmt=x=>new Intl.NumberFormat('es',{style:'currency',currency:cur,maximumFractionDigits:0,notation:x>=1e7?'compact':'standard'}).format(x);
-  return {cur,lab:BANDS.map((x,i)=>{const lo=niceN(x*f),hi=niceN((BANDS[i+1]||0)*f);return i==0?`Menos de ${fmt(hi)}`:!BANDS[i+1]?`Más de ${fmt(lo)}`:`${fmt(lo)} – ${fmt(hi)}`})};
+  const fmt=x=>new Intl.NumberFormat(LANG,{style:'currency',currency:cur,maximumFractionDigits:0,notation:x>=1e7?'compact':'standard'}).format(x);
+  return {cur,lab:BANDS.map((x,i)=>{const lo=niceN(x*f),hi=niceN((BANDS[i+1]||0)*f);return i==0?tr('Menos de {x}',{x:fmt(hi)}):!BANDS[i+1]?tr('Más de {x}',{x:fmt(lo)}):`${fmt(lo)} – ${fmt(hi)}`})};
 }
 function salary(q,b){
   const loc=PPP[S.a.pais];
   let mode=(S.a[q.id]||{}).mode||(loc?'local':'usd');
   const nice=x=>{if(!x)return 0;const m=10**Math.floor(Math.log10(x)-1);return Math.round(x/m)*m};
-  const fmt=(x,cur)=>new Intl.NumberFormat('es',{style:'currency',currency:cur,maximumFractionDigits:0,notation:x>=1e7?'compact':'standard'}).format(x);
+  const fmt=(x,cur)=>new Intl.NumberFormat(LANG,{style:'currency',currency:cur,maximumFractionDigits:0,notation:x>=1e7?'compact':'standard'}).format(x);
   const draw=()=>{
     const [cur,f]=mode==='local'&&loc?loc:['USD',1];
-    const lab=BANDS.map((x,i)=>{const lo=nice(x*f),hi=nice((BANDS[i+1]||0)*f);return i==0?`Menos de ${fmt(hi,cur)}`:!BANDS[i+1]?`Más de ${fmt(lo,cur)}`:`${fmt(lo,cur)} – ${fmt(hi,cur)}`});
+    const lab=BANDS.map((x,i)=>{const lo=nice(x*f),hi=nice((BANDS[i+1]||0)*f);return i==0?tr('Menos de {x}',{x:fmt(hi,cur)}):!BANDS[i+1]?tr('Más de {x}',{x:fmt(lo,cur)}):`${fmt(lo,cur)} – ${fmt(hi,cur)}`});
     const cur0=S.a[q.id]||{};
-    b.innerHTML=`<div class="cur">${loc?`Franjas en <select id="cm"><option value="local"${mode==='local'?' selected':''}>${esc(loc[0])} · adaptadas a ${esc(S.a.pais)}</option><option value="usd"${mode==='usd'?' selected':''}>Dólares estadounidenses (USD)</option></select>`:`<span>Franjas en dólares estadounidenses (USD)${S.a.pais?` · aún no tenemos franjas locales para ${esc(S.a.pais)}`:''}</span>`}</div>
-     <div class="opts">${[...lab,NS,NO].map((l,j)=>`<button class="opt" data-j="${j}" aria-pressed="${cur0.band===j&&cur0.mode===mode}"><span class="k">${'ABCDEFGHI'[j]}</span><span>${esc(l)}</span></button>`).join('')}</div>`;
+    b.innerHTML=`<div class="cur">${loc?`${tr('Franjas en')} <select id="cm"><option value="local"${mode==='local'?' selected':''}>${tr('{c} · adaptadas a {p}',{c:esc(loc[0]),p:esc(cn(S.a.pais))})}</option><option value="usd"${mode==='usd'?' selected':''}>${tr('Dólares estadounidenses (USD)')}</option></select>`:`<span>${tr('Franjas en dólares estadounidenses (USD)')}${S.a.pais?tr(' · aún no tenemos franjas locales para {p}',{p:esc(cn(S.a.pais))}):''}</span>`}</div>
+     <div class="opts">${[...lab,tr(NS),tr(NO)].map((l,j)=>`<button class="opt" data-j="${j}" aria-pressed="${cur0.band===j&&cur0.mode===mode}"><span class="k">${'ABCDEFGHI'[j]}</span><span>${esc(l)}</span></button>`).join('')}</div>`;
     const sel=$('#cm');if(sel)sel.onchange=()=>{mode=sel.value;draw()};
     const pick=j=>{S.a[q.id]={band:j,mode,cur,label:j<lab.length?lab[j]:j===lab.length?NS:NO};save();b.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x.dataset.j==j));setTimeout(()=>go(1),320)};
     b.querySelectorAll('.opt').forEach(x=>x.onclick=()=>pick(+x.dataset.j));
     onKey=e=>{const j='ABCDEFGHI'.indexOf(e.key.toUpperCase());if(j>=0){pick(j);return true}};
     setOk('OK',S.a[q.id]?.band!=null);
   };
-  draw();hint.innerHTML='Pulsa <kbd>A</kbd>–<kbd>I</kbd>';
+  draw();hint.innerHTML=tr('Pulsa <kbd>A</kbd>–<kbd>I</kbd>');
 }
 
 /* Ordenar tocando: cada toque pone el siguiente número; tocar uno numerado lo quita y los siguientes suben */
@@ -829,11 +850,11 @@ function tap(q,b){
   const items=order(q,raw.map(o=>o[0])).map(k=>m.get(k));
   const max=Math.min(q.max||items.length,items.length);
   let sel=Array.isArray(S.a[q.id])?S.a[q.id].filter(x=>m.has(x)):[];
-  const msg=()=>!sel.length?'Elige la primera.':sel.length>=max?(max===items.length?'Listo: todas ordenadas.':`Listo: has elegido ${max}.`):`${sel.length} de ${max}. Sigue eligiendo o pulsa OK.`;
+  const msg=()=>!sel.length?tr('Elige la primera.'):sel.length>=max?(max===items.length?tr('Listo: todas ordenadas.'):tr('Listo: has elegido {n}.',{n:max})):tr('{a} de {b}. Sigue eligiendo o pulsa OK.',{a:sel.length,b:max});
   const draw=()=>{
-    b.innerHTML=`<div class="opts tap">${items.map((o,j)=>{const r=sel.indexOf(o[0]);return `<button class="opt" data-j="${j}" aria-pressed="${r>=0}"${r<0&&sel.length>=max?' data-full="1"':''}><span class="k">${r>=0?r+1:''}</span><span>${o[1]?`<b>${esc(o[0])}:</b> ${esc(o[1])}`:esc(o[0])}</span></button>`}).join('')}</div>
+    b.innerHTML=`<div class="opts tap">${items.map((o,j)=>{const r=sel.indexOf(o[0]);return `<button class="opt" data-j="${j}" aria-pressed="${r>=0}"${r<0&&sel.length>=max?' data-full="1"':''}><span class="k">${r>=0?r+1:''}</span><span>${o[1]?`<b>${esc(tr(o[0]))}:</b> ${esc(tr(o[1]))}`:esc(tr(o[0]))}</span></button>`}).join('')}</div>
     <p class="count">${msg()}</p>
-    <div class="split"><button class="lnk" id="tr"${sel.length?'':' hidden'}>Empezar de nuevo</button>${q.noneLink?`<button class="lnk" id="tn">${esc(q.noneLink)}</button>`:''}</div>`;
+    <div class="split"><button class="lnk" id="tr"${sel.length?'':' hidden'}>${tr('Empezar de nuevo')}</button>${q.noneLink?`<button class="lnk" id="tn">${esc(tr(q.noneLink))}</button>`:''}</div>`;
     b.querySelectorAll('.opt').forEach(x=>x.onclick=()=>toggle(+x.dataset.j));
     $('#tr').onclick=()=>{sel=[];commit()};
     const tn=$('#tn');if(tn)tn.onclick=()=>{S.a[q.id]=[q.noneLink];save();go(1)};
@@ -842,16 +863,16 @@ function tap(q,b){
   const toggle=j=>{const k=items[j][0],r=sel.indexOf(k);if(r>=0)sel.splice(r,1);else if(sel.length<max)sel.push(k);else return;commit(j)};
   onKey=e=>{const j='ABCDEFGHIJKLMNOPQRS'.indexOf(e.key.toUpperCase());if(j>=0&&j<items.length){toggle(j);return true}};
   draw();setOk('OK',sel.length>0);
-  hint.innerHTML='Elige por orden · otra vez para quitar';
+  hint.innerHTML=tr('Elige por orden · otra vez para quitar');
 }
 /* Esto o aquello: dos tarjetas y un enlace para quien no quiere elegir */
 function pair(q,b){
-  b.innerHTML=`<div class="pair">${q.cards.map((c,j)=>`<button class="pc" data-j="${j}" aria-pressed="${S.a[q.id]===c[0]}"><svg viewBox="0 0 100 70" aria-hidden="true">${c[2]}</svg><b>${esc(c[0])}</b><span>${esc(c[1])}</span></button>`).join('')}</div><button class="lnk" id="pn" style="margin-top:12px" aria-pressed="${S.a[q.id]===q.neutral}">${esc(q.neutral)}</button>`;
+  b.innerHTML=`<div class="pair">${q.cards.map((c,j)=>`<button class="pc" data-j="${j}" aria-pressed="${S.a[q.id]===c[0]}"><svg viewBox="0 0 100 70" aria-hidden="true">${c[2]}</svg><b>${esc(tr(c[0]))}</b><span>${esc(tr(c[1]))}</span></button>`).join('')}</div><button class="lnk" id="pn" style="margin-top:12px" aria-pressed="${S.a[q.id]===q.neutral}">${esc(tr(q.neutral))}</button>`;
   const pick=v=>{S.a[q.id]=v;save();b.querySelectorAll('.pc').forEach(x=>x.setAttribute('aria-pressed',q.cards[+x.dataset.j][0]===v));setTimeout(()=>go(1),320)};
   b.querySelectorAll('.pc').forEach(x=>x.onclick=()=>pick(q.cards[+x.dataset.j][0]));
   $('#pn').onclick=()=>pick(q.neutral);
   onKey=e=>{const j='AB'.indexOf(e.key.toUpperCase());if(j>=0){pick(q.cards[j][0]);return true}};
-  setOk('OK',!!S.a[q.id]);hint.innerHTML='Pulsa <kbd>A</kbd> o <kbd>B</kbd>';
+  setOk('OK',!!S.a[q.id]);hint.innerHTML=tr('Pulsa <kbd>A</kbd> o <kbd>B</kbd>');
 }
 
 const RT={situacion:'Situación ahora',rol:'Papel principal',pago:'¿Les pagan por ello?',porcentaje:'Parte de su trabajo dedicada a la ciencia ciudadana',anios:'Años en ciencia ciudadana',temas:'Temas más frecuentes',fases:'Fases en las que participan',horas:'Tiempo que le dedican',publica:'¿Han firmado una publicación revisada?',motivos:'Qué les motiva',motivo3:'Motivación principal',impacto:'El impacto que ponen primero',logrado:'Impacto que ha tenido su proyecto',prefiere:'Qué tipo de proyecto prefieren',decide:'¿Pueden intervenir todos en las decisiones?',influir:'Cuánto les importa influir',
@@ -876,20 +897,20 @@ function rowsFor(q){
 }
 function blockFor(q){
   const rows=rowsFor(q);if(!rows)return '';
-  const sub=q.type==='salary'?(S.a[q.id].mode==='local'&&PPP[S.a.pais]?`Comparado con quienes responden desde ${S.a.pais}`:'Comparado con quienes responden en USD'):q.type==='chips'?'Se podía elegir más de una':'';
-  return cmpHTML(RT[q.id]||q.sampleT||txt(q).title,rows,q.type==='tap'?'Lo que pusieron en primer lugar':sub);
+  const sub=q.type==='salary'?(S.a[q.id].mode==='local'&&PPP[S.a.pais]?tr('Comparado con quienes responden desde {p}',{p:cn(S.a.pais)}):tr('Comparado con quienes responden en USD')):q.type==='chips'?tr('Se podía elegir más de una'):'';
+  return cmpHTML(tr(RT[q.id]||q.sampleT||txt(q).title),rows,q.type==='tap'?tr('Lo que pusieron en primer lugar'):sub);
 }
 /* Resumen al terminar cada sección: tus respuestas frente a las del resto */
 function fbScreen(k){
-  setSec(k,'Tu resumen · '+SEC[k].n);
+  setSec(k,tr('Tu resumen')+' · '+tr(SEC[k].n));
   const qs=vis().filter(q=>q.sec===k),resp=qs.filter(q=>{const a=S.a[q.id];return a!=null&&a!==''&&!(Array.isArray(a)&&!a.length)}).length;
   const blocks=qs.map(blockFor).join('');
-  stage.innerHTML=`<div class="q wide in" style="--c:${SEC[k].c}"><p class="num">✓ Sección completada${resp===qs.length?' · todas respondidas':` · ${resp} de ${qs.length} respondidas`}</p>
-   <h1>«${esc(SEC[k].n)}»: tus respuestas y las del resto</h1><p class="help">${SEC[k].cmp?`Aquí, el resto son ${esc(SEC[k].cmp)}. `:''}Al final verás tu retrato completo.</p>
-   ${blocks?`<div class="rg">${blocks}</div>`:'<p class="help">En esta sección no hay comparativas con lo que has respondido.</p>'}
-   ${DATO[k]?`<p class="dato"><b>¿Sabías que…?</b> ${esc(DATO[k])}</p>`:''}
-   <p class="note">Prototipo · los porcentajes son datos de ejemplo.</p></div>`;
-  grow(stage);setOk('Continuar',true);hint.innerHTML='Pulsa <kbd>Enter ↵</kbd>';
+  stage.innerHTML=`<div class="q wide in" style="--c:${SEC[k].c}"><p class="num">✓ ${tr('Sección completada')}${resp===qs.length?tr(' · todas respondidas'):tr(' · {a} de {b} respondidas',{a:resp,b:qs.length})}</p>
+   <h1>${tr('«{s}»: tus respuestas y las del resto',{s:esc(tr(SEC[k].n))})}</h1><p class="help">${SEC[k].cmp?tr('Aquí, el resto son {c}. ',{c:esc(tr(SEC[k].cmp))}):''}${tr('Al final verás tu retrato completo.')}</p>
+   ${blocks?`<div class="rg">${blocks}</div>`:`<p class="help">${tr('En esta sección no hay comparativas con lo que has respondido.')}</p>`}
+   ${DATO[k]?`<p class="dato"><b>${tr('¿Sabías que…?')}</b> ${esc(tr(DATO[k]))}</p>`:''}
+   <p class="note">${tr('Prototipo · los porcentajes son datos de ejemplo.')}</p></div>`;
+  grow(stage);setOk('Continuar',true);hint.innerHTML=tr('Pulsa <kbd>Enter ↵</kbd>');
 }
 const URL0='https://frasanz.github.io/encuesta-ciencia-ciudadana/';
 /* Frases para la tarjeta: en primera persona y solo con datos no sensibles (nunca sueldo, edad, género ni si cobra) */
@@ -909,11 +930,19 @@ const CP={
  horas:l=>({'Unas pocas veces al año':'le dedica unas pocas veces al año. Yo también.','Unas horas al mes':'le dedica unas horas al mes. Yo también.','Unas horas a la semana':'le dedica unas horas a la semana. Yo también.','Media jornada, más o menos':'le dedica más o menos media jornada. Yo también.','Jornada completa o más':'le dedica la jornada completa o más. Yo también.'})[l],
  feliz:(l,v)=>`puntúa su felicidad entre ${l} sobre 10. Yo le doy un ${v}.`
 };
+/* De primera persona (tarjeta) a segunda (lista de resultados) */
+const tu=t=>t.replace(/ Yo (también|tampoco)\.$/,' Como tú.').replace(/ Como yo\.$/,' Como tú.').replace(/Yo le doy un (\d+)\.$/,'Tú le das un $1.');
+/* t: frase para la tarjeta; y: la misma frase dirigida a quien responde. En otros idiomas las da i18n/<idioma>.js (cp) */
 function cardOptions(){
-  const out=[];
-  for(const q of vis()){const f=CP[q.id],rows=rowsFor(q);if(!f||!rows)continue;const me=rows.find(x=>x.me);if(!me)continue;const t=f(me.l,S.a[q.id]);if(t)out.push({p:me.p,t:`de quienes hacen ciencia ciudadana ${t}`,c:SEC[q.sec].c})}
+  const out=[],E=LANG!=='es'&&I18N[LANG].cp;
+  for(const q of vis()){const rows=rowsFor(q);if(!rows)continue;const me=rows.find(x=>x.me);if(!me)continue;
+    if(E){const f=E[q.id],r=f&&f(tr(me.l),S.a[q.id]);if(r)out.push({p:me.p,t:r[0],y:r[1],c:SEC[q.sec].c})}
+    else{const f=CP[q.id],t=f&&f(me.l,S.a[q.id]);if(t){const x=`de quienes hacen ciencia ciudadana ${t}`;out.push({p:me.p,t:x,y:tu(x),c:SEC[q.sec].c})}}}
   return out.sort((a,b)=>a.p-b.p);
 }
+const pct=p=>tr('{p} %',{p});
+/* Enlace de la encuesta para compartir, en el idioma actual */
+const URLS=()=>URL0+(LANG==='es'?'':'?lang='+LANG);
 function wrap(ctx,text,maxW){const words=text.split(' '),lines=[];let line='';for(const w of words){const t=line?line+' '+w:w;if(ctx.measureText(t).width>maxW&&line){lines.push(line);line=w}else line=t}if(line)lines.push(line);return lines}
 function drawCard(cv,o,fmt){
   const sq=fmt==='sq',W=sq?1080:1200,H=sq?1080:630,P=sq?84:64;
@@ -923,94 +952,93 @@ function drawCard(cv,o,fmt){
   keys.forEach((c,i)=>{x.fillStyle=c;x.fillRect(i*W/keys.length,H-strip,W/keys.length+1,strip)});
   x.fillStyle='rgba(255,255,255,.35)';x.fillRect(0,H-strip-3,W,3);
   x.fillStyle='#fff';x.textBaseline='alphabetic';
-  x.globalAlpha=.88;x.font=`600 ${sq?34:26}px Figtree, sans-serif`;x.fillText('El estado de la ciencia ciudadana en el mundo',P,P+(sq?20:14));x.globalAlpha=1;
+  x.globalAlpha=.88;x.font=`600 ${sq?34:26}px Figtree, sans-serif`;x.fillText(tr(TITLE),P,P+(sq?20:14));x.globalAlpha=1;
   const big=sq?300:180;x.font=`800 ${big}px Figtree, sans-serif`;
   const by=sq?P+90+big*.8:P+30+big*.8;
-  x.fillText(`${o.p} %`,P-8,by);
+  x.fillText(pct(o.p),P-8,by);
   const bottom=H-strip-(sq?P:46);
   const maxW=sq?W-2*P:W-2*P-60;
   const top=by+(sq?96:58),maxH=bottom-(sq?130:90)-top;
   let fs=sq?68:44,lines;
   do{x.font=`600 ${fs}px Figtree, sans-serif`;lines=wrap(x,o.t,maxW);if(lines.length*fs*1.22<=maxH)break;fs-=2}while(fs>20);
   lines.forEach((l,i)=>x.fillText(l,P,top+i*fs*1.22));
-  x.font=`500 ${sq?32:24}px Figtree, sans-serif`;x.globalAlpha=.9;x.fillText('¿Y tú? Responde la encuesta en',P,bottom-(sq?44:32));x.globalAlpha=1;
+  x.font=`500 ${sq?32:24}px Figtree, sans-serif`;x.globalAlpha=.9;x.fillText(tr('¿Y tú? Responde la encuesta en'),P,bottom-(sq?44:32));x.globalAlpha=1;
   x.font=`700 ${sq?36:27}px Figtree, sans-serif`;x.fillText(URL0.replace('https://','').replace(/\/$/,''),P,bottom);
 }
 function end(){
-  setSec('cierre','Resultados');
+  setSec('cierre',tr('Resultados'));
   const v=vis();
   const opts=cardOptions();
-  const tu=t=>t.replace(/ Yo (también|tampoco)\.$/,' Como tú.').replace(/ Como yo\.$/,' Como tú.').replace(/Yo le doy un (\d+)\.$/,'Tú le das un $1.');
   const hl=opts.slice(0,4);
   const secHTML=secKeys().map(k=>{
     const blocks=v.filter(q=>q.sec===k).map(blockFor).join('');
-    return blocks?`<section class="rs" id="r-${k}" data-n="${esc(SEC[k].n)}" style="--c:${SEC[k].c}"><h2><i></i>${esc(SEC[k].n)}</h2><div class="rg">${blocks}</div></section>`:'';
+    return blocks?`<section class="rs" id="r-${k}" data-n="${esc(tr(SEC[k].n))}" style="--c:${SEC[k].c}"><h2><i></i>${esc(tr(SEC[k].n))}</h2><div class="rg">${blocks}</div></section>`:'';
   }).join('');
-  const share=opts.length?`<aside><div class="sp"><h2>Comparte tu resultado</h2><p class="sub">Elige la frase que más te represente.</p>
-     <canvas id="cv" role="img" aria-label="Tarjeta para compartir"></canvas>
-     <div class="pk"><button id="pv" aria-label="Frase anterior">‹</button><span id="pn"></span><button id="nx" aria-label="Frase siguiente">›</button></div>
-     <div class="seg" role="group" aria-label="Formato"><button data-f="sq" aria-pressed="true">Cuadrada</button><button data-f="ls" aria-pressed="false">Apaisada</button></div>
-     <div class="sb"><button class="btn" id="nshare" hidden>Compartir imagen</button><button class="${navigator.canShare?'ghost':'btn'}" id="dl">Descargar imagen</button><button class="ghost" id="cp">Copiar texto</button>
+  const share=opts.length?`<aside><div class="sp"><h2>${tr('Comparte tu resultado')}</h2><p class="sub">${tr('Elige la frase que más te represente.')}</p>
+     <canvas id="cv" role="img" aria-label="${tr('Tarjeta para compartir')}"></canvas>
+     <div class="pk"><button id="pv" aria-label="${tr('Frase anterior')}">‹</button><span id="pn"></span><button id="nx" aria-label="${tr('Frase siguiente')}">›</button></div>
+     <div class="seg" role="group" aria-label="${tr('Formato')}"><button data-f="sq" aria-pressed="true">${tr('Cuadrada')}</button><button data-f="ls" aria-pressed="false">${tr('Apaisada')}</button></div>
+     <div class="sb"><button class="btn" id="nshare" hidden>${tr('Compartir imagen')}</button><button class="${navigator.canShare?'ghost':'btn'}" id="dl">${tr('Descargar imagen')}</button><button class="ghost" id="cp">${tr('Copiar texto')}</button>
       <div class="nets"><a id="n-li" target="_blank" rel="noopener">LinkedIn</a><a id="n-x" target="_blank" rel="noopener">X</a><a id="n-bs" target="_blank" rel="noopener">Bluesky</a><a id="n-wa" target="_blank" rel="noopener">WhatsApp</a></div></div>
-     <p class="note" id="sh">Compartir es opcional. La imagen muestra una de tus respuestas, nunca sueldo, edad ni género.</p></div></aside>`:'';
-  stage.innerHTML=`<div class="q wide in"><h1>¡Gracias! Estos son tus resultados.</h1>
-  <p class="help">Este es tu perfil entre las personas que hacen ciencia ciudadana en el mundo. Tu respuesta se ha enviado sin datos que te identifiquen directamente.</p>
-  ${hl.length?`<p class="secttl" style="margin-top:24px">Lo que te hace distinto<span class="noprint"> · toca una frase para ponerla en tu tarjeta</span></p><div class="hl" style="margin-top:10px">${hl.map((h,j)=>`<button data-k="${j}" style="--c:${h.c}" aria-pressed="${j===0}"><b>${h.p} %</b><span>${esc(tu(h.t))}</span></button>`).join('')}</div>`:''}
-  <div class="eg"><div class="cta noprint"><h2>¿Te ha gustado? Comparte esta encuesta</h2>
-    <p>Cuantas más personas respondan, y más distintas, mejor será el retrato. Tú llegas a gente a la que nosotros no llegamos: tu proyecto, tu asociación, quien participó contigo y lo dejó.</p>
-    <div class="cb"><button class="btn" id="s-cp">Copiar enlace</button><a id="s-wa" target="_blank" rel="noopener">WhatsApp</a><a id="s-li" target="_blank" rel="noopener">LinkedIn</a><a id="s-x" target="_blank" rel="noopener">X</a><a id="s-bs" target="_blank" rel="noopener">Bluesky</a><a id="s-em">Correo</a></div>
+     <p class="note" id="sh">${tr('Compartir es opcional. La imagen muestra una de tus respuestas, nunca sueldo, edad ni género.')}</p></div></aside>`:'';
+  stage.innerHTML=`<div class="q wide in"><h1>${tr('¡Gracias! Estos son tus resultados.')}</h1>
+  <p class="help">${tr('Este es tu perfil entre las personas que hacen ciencia ciudadana en el mundo. Tu respuesta se ha enviado sin datos que te identifiquen directamente.')}</p>
+  ${hl.length?`<p class="secttl" style="margin-top:24px">${tr('Lo que te hace distinto')}<span class="noprint">${tr(' · toca una frase para ponerla en tu tarjeta')}</span></p><div class="hl" style="margin-top:10px">${hl.map((h,j)=>`<button data-k="${j}" style="--c:${h.c}" aria-pressed="${j===0}"><b>${pct(h.p)}</b><span>${esc(h.y)}</span></button>`).join('')}</div>`:''}
+  <div class="eg"><div class="cta noprint"><h2>${tr('¿Te ha gustado? Comparte esta encuesta')}</h2>
+    <p>${tr('Cuantas más personas respondan, y más distintas, mejor será el retrato. Tú llegas a gente a la que nosotros no llegamos: tu proyecto, tu asociación, quien participó contigo y lo dejó.')}</p>
+    <div class="cb"><button class="btn" id="s-cp">${tr('Copiar enlace')}</button><a id="s-wa" target="_blank" rel="noopener">WhatsApp</a><a id="s-li" target="_blank" rel="noopener">LinkedIn</a><a id="s-x" target="_blank" rel="noopener">X</a><a id="s-bs" target="_blank" rel="noopener">Bluesky</a><a id="s-em">${tr('Correo')}</a></div>
     <p class="cm" id="s-msg" aria-live="polite">${esc(URL0.replace('https://','').replace(/\/$/,''))}</p></div>${share}</div>
-  <div class="rh"><h2>Tus resultados, sección a sección</h2><button class="ghost noprint" id="pdf">Descargar en PDF</button></div>
-  <nav class="jump noprint" aria-label="Ir a una sección"></nav>
+  <div class="rh"><h2>${tr('Tus resultados, sección a sección')}</h2><button class="ghost noprint" id="pdf">${tr('Descargar en PDF')}</button></div>
+  <nav class="jump noprint" aria-label="${tr('Ir a una sección')}"></nav>
   <div class="res">${secHTML}</div>
-  <p class="note" style="margin-top:28px">Basado en 1.247 respuestas hasta hoy (datos de ejemplo en este prototipo). Se irá actualizando: vuelve cuando quieras. El informe completo se publicará en abierto.</p>
-  <div class="priv"><h2>Tu privacidad</h2>
-   <p>Tu código de respuesta es</p><div class="code" id="rcode"></div>
-   <p>Guárdalo: si algún día quieres que eliminemos tu respuesta, escríbenos a <a href="mailto:ethics@ibercivis.es">ethics@ibercivis.es</a> con este código. Sin él no podemos saber cuál es la tuya.</p>
-   <div class="split noprint" style="margin-top:12px"><button class="ghost" id="ccode">Copiar código</button><button class="ghost" id="wipe">Borrar mis respuestas de este dispositivo</button><button class="ghost" id="again">Volver a empezar</button></div>
+  <p class="note" style="margin-top:28px">${tr('Basado en 1.247 respuestas hasta hoy (datos de ejemplo en este prototipo). Se irá actualizando: vuelve cuando quieras. El informe completo se publicará en abierto.')}</p>
+  <div class="priv"><h2>${tr('Tu privacidad')}</h2>
+   <p>${tr('Tu código de respuesta es')}</p><div class="code" id="rcode"></div>
+   <p>${tr('Guárdalo: si algún día quieres que eliminemos tu respuesta, escríbenos a {e} con este código. Sin él no podemos saber cuál es la tuya.',{e:ML('ethics@ibercivis.es')})}</p>
+   <div class="split noprint" style="margin-top:12px"><button class="ghost" id="ccode">${tr('Copiar código')}</button><button class="ghost" id="wipe">${tr('Borrar mis respuestas de este dispositivo')}</button><button class="ghost" id="again">${tr('Volver a empezar')}</button></div>
    <p id="pmsg" aria-live="polite"></p></div></div>`;
   grow(stage);
   /* Índice de secciones y botones para compartir la encuesta (no el resultado) */
   $('.jump').innerHTML=[...document.querySelectorAll('.res .rs')].map(x=>`<button data-t="${x.id}" style="--c:${getComputedStyle(x).getPropertyValue('--c')}"><i></i>${esc(x.dataset.n)}</button>`).join('');
   document.querySelectorAll('.jump button').forEach(x=>x.onclick=()=>document.getElementById(x.dataset.t).scrollIntoView({behavior:'smooth',block:'start'}));
-  {const T='¿Haces o has hecho ciencia ciudadana? Cuéntalo en 11 minutos, de forma anónima, y mira cómo es tu perfil respecto al resto del mundo.',u=encodeURIComponent(URL0),t=encodeURIComponent(T);
+  {const T=tr('¿Haces o has hecho ciencia ciudadana? Cuéntalo en 11 minutos, de forma anónima, y mira cómo es tu perfil respecto al resto del mundo.'),u=encodeURIComponent(URLS()),t=encodeURIComponent(T);
    $('#s-wa').href=`https://wa.me/?text=${t}%20${u}`;$('#s-li').href=`https://www.linkedin.com/sharing/share-offsite/?url=${u}`;
    $('#s-x').href=`https://twitter.com/intent/tweet?text=${t}&url=${u}`;$('#s-bs').href=`https://bsky.app/intent/compose?text=${t}%20${u}`;
-   $('#s-em').href=`mailto:?subject=${encodeURIComponent('El estado de la ciencia ciudadana en el mundo')}&body=${t}%0A%0A${u}`;
-   $('#s-cp').onclick=()=>navigator.clipboard?.writeText(URL0).then(()=>$('#s-msg').textContent='Enlace copiado. Pégalo donde quieras.',()=>$('#s-msg').textContent=URL0)}
+   $('#s-em').href=`mailto:?subject=${encodeURIComponent(tr(TITLE))}&body=${t}%0A%0A${u}`;
+   $('#s-cp').onclick=()=>navigator.clipboard?.writeText(URLS()).then(()=>$('#s-msg').textContent=tr('Enlace copiado. Pégalo donde quieras.'),()=>$('#s-msg').textContent=URLS())}
   /* PDF con la impresión del navegador: sin librerías ni servicios externos. El título fija el nombre del archivo. */
-  $('#pdf').onclick=()=>{const t=document.title;document.title='Mi retrato de ciencia ciudadana';addEventListener('afterprint',()=>document.title=t,{once:true});print()};
+  $('#pdf').onclick=()=>{const t=document.title;document.title=tr('Mi retrato de ciencia ciudadana');addEventListener('afterprint',()=>document.title=t,{once:true});print()};
   $('#again').onclick=()=>{S=fresh();save();render()};
   /* Código aleatorio para pedir la eliminación. En la versión real se envía junto con la respuesta. */
   if(!S.code){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r=crypto.getRandomValues(new Uint8Array(8));const c=[...r].map(x=>A[x%A.length]).join('');S.code=c.slice(0,4)+'-'+c.slice(4);save()}
   $('#rcode').textContent=S.code;
-  $('#ccode').onclick=()=>navigator.clipboard?.writeText(S.code).then(()=>$('#pmsg').textContent='Código copiado.',()=>$('#pmsg').textContent='Apúntalo: '+S.code);
-  $('#wipe').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}$('#pmsg').textContent='Hecho: tus respuestas ya no están guardadas en este dispositivo. Si recargas la página, empezarás de cero.'};
+  $('#ccode').onclick=()=>navigator.clipboard?.writeText(S.code).then(()=>$('#pmsg').textContent=tr('Código copiado.'),()=>$('#pmsg').textContent=tr('Apúntalo: ')+S.code);
+  $('#wipe').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}$('#pmsg').textContent=tr('Hecho: tus respuestas ya no están guardadas en este dispositivo. Si recargas la página, empezarás de cero.')};
   document.body.classList.add('done');
   if(!opts.length)return;
   let k=0,fmt='sq';
   const cv=$('#cv'),msg=$('#sh');
-  const txt=()=>`El ${opts[k].p} % ${opts[k].t} ¿Y tú? Participa en «El estado de la ciencia ciudadana en el mundo»:`;
-  const tags='#CienciaCiudadana #CitSci';
+  const txt=()=>tr('El {p} % {t} ¿Y tú? Participa en «El estado de la ciencia ciudadana en el mundo»:',{p:opts[k].p,t:opts[k].t});
+  const tags=tr('#CienciaCiudadana #CitSci');
   const upd=()=>{
-    drawCard(cv,opts[k],fmt);$('#pn').textContent=`Frase ${k+1} de ${opts.length}`;
+    drawCard(cv,opts[k],fmt);$('#pn').textContent=tr('Frase {a} de {b}',{a:k+1,b:opts.length});
     document.querySelectorAll('.hl button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===k));
-    const t=txt(),u=encodeURIComponent(URL0);
+    const t=txt(),u=encodeURIComponent(URLS());
     $('#n-li').href=`https://www.linkedin.com/sharing/share-offsite/?url=${u}`;
     $('#n-x').href=`https://twitter.com/intent/tweet?text=${encodeURIComponent(t+' '+tags)}&url=${u}`;
-    $('#n-bs').href=`https://bsky.app/intent/compose?text=${encodeURIComponent(t+' '+URL0+' '+tags)}`;
-    $('#n-wa').href=`https://wa.me/?text=${encodeURIComponent(t+' '+URL0)}`;
+    $('#n-bs').href=`https://bsky.app/intent/compose?text=${encodeURIComponent(t+' '+URLS()+' '+tags)}`;
+    $('#n-wa').href=`https://wa.me/?text=${encodeURIComponent(t+' '+URLS())}`;
   };
   const blob=()=>new Promise(res=>cv.toBlob(res,'image/png'));
   document.querySelectorAll('.hl button').forEach(b=>b.onclick=()=>{k=+b.dataset.k;upd();if(innerWidth<980)$('#cv').scrollIntoView({behavior:'smooth',block:'center'})});
   $('#pv').onclick=()=>{k=(k-1+opts.length)%opts.length;upd()};
   $('#nx').onclick=()=>{k=(k+1)%opts.length;upd()};
   document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{fmt=b.dataset.f;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));upd()});
-  $('#dl').onclick=async()=>{const u=URL.createObjectURL(await blob());const a=document.createElement('a');a.href=u;a.download=`mi-ciencia-ciudadana-${fmt==='sq'?'cuadrada':'apaisada'}.png`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);msg.textContent='Imagen descargada.'};
-  $('#cp').onclick=()=>navigator.clipboard?.writeText(`${txt()} ${URL0} ${tags}`).then(()=>msg.textContent='Texto copiado. Pégalo junto a la imagen.',()=>msg.textContent='No se pudo copiar el texto.');
+  $('#dl').onclick=async()=>{const u=URL.createObjectURL(await blob());const a=document.createElement('a');a.href=u;a.download=tr('mi-ciencia-ciudadana')+`-${tr(fmt==='sq'?'cuadrada':'apaisada')}.png`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);msg.textContent=tr('Imagen descargada.')};
+  $('#cp').onclick=()=>navigator.clipboard?.writeText(`${txt()} ${URLS()} ${tags}`).then(()=>msg.textContent=tr('Texto copiado. Pégalo junto a la imagen.'),()=>msg.textContent=tr('No se pudo copiar el texto.'));
   const ns=$('#nshare');
   blob().then(b=>{const f=new File([b],'mi-ciencia-ciudadana.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]}))ns.hidden=false});
-  ns.onclick=async()=>{try{const f=new File([await blob()],'mi-ciencia-ciudadana.png',{type:'image/png'});await navigator.share({files:[f],text:`${txt()} ${URL0} ${tags}`})}catch(e){}};
+  ns.onclick=async()=>{try{const f=new File([await blob()],'mi-ciencia-ciudadana.png',{type:'image/png'});await navigator.share({files:[f],text:`${txt()} ${URLS()} ${tags}`})}catch(e){}};
   upd();
   if(document.fonts)document.fonts.load('800 100px Figtree').then(()=>document.fonts.load('600 40px Figtree')).then(upd,()=>{});
 }
@@ -1018,7 +1046,7 @@ function end(){
 ok.onclick=()=>{const q=steps()[S.i];if(q&&q._next&&q._next())return;go(1)};
 back.onclick=()=>go(-1);
 /* Reiniciar: un segundo clic confirma; borra las respuestas de este dispositivo y vuelve a la portada */
-$('#rst').onclick=e=>{const b=e.currentTarget;if(!b.classList.contains('warn')){b.classList.add('warn');b.textContent='¿Borrar todo? Pulsa otra vez';clearTimeout(b._t);b._t=setTimeout(()=>{b.classList.remove('warn');b.textContent='Reiniciar'},4000);return}S=fresh();save();render()};
+$('#rst').onclick=e=>{const b=e.currentTarget;if(!b.classList.contains('warn')){b.classList.add('warn');b.textContent=tr('¿Borrar todo? Pulsa otra vez');clearTimeout(b._t);b._t=setTimeout(()=>{b.classList.remove('warn');b.textContent=tr('Reiniciar')},4000);return}S=fresh();save();render()};
 document.addEventListener('keydown',e=>{
   if(e.metaKey||e.ctrlKey||e.altKey)return;
   const tag=e.target.tagName;
@@ -1035,6 +1063,35 @@ if(IR){const q=Q.find(x=>x.id===IR);
     const a={situacion,rol,pago,pais:'España',motivos:['Contribuir a la ciencia','Me interesa el tema'],...(IR==='sueldo2'?{sueldo:{label:NO}}:{})};
     if(!q.show||q.show(a)){const c=S.ctrl;S=fresh();S.ctrl=c;S.a=a;S.consent={adult:true,ok:true};S.i=steps().indexOf(q);save();break out}}}
   const u=new URL(location.href);u.searchParams.delete('ir');history.replaceState(null,'',u)}
+/* Textos fijos de la página (cabecera, botones, pie) y botón de idioma */
+function applyStatic(){
+  document.documentElement.lang=LANG;document.title=tr(TITLE);
+  const m=$('#more');m.lastChild.textContent=tr('Sigue abajo');m.setAttribute('aria-label',tr('Hay más contenido abajo: bajar'));
+  back.textContent=tr('← Atrás');back.setAttribute('aria-label',tr('Pregunta anterior'));
+  $('#skip').textContent=tr('Saltar pregunta');
+  const sf=$('.sf');sf.setAttribute('aria-label',tr('Más información'));sf.innerHTML=NAV.map(([f,t])=>`<a href="${PRE()}${f}.html">${esc(tr(t))}</a>`).join('');
+  const other=Object.keys(LANGS).find(l=>l!==LANG),lb=$('#lang');lb.textContent=LANGS[other];lb.lang=other;lb.onclick=()=>setLang(other);
+  document.documentElement.style.setProperty('--pf',JSON.stringify(tr(TITLE)+' · frasanz.github.io/encuesta-ciencia-ciudadana'));
+}
+function setLang(l){
+  LANG=l;try{localStorage.setItem('cc-lang',l)}catch(e){}
+  const u=new URL(location.href);u.searchParams.delete('lang');history.replaceState(null,'',u);
+  S.lang=l;save();applyStatic();render();
+}
+/* Si el idioma viene en la dirección (?lang=en), se recuerda para la próxima visita */
+if(new URLSearchParams(location.search).get('lang')===LANG){try{localStorage.setItem('cc-lang',LANG)}catch(e){}}
+S.lang=LANG;
+/* Revisión de traducciones: devuelve los textos de preguntas y secciones que no están en el idioma actual */
+window.ccI18nCheck=()=>{if(LANG==='es')return [];const d=I18N[LANG].s,out=new Set(),add=x=>{if(typeof x==='string'&&x&&d[x]==null)out.add(x)},all=x=>[].concat(x||[]).forEach(add);
+  for(const o of Object.values(SEC)){add(o.n);add(o.d);add(o.cmp)}
+  Object.values(DATO).forEach(add);Object.values(RT).forEach(add);NAV.forEach(x=>add(x[1]));
+  for(const q of Q){add(q.title);add(q.help);if(q.past){add(q.past.title);add(q.past.help)}add(q.why);add(q.ph);add(q.neutral);add(q.noneLink);add(q.sampleT);all(q.none);all(q.ends);all(q.pastOpts);
+    (q.opts||[]).forEach(o=>add(o[0]));(q.items||[]).forEach(all);(q.cards||[]).forEach(c=>{add(c[0]);add(c[1])});(q.sample||[]).forEach(x=>add(x[0]));(q.buckets||[]).forEach(x=>add(x[2]));
+    Object.values(q.pastMap||{}).forEach(add);(q.parts||[]).forEach(p=>{add(p[1]);all(p[2])});
+    (q.groups||(q.groupsFn?q.groupsFn({}):[])).forEach(g=>{add(g[0]);all(g[1])});
+    if(q.word)for(let v=q.min;v<=q.max;v+=q.step)add(q.word(v))}
+  return [...out]};
+applyStatic();
 render();
 }
 </script>
