@@ -21,6 +21,7 @@ def inline(t):
     t = re.sub(r'(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])', r'<i>\1</i>', t)
     t = re.sub(r'\[(.+?)\]', lambda m: f'<a href="{LINKS[m.group(1)]}">{m.group(1)}</a>' if m.group(1) in LINKS else m.group(0), t)
     t = re.sub(r'(?<!["=>])(https?://[^\s<]+?)(?=[.,;)]?(\s|$|<))', r'<a href="\1" rel="noopener">\1</a>', t)
+    t = re.sub(r'(?<![\w.@/:])([\w.+-]+@[\w-]+(?:\.[\w-]+)+)', r'<a href="mailto:\1">\1</a>', t)
     t = re.sub(r'\(www\.aepd\.es\)', '(<a href="https://www.aepd.es" rel="noopener">www.aepd.es</a>)', t)
     return t
 

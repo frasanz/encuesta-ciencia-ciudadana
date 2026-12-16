@@ -6,7 +6,7 @@
 <meta name="description" content="Encuesta anónima a quienes hacen o han hecho ciencia ciudadana: en qué condiciones, quién decide en los proyectos, con qué herramientas y qué la frena. 11 minutos y, al final, tus resultados.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="El estado de la ciencia ciudadana en el mundo">
-<meta property="og:description" content="Encuesta anónima · 11 minutos · al final, descubre cómo encajas tú.">
+<meta property="og:description" content="Encuesta anónima · 11 minutos · al final, descubre tu perfil respecto al resto.">
 <meta property="og:url" content="https://frasanz.github.io/encuesta-ciencia-ciudadana/">
 <meta property="og:image" content="https://frasanz.github.io/encuesta-ciencia-ciudadana/og.png">
 <meta property="og:image:width" content="1200">
@@ -227,7 +227,7 @@ footer.more #more{display:inline-flex}
  :root{color-scheme:light}
  html,body,.app,.sc{height:auto;display:block;background:#fff;overflow:visible}
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact;animation:none!important;transition:none!important}
- .top,footer,.eg aside,.priv,.noprint{display:none!important}
+ .top,footer,.eg aside,.noprint{display:none!important}
  main{overflow:visible;padding:0}
  .q.wide{max-width:none}
  .eg{display:block}
@@ -315,16 +315,16 @@ const BLK='<circle cx="50" cy="36" r="14"/><path d="M24 86c0-15 12-26 26-26s26 1
 const SEC={
  tu:{n:'Sobre ti',c:'#2457ff',d:'Empezamos por lo básico: si participas ahora, qué haces, desde cuándo y desde dónde.',art:'<circle cx="50" cy="36" r="16"/><path d="M18 92c0-18 14-32 32-32s32 14 32 32"/><circle cx="50" cy="50" r="46"/>'},
  act:{n:'Tu actividad',c:'#0d8f55',d:'Sobre qué trabajas, en qué parte de la investigación y cuánto tiempo le dedicas.',art:'<circle cx="50" cy="50" r="44"/><ellipse cx="50" cy="50" rx="18" ry="44"/><path d="M8 36h84M8 64h84M50 6v88"/>'},
- porque:{n:'Por qué lo haces',c:'#c2185b',d:'¿Amor a la ciencia o ganas de cambiar las cosas? Qué te mueve.',art:'<circle cx="50" cy="50" r="14"/><path d="M50 8v18M50 74v18M8 50h18M74 50h18M20 20l13 13M67 67l13 13M80 20 67 33M33 67 20 80"/>'},
- manda:{proj:1,n:'Gobernanza',c:'#6a3fd1',d:'Hay proyectos que nacen dentro de una institución y otros que nacen fuera, en la propia sociedad. ¿Quién decide en los tuyos, y cuánto te importa?',art:'<path d="M50 8v50M36 22 50 8l14 14"/><circle cx="20" cy="80" r="9"/><circle cx="50" cy="80" r="9"/><circle cx="80" cy="80" r="9"/>'},
+ porque:{n:'Por qué lo haces',c:'#c2185b',d:'¿Amor a la ciencia? ¿Ganas de cambiar las cosas? Qué te mueve.',art:'<circle cx="50" cy="50" r="14"/><path d="M50 8v18M50 74v18M8 50h18M74 50h18M20 20l13 13M67 67l13 13M80 20 67 33M33 67 20 80"/>'},
+ manda:{proj:1,n:'Gobernanza',c:'#6a3fd1',d:'Hay proyectos que nacen dentro de una institución y otros que nacen fuera. ¿Quién decide en los tuyos, y cuánto te importa?',art:'<path d="M50 8v50M36 22 50 8l14 14"/><circle cx="20" cy="80" r="9"/><circle cx="50" cy="80" r="9"/><circle cx="80" cy="80" r="9"/>'},
  b_vol:{proj:1,n:'Tu experiencia como voluntario/a',c:'#b86e00',d:'Cómo participas, cómo te tratan y cuánta ciencia hay en lo que haces.',cmp:'quienes también participan como voluntarios/as',art:BLK},
  b_coord:{proj:1,n:'Tu proyecto por dentro',c:'#b86e00',d:'Cómo nació tu proyecto, de qué vive, cuánta gente participa y qué pasa con sus datos.',cmp:'quienes también coordinan proyectos',art:BLK},
  b_inv:{proj:1,n:'Investigar con la ciudadanía',c:'#b86e00',d:'Si te fías de los datos, cómo aparecen quienes participan y cómo cuenta en tu carrera.',cmp:'quienes también investigan',art:BLK},
  b_tec:{n:'Lo que construyes',c:'#b86e00',d:'Qué herramientas construyes, con qué licencia y quién las mantiene.',cmp:'quienes también se dedican a la tecnología',art:BLK},
  b_edu:{n:'Enseñar con ciencia ciudadana',c:'#b86e00',d:'Dónde la usas, con qué materiales y qué aprende la gente.',cmp:'quienes también se dedican a educar y divulgar',art:BLK},
- b_pub:{n:'Desde la administración',c:'#b86e00',d:'Si se usan los datos para decidir, qué lo frena y cómo se financia.',cmp:'quienes también trabajan en gestión pública o financiación',art:BLK},
+ b_pub:{n:'Desde la administración o la financiación',c:'#b86e00',d:'Si se usan los datos para decidir, qué lo frena y cómo se financia.',cmp:'quienes también trabajan en gestión pública o financiación',art:BLK},
  tec:{n:'Tecnología, ética y datos',c:'#0a8a96',d:'Las herramientas que usas, la inteligencia artificial y las reglas del juego: ¿ayudan o frenan?',art:'<rect x="12" y="18" width="76" height="50" rx="6"/><path d="M34 86h32M50 68v18M36 36l-9 9 9 9M64 36l9 9-9 9"/>'},
- dinero:{n:'Trabajo y dinero',c:'#2f7d32',d:'¿Profesión o vocación? Queremos saber cuánto se paga por este trabajo en cada país. En franjas, en tu moneda, y nunca se publica tu respuesta individual.',art:'<ellipse cx="50" cy="26" rx="32" ry="12"/><path d="M18 26v16c0 7 14 12 32 12s32-5 32-12V26M18 42v16c0 7 14 12 32 12s32-5 32-12V42M18 58v16c0 7 14 12 32 12s32-5 32-12V58"/>'},
+ dinero:{n:'Trabajo y dinero',c:'#2f7d32',d:'¿Profesión? ¿Vocación? Queremos saber cuánto se paga por este trabajo en cada país. En franjas, en tu moneda, y nunca se publica tu respuesta individual.',art:'<ellipse cx="50" cy="26" rx="32" ry="12"/><path d="M18 26v16c0 7 14 12 32 12s32-5 32-12V26M18 42v16c0 7 14 12 32 12s32-5 32-12V42M18 58v16c0 7 14 12 32 12s32-5 32-12V58"/>'},
  cierre:{n:'Para terminar',c:'#3d4a5c',d:'Lo que te frena, cómo lo ves y unos datos sobre ti.',art:'<path d="M20 52l20 20 40-44"/><circle cx="50" cy="50" r="46"/>'}};
 /* Al terminar cada sección: dato curioso (pendiente de verificar los nuevos) */
 const DATO={
@@ -356,7 +356,8 @@ const principal=k=>S.a.rol===ROL[k.slice(2)];
 /* Texto de la pregunta: variante por respuesta (alt) o en pasado; lo que no cambia se hereda */
 const txt=q=>{const b={title:q.title,help:q.help};const v=(q.alt&&q.alt(S.a))||(q.past&&past(S.a)&&q.past);return v?Object.assign(b,v):b};
 const BARR=['Falta de tiempo','Cambios en mi vida: trabajo, estudios, familia o mudanza','Salud o exigencia física','Cansancio o desgaste','Pérdida de interés','Tareas repetitivas o aburridas','No es lo que esperaba','No estar seguro/a de hacerlo bien','Problemas con la tecnología o las apps','Me cuesta dinero, material o desplazamientos','No saber para qué sirven mis datos ni qué resultados hay','Que no se reconozca mi aportación','No sentirme parte del grupo','Mala organización o falta de apoyo','No poder opinar ni decidir','Dudas éticas o sobre el uso de los datos','El idioma'];
-const IMP=[['Científico','generar conocimiento nuevo'],['Educativo','que la gente aprenda y entienda la ciencia'],['Social','mejorar la vida de una comunidad'],['Político','influir en leyes y decisiones públicas'],['Ambiental','proteger la naturaleza']];
+const IMP=[['Científico','generar conocimiento nuevo'],['Educativo','que la gente aprenda y entienda'],['Social','mejorar la vida de una comunidad'],['Político','influir en leyes y decisiones públicas'],['Ambiental','proteger la naturaleza']];
+const FREC=['Nunca','Alguna vez al año','Cada mes','Cada semana'];
 const ABIERTOS=[['Sí, cualquiera puede descargarlos'],['Solo en parte o bajo petición'],['No, son solo del proyecto'],[NS]];
 const Q=[
  /* 1. Sobre ti */
@@ -375,33 +376,33 @@ const Q=[
   buckets:[[0,25,'Menos del 25 %',38],[25,50,'Del 25 al 49 %',29],[50,75,'Del 50 al 74 %',19],[75,101,'75 % o más',14]]},
  {id:'anios',sec:'tu',type:'single',title:'¿Cuánto tiempo llevas haciendo ciencia ciudadana?',help:'Aunque haya sido con pausas.',past:{title:'¿Cuánto tiempo estuviste haciendo ciencia ciudadana?'},
   opts:[['Menos de 1 año'],['De 1 a 3 años'],['De 3 a 5 años'],['De 5 a 10 años'],['De 10 a 20 años'],['De 20 a 30 años'],['Más de 30 años']],cmp:[14,29,21,22,10,3,1]},
- {id:'pais',sec:'tu',type:'map',title:'¿Desde dónde participas?',help:'Toca tu país en el mapa o búscalo. Lo usamos para compararte con tu país y para mostrarte las franjas de sueldo en tu moneda.',past:{title:'¿Desde dónde participabas?'}},
+ {id:'pais',sec:'tu',type:'map',title:'¿Desde dónde participas?',help:'Señala tu país en el mapa o búscalo. Permite compararte con tu país y mostrarte las franjas de sueldo en tu moneda.',past:{title:'¿Desde dónde participabas?'}},
  /* 2. Tu actividad */
  {id:'temas',sec:'act',type:'chips',shuffle:1,search:1,ph:'Buscar o añadir un tema…',sample:[['Biología y ecología',57],['Medio ambiente: aire, agua, ruido, residuos',34],['Ciencias de la Tierra y clima',18],['Medicina y salud',11],['Astronomía y física',9],['Sociedad, economía y derecho',8]],
   title:'¿Sobre qué temas son tus proyectos?',help:'Elige todos los que quieras. Si falta uno, escríbelo y pulsa Enter.',past:{title:'¿Sobre qué temas eran tus proyectos?'},
   /* Versión reducida del vocabulario PPSR Core (projectScienceType, v2020.0): las 18 áreas agrupadas en 14 */
   groups:[['',['Biología y ecología','Medio ambiente: aire, agua, ruido, residuos','Ciencias de la Tierra y clima','Agricultura, alimentación y veterinaria','Medicina y salud','Psicología y ciencias cognitivas','Astronomía y física','Química','Matemáticas y estadística','Ingeniería y tecnología','Informática y datos','Sociedad, economía y derecho','Lengua, comunicación y cultura','Arte, historia, filosofía y religión']]]},
- {id:'fases',sec:'act',type:'chips',none:'Ninguna de estas',sample:[['Recoger datos',88],['Comunicar los resultados',31],['Analizar los datos',27],['Interpretar los resultados',19],['Diseñar el método',14],['Elegir la pregunta de investigación',9]],
+ {id:'fases',sec:'act',type:'chips',none:'Ninguna de estas',sample:[['Recoger datos',88],['Comunicar los resultados',31],['Analizar los datos',27],['Interpretar los resultados',19],['Diseñar el método',14],['Identificar o refinar la pregunta de investigación',9]],
   title:'¿En qué fases de los proyectos participas?',help:'En cualquiera de tus proyectos. Elige todas las que quieras.',past:{title:'¿En qué fases de los proyectos participabas?'},
-  groups:[['',['Elegir la pregunta de investigación','Diseñar el método','Recoger datos','Analizar los datos','Interpretar los resultados','Comunicar los resultados','Ninguna de estas']]]},
+  groups:[['',['Identificar o refinar la pregunta de investigación','Diseñar el método','Recoger datos','Analizar los datos','Interpretar los resultados','Comunicar los resultados','Ninguna de estas']]]},
  {id:'horas',sec:'act',type:'single',title:'¿Cuánto tiempo le dedicas a la ciencia ciudadana?',help:'De media, sumando todos tus proyectos.',past:{title:'¿Cuánto tiempo le dedicabas a la ciencia ciudadana?'},
   opts:[['Unas pocas veces al año'],['Unas horas al mes'],['Unas horas a la semana'],['Media jornada, más o menos'],['Jornada completa o más']],cmp:[22,30,29,11,8]},
  {id:'publica',sec:'act',type:'single',title:'¿Has firmado alguna vez una publicación científica con revisión por pares surgida de un proyecto de ciencia ciudadana?',help:'Como autor/a, no en los agradecimientos.',
   opts:[['Sí, una'],['Sí, varias'],['No, pero aparezco en los agradecimientos o en un nombre colectivo (p. ej., «Voluntarios de X»)'],['No'],[NS]],cmp:[9,12,17,57,5]},
  /* 3. Por qué lo haces */
  {id:'motivos',sec:'porque',type:'chips',shuffle:1,sample:[['Contribuir a la ciencia',71],['Me interesa el tema',64],['Proteger la naturaleza y el medio ambiente',52],['Aprender cosas nuevas',49],['Curiosidad y descubrir cosas',45],['Influir en decisiones públicas o dar voz a mi comunidad',17]],
-  title:'¿Qué te motiva a hacer ciencia ciudadana?',help:'Elige todas las que encajen contigo.',past:{title:'¿Qué te motivaba a hacer ciencia ciudadana?'},
+  title:'¿Qué te motiva a hacer ciencia ciudadana?',help:'Elige todas las que correspondan.',past:{title:'¿Qué te motivaba a hacer ciencia ciudadana?'},
   groups:[['',['Contribuir a la ciencia','Me interesa el tema','Curiosidad y descubrir cosas','Aprender cosas nuevas','Ayudar a otras personas y a la sociedad','Proteger la naturaleza y el medio ambiente','Conocer gente y sentirme parte de una comunidad','Divertirme','Desconectar y sentirme bien','Estar al aire libre','Ponerme a prueba','Ver mis estadísticas, retos o competir','Que se reconozca mi aportación','Crecer en mi profesión o mis estudios','Compartir lo que sé y enseñar','Influir en decisiones públicas o dar voz a mi comunidad','Mejorar mi barrio, mi salud o mi entorno',DESC]]]},
  {id:'motivo3',sec:'porque',type:'tap',max:3,optsFrom:'motivos',show:a=>(a.motivos||[]).filter(x=>x!==DESC).length>1,
-  title:'De las que has marcado, ¿cuáles pesan más?',help:'Toca hasta tres, por orden. La primera es la que de verdad te hace seguir.',past:{help:'Toca hasta tres, por orden. La primera es la que de verdad te hacía seguir.'},
+  title:'De las que has marcado, ¿cuáles pesan más?',help:'Elige hasta tres, por orden. La primera es la que de verdad te hace seguir.',past:{help:'Elige hasta tres, por orden. La primera es la que de verdad te hacía seguir.'},
   sampleT:'La motivación principal de los demás',sample:[['Contribuir a la ciencia',26],['Proteger la naturaleza y el medio ambiente',21],['Me interesa el tema',14],['Aprender cosas nuevas',10],['Mejorar mi barrio, mi salud o mi entorno',8],['Influir en decisiones públicas o dar voz a mi comunidad',6]]},
- {id:'impacto',sec:'porque',type:'tap',shuffle:1,items:IMP,title:'¿Qué impacto de la ciencia ciudadana te importa más?',help:'Tócalos por orden, del que más al que menos. Puedes parar cuando quieras.',
+ {id:'impacto',sec:'porque',type:'tap',shuffle:1,items:IMP,title:'¿Qué impacto de la ciencia ciudadana te importa más?',help:'Señálalos por orden, del que más al que menos. Puedes parar cuando quieras.',
   sampleT:'El impacto que los demás ponen primero',sample:[['Científico',34],['Ambiental',27],['Social',19],['Educativo',13],['Político',7]]},
  {id:'logrado',sec:'porque',type:'chips',none:['Ninguno todavía',NS],sample:[['Científico',48],['Educativo',44],['Ambiental',29],['Social',24],['Político',8]],
   title:'¿Qué impacto ha tenido de verdad tu proyecto?',help:'En el proyecto en el que más participas. Las mismas categorías que en la pregunta anterior; elige todas las que correspondan.',past:{title:'¿Qué impacto tuvo de verdad tu proyecto?',help:'En el proyecto en el que más participabas. Las mismas categorías que en la pregunta anterior; elige todas las que correspondan.'},
   groups:[['',[...IMP.map(x=>x[0]),'Ninguno todavía',NS]]]},
  /* 4. Gobernanza */
- {id:'prefiere',sec:'manda',type:'pair',title:'¿Qué tipo de proyecto prefieres?',help:'Toca una de las dos tarjetas.',neutral:'Me da igual, depende del proyecto',
+ {id:'prefiere',sec:'manda',type:'pair',title:'¿Qué tipo de proyecto prefieres?',help:'Elige una de las dos tarjetas.',neutral:'Me da igual, depende del proyecto',
   cards:[['De arriba abajo','Nace dentro de una institución (una universidad, un centro de investigación, una administración…) y la gente se suma.','<path d="M36 24 50 12l14 12M40 24h20v14H40z"/><path d="M50 42v10M45 47l5 5 5-5"/><circle cx="32" cy="62" r="4"/><circle cx="50" cy="62" r="4"/><circle cx="68" cy="62" r="4"/>'],
          ['De abajo arriba','Nace fuera de las instituciones: en una comunidad, una asociación o un grupo de personas que se organizan por su cuenta.','<path d="M42 18 50 11l8 7M44 18h12v8H44z"/><path d="M50 44V32M45 37l5-5 5 5"/><circle cx="26" cy="58" r="6"/><circle cx="42" cy="58" r="6"/><circle cx="58" cy="58" r="6"/><circle cx="74" cy="58" r="6"/>']],cmp:[33,44,23]},
  {id:'decide',sec:'manda',type:'single',title:'En tu proyecto, ¿pueden intervenir en las decisiones importantes todas las personas que forman parte de él?',help:'En el proyecto en el que más participas. Decisiones como qué se investiga, cómo se hace o qué se hace con los resultados.',past:{title:'En tu proyecto, ¿podían intervenir en las decisiones importantes todas las personas que formaban parte de él?',help:'En el proyecto en el que más participabas. Decisiones como qué se investigaba, cómo se hacía o qué se hacía con los resultados.'},
@@ -412,39 +413,44 @@ const Q=[
  {id:'modo',sec:'b_vol',type:'multi',show:papel('vol'),title:'¿Cómo te gusta participar?',help:'Las tres son opcionales.',past:{title:'¿Cómo te gustaba participar?'},
   parts:[['donde','Dónde',['Desde casa, con el ordenador o el móvil','Al aire libre o sobre el terreno','Las dos cosas']],['quien','Con quién',['Por mi cuenta','En grupo','Las dos cosas']],['ritmo','Con qué ritmo',['En actividades puntuales (bioblitz, eventos…)','De forma continuada','Las dos cosas']]]},
  {id:'propio',sec:'b_vol',type:'single',show:papel('vol'),title:'¿Sientes el proyecto como tuyo?',help:'En el proyecto en el que más participas.',past:{title:'¿Sentías el proyecto como tuyo?',help:'En el proyecto en el que más participabas.'},
-  opts:[['Sí, es tan mío como de cualquiera'],['En parte'],['No, colaboro en el proyecto de otros']],cmp:[21,43,36]},
- {id:'trato',sec:'b_vol',type:'single',show:papel('vol'),title:'¿Cómo sientes que te trata el equipo del proyecto?',help:'',past:{title:'¿Cómo sentías que te trataba el equipo del proyecto?'},
+  opts:[['Sí, siento que es algo propio'],['En parte'],['No, siento que colaboro en el proyecto de otros']],pastOpts:['Sí, sentía que era algo propio',null,'No, sentía que colaboraba en el proyecto de otros'],cmp:[21,43,36]},
+ {id:'trato',sec:'b_vol',type:'single',show:papel('vol'),title:'¿Cómo sientes que te trata el equipo organizador del proyecto?',help:'',past:{title:'¿Cómo sentías que te trataba el equipo organizador del proyecto?'},
   opts:[['Como a un/a colega'],['Como a un/a colaborador/a'],['Como mano de obra'],['No tengo relación con el equipo']],pastOpts:[null,null,null,'No tenía relación con el equipo'],cmp:[24,41,12,23]},
  {id:'retorno',sec:'b_vol',type:'single',show:papel('vol'),title:'¿Sabes qué ha pasado con los datos o el trabajo que has aportado?',help:'',past:{title:'¿Sabes qué pasó con los datos o el trabajo que aportaste?'},
   opts:[['Sí, he visto resultados concretos'],['Algo, me lo han contado por encima'],['No, nunca me lo han contado'],['No aplica en mi caso']],cmp:[38,33,22,7]},
  {id:'metodo',sec:'b_vol',type:'single',show:papel('vol'),title:'¿Sabrías explicar cómo se comprueba que los datos de tu proyecto son fiables?',help:'',
   opts:[['Sí, con detalle'],['A grandes rasgos'],['No mucho'],['No, y me gustaría saberlo'],['No, y no lo necesito']],cmp:[14,41,19,18,8]},
- {id:'lee',sec:'b_vol',type:'single',show:papel('vol'),title:'¿Lees artículos científicos?',help:'Artículos de revistas científicas, no noticias sobre ciencia.',past:{title:'Cuando participabas, ¿leías artículos científicos?'},
-  opts:[['Nunca'],['Alguna vez al año'],['Cada mes'],['Cada semana'],['Lo intento, pero son de pago, muy técnicos o no están en mi idioma']],cmp:[23,31,18,9,19]},
+ /* Varias fuentes en una pantalla; la comparativa y la tarjeta usan solo la fila de revistas científicas (cmpPart) */
+ {id:'seinforma',sec:'b_vol',type:'multi',show:papel('vol'),title:'¿Con qué frecuencia te informas sobre investigación?',help:'Elige una frecuencia para cada tipo de fuente. Todas son opcionales.',past:{title:'Cuando participabas, ¿con qué frecuencia te informabas sobre investigación?'},
+  parts:[['articulos','Artículos de revistas científicas',FREC],['revistas','Artículos de revistas divulgativas',FREC],['libros','Libros divulgativos',FREC],['podcasts','Podcasts divulgativos',FREC],['documentales','Documentales divulgativos',FREC]],cmpPart:['articulos',[28,38,23,11]]},
  /* 5B. Coordinación */
  {id:'origen',sec:'b_coord',type:'single',show:papel('coord'),title:'¿Cómo nació tu proyecto?',help:'El proyecto al que más tiempo dedicas.',past:{help:'El proyecto al que más tiempo dedicabas.'},
-  opts:[['De arriba abajo: nació dentro de una institución (universidad, centro de investigación, administración…)'],['De abajo arriba: nació fuera de las instituciones, en una comunidad, una asociación o un grupo de personas'],['Lo pusieron en marcha juntas, desde el principio, una institución y una comunidad o asociación']],cmp:[58,19,23]},
+  opts:[['De arriba abajo: nació dentro de una institución (universidad, centro de investigación, administración…)'],['De abajo arriba: nació fuera de las instituciones, en una comunidad, una asociación o un grupo de personas'],['Lo pusieron en marcha juntas una institución y una comunidad o asociación']],cmp:[58,19,23]},
  {id:'financia',sec:'b_coord',type:'chips',show:papel('coord'),shuffle:1,none:'No tiene financiación',sample:[['Fondos públicos nacionales o regionales',46],['Fondos europeos o internacionales',31],['Presupuesto propio de mi institución',29],['Fundaciones o donaciones',17],['No tiene financiación',14]],
   title:'¿De dónde viene el dinero del proyecto?',help:'Elige todas las que correspondan.',past:{title:'¿De dónde venía el dinero del proyecto?'},
   groups:[['',['Fondos públicos nacionales o regionales','Fondos europeos o internacionales','Fundaciones o donaciones','Empresa o patrocinio','Presupuesto propio de mi institución','Cuotas o aportaciones de participantes','No tiene financiación']]]},
  {id:'horizonte',sec:'b_coord',type:'single',show:papel('coord'),title:'¿Hasta cuándo está asegurada la financiación?',help:'',past:{title:'Cuando lo dejaste, ¿hasta cuándo estaba asegurada la financiación?'},
   opts:[['Menos de 1 año'],['De 1 a 3 años'],['Más de 3 años'],['Es estable, no depende de convocatorias'],['No hay financiación'],[NS]],cmp:[29,38,8,9,12,4]},
- {id:'tamano',sec:'b_coord',type:'single',show:papel('coord'),title:'¿Cuántas personas participan en el proyecto?',help:'Voluntariado y participantes, aproximadamente.',past:{title:'¿Cuántas personas participaban en el proyecto?'},
+ {id:'tamano',sec:'b_coord',type:'single',show:papel('coord'),title:'¿Cuántas personas participan en el proyecto?',help:'Aproximadamente.',past:{title:'¿Cuántas personas participaban en el proyecto?'},
   opts:[['Menos de 50'],['De 50 a 500'],['De 500 a 5.000'],['Más de 5.000'],[NS]],cmp:[27,39,21,10,3]},
  {id:'abiertos_c',sec:'b_coord',type:'single',show:papel('coord'),title:'¿Los datos del proyecto son abiertos?',help:'',past:{title:'¿Los datos del proyecto eran abiertos?'},opts:ABIERTOS,pastOpts:[null,null,'No, eran solo del proyecto'],cmp:[34,38,22,6]},
  {id:'consiente',sec:'b_coord',type:'single',show:papel('coord'),title:'¿Tu proyecto pide consentimiento a quienes participan?',help:'Por ejemplo, un texto que aceptan antes de empezar.',past:{title:'¿Tu proyecto pedía consentimiento a quienes participaban?',help:'Por ejemplo, un texto que aceptaban antes de empezar.'},
   opts:[['Sí, un consentimiento informado'],['Solo unas condiciones de uso de la plataforma'],['No pide nada'],[NS]],pastOpts:[null,null,'No pedía nada'],cmp:[41,27,24,8]},
+ {id:'codigoetico',sec:'b_coord',type:'single',show:papel('coord'),title:'¿Tu proyecto incluye un código ético?',help:'',past:{title:'¿Tu proyecto incluía un código ético?'},
+  opts:[['Sí'],['En preparación'],['No'],[NS]],pastOpts:[null,'Estaba en preparación'],cmp:[23,14,51,12]},
  /* 5C. Investigación */
  {id:'confia',sec:'b_inv',type:'single',show:papel('inv'),title:'¿Te fías de los datos que aporta la ciudadanía?',help:'Para usarlos en tu investigación.',past:{title:'¿Te fiabas de los datos que aportaba la ciudadanía?'},
-  opts:[['Sí, como de cualquier otro dato'],['Sí, después de validarlos'],['Solo para algunos usos'],['No mucho']],cmp:[17,56,21,6]},
- {id:'credito',sec:'b_inv',type:'single',show:papel('inv'),title:'Cuando publicas resultados, ¿cómo aparecen quienes han participado?',help:'',past:{title:'Cuando publicabas resultados, ¿cómo aparecían quienes habían participado?'},
-  opts:[['Como coautores/as'],['Con un nombre colectivo (p. ej., «Voluntarios de X»)'],['En los agradecimientos'],['No se les menciona'],['No he publicado todavía']],pastOpts:[null,null,null,'No se les mencionaba','No llegué a publicar'],cmp:[11,14,46,9,20]},
+  opts:[['Sí, como de cualquier otro dato que pueda ser validado'],['No en general, solo para algunos usos'],['No']],cmp:[68,27,5]},
+ {id:'credito',sec:'b_inv',type:'chips',show:papel('inv'),none:['No se les menciona','No he publicado todavía'],sample:[['En los agradecimientos',46],['Con un nombre colectivo (p. ej., «Voluntarios de X»)',19],['Como coautores/as',14],['Uso criterios CRediT o similares',9],['No se les menciona',8],['No he publicado todavía',20]],
+  title:'Cuando publicas resultados, ¿cómo aparecen quienes han participado?',help:'Elige todas las que correspondan.',past:{title:'Cuando publicabas resultados, ¿cómo aparecían quienes habían participado?'},
+  pastMap:{'Uso criterios CRediT o similares':'Usaba criterios CRediT o similares','No se les menciona':'No se les mencionaba','No he publicado todavía':'No llegué a publicar'},
+  groups:[['',['Como coautores/as','Con un nombre colectivo (p. ej., «Voluntarios de X»)','En los agradecimientos','Uso criterios CRediT o similares','No se les menciona','No he publicado todavía']]]},
  {id:'carrera',sec:'b_inv',type:'single',show:papel('inv'),title:'¿Cómo cuenta la ciencia ciudadana en tu carrera académica?',help:'',past:{title:'¿Cómo contaba la ciencia ciudadana en tu carrera académica?'},
   opts:[['Me ayuda'],['Ni ayuda ni perjudica'],['Me quita tiempo de lo que sí cuenta'],['Me perjudica'],['No tengo carrera académica']],pastOpts:['Me ayudaba','Ni ayudaba ni perjudicaba','Me quitaba tiempo de lo que sí contaba','Me perjudicaba','No tenía carrera académica'],cmp:[24,31,33,4,8]},
  {id:'abiertos_i',sec:'b_inv',type:'single',show:papel('inv'),title:'¿Los datos de tu proyecto son abiertos?',help:'',past:{title:'¿Los datos de tu proyecto eran abiertos?'},opts:ABIERTOS,pastOpts:[null,null,'No, eran solo del proyecto'],cmp:[38,41,15,6]},
- {id:'dificil',sec:'b_inv',type:'tap',max:3,shuffle:1,show:papel('inv'),title:'¿Qué es lo más difícil de investigar con ciencia ciudadana?',help:'Toca hasta tres, por orden.',past:{title:'¿Qué era lo más difícil de investigar con ciencia ciudadana?'},
-  items:[['Conseguir financiación'],['Mantener a la gente participando'],['La calidad de los datos'],['Que revisores y colegas se fíen'],['La gestión ética y legal'],['El tiempo que exige la comunidad'],['Que no cuenta para mi carrera']],
-  sampleT:'Lo que los demás ponen primero',sample:[['Conseguir financiación',36],['Mantener a la gente participando',24],['La calidad de los datos',16],['El tiempo que exige la comunidad',11],['Que no cuenta para mi carrera',8],['Que revisores y colegas se fíen',5]]},
+ {id:'dificil',sec:'b_inv',type:'tap',max:3,shuffle:1,show:papel('inv'),title:'¿Qué es lo más difícil al investigar con ciencia ciudadana?',help:'Elige hasta tres, por orden.',past:{title:'¿Qué era lo más difícil al investigar con ciencia ciudadana?'},
+  items:[['Conseguir financiación'],['Mantener a la gente participando'],['Obtener datos con la calidad necesaria'],['Que revisores y colegas se fíen'],['La gestión ética y legal'],['Dedicar el tiempo que exige la comunidad'],['Realizarla cuando no cuenta para mi carrera']],
+  sampleT:'Lo que los demás ponen primero',sample:[['Conseguir financiación',36],['Mantener a la gente participando',24],['Obtener datos con la calidad necesaria',16],['Dedicar el tiempo que exige la comunidad',11],['Realizarla cuando no cuenta para mi carrera',8],['Que revisores y colegas se fíen',5]]},
  /* 5D. Tecnología */
  {id:'construyes',sec:'b_tec',type:'chips',show:papel('tec'),sample:[['Plataformas web',58],['Apps móviles',41],['Análisis de datos o modelos de IA',37],['Infraestructura de datos',26],['Sensores o hardware',22]],
   title:'¿Qué construyes para la ciencia ciudadana?',help:'Elige todas las que correspondan.',past:{title:'¿Qué construías para la ciencia ciudadana?'},
@@ -461,9 +467,9 @@ const Q=[
  {id:'donde',sec:'b_edu',type:'chips',show:papel('edu'),sample:[['Educación secundaria',44],['Educación primaria',31],['Asociaciones o comunidad',29],['Universidad',27],['Museo o centro de ciencia',18]],
   title:'¿Dónde usas la ciencia ciudadana?',help:'Elige todas las que correspondan.',past:{title:'¿Dónde usabas la ciencia ciudadana?'},
   groups:[['',['Educación primaria','Educación secundaria','Universidad','Museo o centro de ciencia','Asociaciones o comunidad','Medios o redes',DESC]]]},
- {id:'curriculo',sec:'b_edu',type:'single',show:papel('edu'),title:'¿Forma parte del programa oficial o es una actividad extra?',help:'',past:{title:'¿Formaba parte del programa oficial o era una actividad extra?'},
-  opts:[['Está en el programa'],['Es una actividad extra'],['Las dos cosas'],['No aplica']],pastOpts:['Estaba en el programa','Era una actividad extra'],cmp:[17,46,24,13]},
- {id:'materiales',sec:'b_edu',type:'single',show:papel('edu'),title:'¿Encuentras proyectos y materiales adecuados para tu público?',help:'',past:{title:'¿Encontrabas proyectos y materiales adecuados para tu público?'},
+ {id:'curriculo',sec:'b_edu',type:'single',show:papel('edu'),title:'¿Forma parte del programa oficial o es una actividad extra que introduces en tus clases?',help:'',past:{title:'¿Formaba parte del programa oficial o era una actividad extra que introducías en tus clases?'},
+  opts:[['Está en el programa'],['Es una actividad extra en mis clases'],['Las dos cosas'],['No aplica']],pastOpts:['Estaba en el programa','Era una actividad extra en mis clases'],cmp:[17,46,24,13]},
+ {id:'materiales',sec:'b_edu',type:'single',show:papel('edu'),title:'¿Encuentras proyectos y materiales adecuados para tu alumnado o públicos?',help:'',past:{title:'¿Encontrabas proyectos y materiales adecuados para tu alumnado o públicos?'},
   opts:[['Sí, fácilmente'],['Con esfuerzo'],['Casi nunca'],['Los creo yo']],pastOpts:[null,null,null,'Los creaba yo'],cmp:[18,47,12,23]},
  {id:'aprende',sec:'b_edu',type:'single',show:papel('edu'),title:'¿Compruebas qué aprende la gente?',help:'',past:{title:'¿Comprobabas qué aprendía la gente?'},
   opts:[['Sí, de forma sistemática'],['A veces'],['No']],cmp:[19,54,27]},
@@ -492,11 +498,11 @@ const Q=[
   opts:[['No, nunca'],['Alguna vez'],['Cada semana'],['A diario'],[NS]],cmp:[34,29,21,9,7]},
  {id:'iaopina',sec:'tec',type:'single',title:'¿Qué crees que hará la IA con la ciencia ciudadana?',help:'',
   opts:[['Ayudará a quien participa'],['Hará innecesaria parte del trabajo de las personas'],['Las dos cosas'],['Cambiará poco'],[NS]],cmp:[31,14,36,8,11]},
- {id:'tecno',sec:'tec',type:'single',title:'Para ti, ¿la tecnología es una ayuda o una barrera para participar?',help:'Apps, plataformas, sensores, conexión a internet…',past:{title:'Para ti, ¿la tecnología era una ayuda o una barrera para participar?'},
+ {id:'tecno',sec:'tec',type:'single',title:'En tu caso concreto, ¿la tecnología es una ayuda o una barrera para participar?',help:'Apps, plataformas, sensores, conexión a internet…',past:{title:'En tu caso concreto, ¿la tecnología era una ayuda o una barrera para participar?'},
   opts:[['Una gran ayuda'],['Más ayuda que barrera'],['Ni una cosa ni otra'],['Más barrera que ayuda'],['Una barrera']],cmp:[38,37,14,8,3]},
- {id:'etica',sec:'tec',type:'tap',max:3,shuffle:1,noneLink:'Ninguno en especial',title:'¿Cuáles de estos aspectos te importan más en tus proyectos?',help:'Toca hasta tres, por orden.',
-  items:[['La privacidad de mis datos personales'],['Quién es dueño de los datos y quién puede usarlos'],['Que los datos sean abiertos'],['Que se reconozca la autoría de quien participa'],['El consentimiento de las personas o comunidades afectadas'],['El bienestar animal y el impacto en la naturaleza'],['El uso comercial de los resultados']],
-  sampleT:'Lo que los demás ponen primero',sample:[['Que los datos sean abiertos',24],['Quién es dueño de los datos y quién puede usarlos',21],['La privacidad de mis datos personales',18],['El bienestar animal y el impacto en la naturaleza',15],['Que se reconozca la autoría de quien participa',12],['El consentimiento de las personas o comunidades afectadas',7]]},
+ {id:'etica',sec:'tec',type:'tap',max:3,shuffle:1,noneLink:'Ninguno en especial',title:'¿Cuáles de estos aspectos te importan más en tus proyectos?',help:'Elige hasta tres, por orden de importancia.',
+  items:[['La privacidad de los datos personales'],['Quién es dueño de los datos y quién puede usarlos'],['Que los datos sean abiertos'],['Que se reconozca la autoría de quien participa'],['El consentimiento de las personas participantes'],['El bienestar animal y el impacto en la naturaleza'],['El uso comercial de los datos de investigación y los resultados']],
+  sampleT:'Lo que los demás ponen primero',sample:[['Que los datos sean abiertos',24],['Quién es dueño de los datos y quién puede usarlos',21],['La privacidad de los datos personales',18],['El bienestar animal y el impacto en la naturaleza',15],['Que se reconozca la autoría de quien participa',12],['El consentimiento de las personas participantes',7]]},
  {id:'eticafreno',sec:'tec',type:'chips',none:['No, nunca',NS],sample:[['Sí, retrasó o complicó un proyecto',27],['Sí, dejé de participar o de aportar datos',9],['Sí, impidió que un proyecto saliera adelante',6],['No, nunca',58]],
   title:'¿Alguna vez un aspecto ético o legal te ha frenado?',help:'Por ejemplo, la protección de datos, los permisos o un comité de ética. Elige todas las que correspondan.',
   groups:[['',['Sí, dejé de participar o de aportar datos','Sí, retrasó o complicó un proyecto','Sí, impidió que un proyecto saliera adelante','No, nunca',NS]]]},
@@ -509,7 +515,7 @@ const Q=[
  {id:'sueldo2',sec:'dinero',type:'single',why:'Para saber cuánto se paga por este trabajo en cada país: hoy nadie lo sabe. Solo comparamos con tu país cuando hay al menos 30 respuestas, y nunca publicamos la respuesta de nadie.',show:a=>cobra(a)&&(a.sueldo||{}).label===NO,title:'¿Y aproximadamente?',help:'Solo una idea, sin cifras. Es la cifra central de tu país (dato de ejemplo en este prototipo).',
   alt:a=>{const [cur,f]=PPP[a.pais]||['USD',1];const v=new Intl.NumberFormat('es',{style:'currency',currency:cur,maximumFractionDigits:0}).format(niceN(30000*f));return {title:`¿Y aproximadamente? ¿${past(a)?'Ganabas':'Ganas'} más o menos de ${v} al año?`}},
   opts:[['Menos'],['Más o menos eso'],['Más'],[NO]]},
- {id:'ingresos',sec:'dinero',type:'salary',show:voluntario,why:'Para saber quién puede permitirse hacer ciencia ciudadana sin cobrar. Si casi todo el voluntariado viniera de hogares con ingresos altos, eso diría mucho del sector. Solo publicamos resultados de grupos grandes, nunca la respuesta de nadie.',title:'¿Cuáles son los ingresos anuales de tu hogar, aproximados?',help:'Es anónimo. En bruto, sumando a todas las personas que viven contigo.'},
+ {id:'ingresos',sec:'dinero',type:'salary',show:voluntario,why:'Para saber quién puede permitirse, o quiere, hacer ciencia ciudadana sin remuneración. Si casi todo el voluntariado viniera de hogares con ingresos altos, eso diría mucho del sector. Solo publicamos resultados de grupos grandes, nunca la respuesta de nadie.',title:'¿Cuáles son los ingresos anuales de tu hogar, aproximados?',help:'Es anónimo. En bruto, sumando a todas las personas que viven contigo.'},
  {id:'justo',sec:'dinero',type:'single',show:cobra,title:'¿Te parece justo lo que cobras?',help:'Para el trabajo que haces y el país en el que vives.',past:{title:'¿Te parecía justo lo que cobrabas?',help:'Para el trabajo que hacías y el país en el que vivías.'},
   opts:[['Sí, totalmente'],['Más o menos'],['No mucho'],['Nada justo'],[NO]],cmp:[14,35,31,15,5]},
  {id:'deberia',sec:'dinero',type:'single',show:voluntario,title:'¿Crees que deberían pagarte por lo que haces en ciencia ciudadana?',help:'',past:{title:'¿Crees que deberían haberte pagado por lo que hacías en ciencia ciudadana?'},
@@ -534,11 +540,11 @@ const Q=[
          ['laboral','Situación laboral',['En paro','Estudio','Jubilado/a','Trabajo a tiempo completo','Trabajo a tiempo parcial',DESC,NO]],['entorno','Dónde vives',['Ciudad grande','Ciudad mediana o pequeña','Pueblo o zona rural',NO]],
          ['estudios','Nivel de estudios',['Primaria o menos','Secundaria','Formación profesional o técnica','Grado universitario','Máster','Doctorado',NO]]]},
  {id:'canal',sec:'cierre',type:'single',title:'¿Cómo te has enterado de esta encuesta?',help:'Nos ayuda a saber a quién no estamos llegando.',
-  opts:[['Una asociación de ciencia ciudadana'],['Un proyecto en el que participo'],['Redes sociales'],['Una lista de correo o newsletter'],['Me la pasó alguien'],[DESC]]}
+  opts:[['Una asociación u ONG'],['Una red o asociación de ciencia ciudadana'],['Un proyecto en el que participo'],['Redes sociales'],['Una lista de correo o newsletter'],['Una noticia de una universidad'],['Una noticia en los medios'],['Me la pasó alguien'],[DESC]]}
 ];
 
-const KEY='cc-encuesta-v5';
-/* Grupo de control: un 15 % al azar no ve las pantallas «Así encajas en…». Para probar: ?control=1 o ?control=0 */
+const KEY='cc-encuesta-v6';
+/* Grupo de control: un 15 % al azar no ve los resúmenes de sección. Para probar: ?control=1 o ?control=0 */
 const CTRL=new URLSearchParams(location.search).get('control');
 const pickCtrl=()=>CTRL==='1'?true:CTRL==='0'?false:Math.random()<.15;
 const fresh=()=>({i:-1,a:{},ctrl:pickCtrl()});
@@ -604,15 +610,15 @@ function consent(){
   stage.innerHTML=`<div class="q in"><h1>Antes de empezar</h1>
   <p class="help">Lo esencial sobre tu participación. Son dos minutos de lectura.</p>
   <ul class="info">
-   <li><b>Quién la organiza y para qué</b><p>La Fundación Ibercivis quiere conocer el estado de la ciencia ciudadana en el mundo: quién la hace, en qué condiciones y qué la frena. Financiación: ${TODO('fuente de financiación')}.</p></li>
+   <li><b>Quién la organiza y para qué</b><p>La Fundación Ibercivis quiere conocer el estado de la ciencia ciudadana en el mundo: quién la hace, en qué condiciones, qué la favorece y qué la frena. Financiación: ${TODO('fuente de financiación')}.</p></li>
    <li><b>Qué te pedimos</b><p>Unos 11 minutos y alrededor de 40 preguntas, según tu papel. Participar es voluntario: puedes saltar cualquier pregunta y dejar la encuesta cuando quieras.</p></li>
    <li><b>Qué datos recogemos</b><p>No pedimos tu nombre ni tu email, y no guardamos tu IP. Algunas respuestas juntas (país, papel, edad, sueldo en franjas) podrían llegar a señalar a una persona, así que las tratamos como datos personales y las protegemos. Recuerda que puedes saltarte estas preguntas.</p></li>
    <li><b>Qué haremos con ellos</b><p>Análisis estadístico y un informe público. Dos meses después del cierre publicaremos los datos en abierto (licencia CC BY 4.0), solo tras anonimizarlos: agrupando países con pocas respuestas, quitando combinaciones poco frecuentes y revisando a mano las respuestas abiertas. Nunca se publicará una respuesta individual identificable ni los textos que escribas.</p></li>
-   <li><b>Dónde y cuánto tiempo</b><p>En servidores de ${TODO('ubicación, p. ej. la Unión Europea')}, con acceso solo para el equipo investigador. Los datos sin anonimizar se borran 12 meses después del cierre.</p></li>
-   <li><b>Tus derechos</b><p>Como no sabemos quién eres, al enviar te daremos un código para que puedas pedir que eliminemos tu respuesta, hasta que se publiquen los datos anonimizados. Contacto: ${TODO('email de contacto')} · Protección de datos: ${TODO('delegado/a de protección de datos')}.</p></li>
+   <li><b>Dónde y cuánto tiempo</b><p>En servidores de ${TODO('ubicación, p. ej. la Unión Europea')}, con acceso solo para el equipo de investigación de Ibercivis. Los datos sin anonimizar se borran 12 meses después del cierre de la encuesta.</p></li>
+   <li><b>Tus derechos</b><p>Puedes abandonar la encuesta o retirar tu consentimiento en cualquier momento, sin que eso afecte a lo ya tratado. Como no sabemos quién eres, al finalizar la encuesta recibirás un código con el que puedes solicitar que eliminemos tu respuesta, hasta que se publiquen los datos anonimizados. Con ese código puedes ejercer también tus derechos de acceso, rectificación, supresión, limitación y portabilidad escribiendo a <a href="mailto:ethics@ibercivis.es">ethics@ibercivis.es</a>, y puedes reclamar ante la autoridad de protección de datos competente. Contacto: <a href="mailto:info@ibercivis.es">info@ibercivis.es</a> · Protección de datos: ${TODO('delegado/a de protección de datos')}.</p></li>
   </ul>
   <details class="full"><summary>Información completa</summary>
-   <p><b>Riesgos y beneficios.</b> El riesgo es bajo: no hay preguntas sobre salud, ideología ni otros datos especialmente protegidos. No hay compensación económica. A cambio, al final verás cómo encajan tus respuestas con las del resto y podrás leer el informe.</p>
+   <p><b>Riesgos y beneficios.</b> El riesgo es bajo: no hay preguntas sobre salud, ideología ni otros datos especialmente protegidos. No hay compensación económica. A cambio, al final verás tus respuestas en relación con las del resto y podrás leer el informe.</p>
    <p><b>Resúmenes de sección.</b> Para saber si los resúmenes que aparecen al terminar cada sección influyen en las respuestas, a un 15 % de las personas, elegidas al azar, no se los mostramos. Todo el mundo ve el retrato final.</p>
    <p><b>Base legal.</b> Tu consentimiento (art. 6.1.a del RGPD). Puedes retirarlo en cualquier momento antes de enviar simplemente cerrando la página.</p>
    <p><b>Tu dispositivo.</b> Mientras respondes, tus respuestas se guardan solo en tu navegador para que puedas continuar si cierras la página. Al final podrás borrarlas de este dispositivo.</p>
@@ -653,12 +659,12 @@ function intro(){
   /* El bloque por papel aún no se conoce: se muestra como «Según tu papel» */
   const nb=v.filter(q=>q.sec.startsWith('b_')).length;
   const ks=['tu','act','porque','manda','_blk','tec','dinero','cierre','_res'];
-  const short={tu:'Tu situación, tu papel, si te pagan y desde dónde.',act:'Temas, fases de la investigación y horas.',porque:'Qué te mueve y qué impacto te importa.',manda:'Quién decide en tus proyectos y cuánto te importa.',_blk:'Unas preguntas por cada papel que tengas.',_res:'Cómo encajas con el resto del mundo, para descargar y compartir.',tec:'Herramientas, IA y ética: ¿ayudan o frenan?',dinero:'Si cobras, cuánto (en franjas y anónimo).',cierre:'Qué te frena, cómo lo ves y quién eres.'};
+  const short={tu:'Tu situación, tu papel, si te pagan y desde dónde.',act:'Temas, fases de la investigación y horas.',porque:'Qué te mueve y qué impacto te importa.',manda:'Quién decide en tus proyectos y cuánto te importa.',_blk:'Unas preguntas por cada papel que tengas.',_res:'Tu perfil respecto al resto del mundo, para descargar y compartir.',tec:'Herramientas, IA y ética: ¿ayudan o frenan?',dinero:'Si cobras, cuánto (en franjas y anónimo).',cierre:'Qué te frena, cómo lo ves y quién eres.'};
   const info=k=>k==='_blk'?{n:'Según tu papel',c:'#b86e00',art:BLK}:k==='_res'?{n:'Resultados',c:'#15171a',art:'<path d="M14 86V54M38 86V30M62 86V44M86 86V14"/><path d="M6 92h88"/>'}:SEC[k];
-  const cnt=k=>{if(k==='_blk')return nb?`${nb} preguntas`:S.a.rol?'Ninguna':'5 o 6 por papel';if(k==='_res')return 'Al terminar';if(k==='dinero'&&!S.a.pago)return 'De 1 a 4 preguntas';const n=v.filter(q=>q.sec===k).length;return `${n} pregunta${n>1?'s':''}`};
+  const cnt=k=>{if(k==='_blk')return nb?`${nb} preguntas`:S.a.rol?'Ninguna':'De 5 a 7 por papel';if(k==='_res')return 'Al terminar';if(k==='dinero'&&!S.a.pago)return 'De 1 a 4 preguntas';const n=v.filter(q=>q.sec===k).length;return `${n} pregunta${n>1?'s':''}`};
   stage.innerHTML=`<div class="q in"><h1>El estado de la ciencia ciudadana en el mundo</h1>
   <p class="help" style="font-size:19px;margin-bottom:14px">Un retrato de la ciencia ciudadana hecho por quienes la hacen: dónde es una profesión y dónde se hace por amor a la ciencia, quién decide en los proyectos, con qué herramientas se trabaja y qué la frena. También si ya lo has dejado: tu experiencia nos importa igual.</p>
-  <p class="lead"><span><b>≈ 11 min</b> en total</span><span><b>Sin nombre ni email</b> · no guardamos tu IP</span><span><b>Tras cada sección</b>, cómo encajas; <b>al final</b>, tu retrato completo</span></p>
+  <p class="lead"><span><b>≈ 11 min</b> en total</span><span><b>Sin nombre ni email</b> · no guardamos tu IP</span><span><b>Tras cada sección</b>, tus respuestas y las del resto; <b>al final</b>, tu retrato completo</span></p>
   <p class="secttl">Recorrerás 9 secciones</p>
   <ol class="secs">${ks.map(k=>{const o=info(k);return `<li style="--c:${o.c}"><svg viewBox="0 0 100 100" aria-hidden="true">${o.art}</svg><b>${esc(o.n)}</b><p>${esc(short[k])}</p><small>${cnt(k)}</small></li>`}).join('')}</ol>
   <p class="note" style="margin-top:18px">Prototipo · los porcentajes que verás son datos de ejemplo. ${S.ctrl?'Estás en el grupo de control: no verás los resúmenes de sección.':'No estás en el grupo de control.'} Para probar, añade <code>?control=1</code> o <code>?control=0</code> a la dirección.</p></div>`;
@@ -708,11 +714,12 @@ function chips(q,b){
   const all=QG.flatMap(g=>g[1]);
   const sel=new Set((S.a[q.id]||[]).filter(x=>!q.groupsFn||all.includes(x)));
   const extra=[...sel].filter(x=>!all.includes(x));
+  const lab=x=>(past(S.a)&&q.pastMap&&q.pastMap[x])||x;
   const draw=f=>{
     const m=x=>!f||x.toLowerCase().includes(f.toLowerCase());
     const groups=[...QG,...(extra.length?[['Añadidas por ti',extra]]:[])];
-    $('#cl').innerHTML=groups.map(([g,xs])=>{const v=xs.filter(m);return v.length?`${g?`<div class="grp">${esc(g)}</div>`:''}<div class="chips">${v.map(x=>`<button class="chip" aria-pressed="${sel.has(x)}">${esc(x)}</button>`).join('')}</div>`:''}).join('')||`<p class="note">Pulsa Enter para añadir «${esc(f)}».</p>`;
-    $('#cl').querySelectorAll('.chip').forEach(c=>c.onclick=()=>{const x=c.textContent.replace(/^✓ /,'');if(sel.has(x))sel.delete(x);else{if(EX.includes(x))sel.clear();else EX.forEach(e=>sel.delete(e));sel.add(x)}$('#cl').querySelectorAll('.chip').forEach(y=>y.setAttribute('aria-pressed',sel.has(y.textContent)));upd()});
+    $('#cl').innerHTML=groups.map(([g,xs])=>{const v=xs.filter(m);return v.length?`${g?`<div class="grp">${esc(g)}</div>`:''}<div class="chips">${v.map(x=>`<button class="chip" data-v="${esc(x)}" aria-pressed="${sel.has(x)}">${esc(lab(x))}</button>`).join('')}</div>`:''}).join('')||`<p class="note">Pulsa Enter para añadir «${esc(f)}».</p>`;
+    $('#cl').querySelectorAll('.chip').forEach(c=>c.onclick=()=>{const x=c.dataset.v;if(sel.has(x))sel.delete(x);else{if(EX.includes(x))sel.clear();else EX.forEach(e=>sel.delete(e));sel.add(x)}$('#cl').querySelectorAll('.chip').forEach(y=>y.setAttribute('aria-pressed',sel.has(y.dataset.v)));upd()});
   };
   const upd=()=>{S.a[q.id]=[...sel];save();descShow(b,q.id+'_txt',sel.has(DESC));$('#cnt').textContent=sel.size?`${sel.size} seleccionada${sel.size>1?'s':''}`:'Ninguna seleccionada todavía';setOk('OK',sel.size>0)};
   b.innerHTML=(q.search?`<input class="search" id="sq" placeholder="${esc(q.ph||'Buscar o añadir…')}" autocomplete="off">`:'')+`<div id="cl"></div>${all.includes(DESC)?descHTML(q.id+'_txt'):''}<p class="count" id="cnt"></p>`;
@@ -822,7 +829,7 @@ function tap(q,b){
   const items=order(q,raw.map(o=>o[0])).map(k=>m.get(k));
   const max=Math.min(q.max||items.length,items.length);
   let sel=Array.isArray(S.a[q.id])?S.a[q.id].filter(x=>m.has(x)):[];
-  const msg=()=>!sel.length?'Toca la primera.':sel.length>=max?(max===items.length?'Listo: todas ordenadas.':`Listo: has elegido ${max}.`):`${sel.length} de ${max}. Sigue tocando o pulsa OK.`;
+  const msg=()=>!sel.length?'Elige la primera.':sel.length>=max?(max===items.length?'Listo: todas ordenadas.':`Listo: has elegido ${max}.`):`${sel.length} de ${max}. Sigue eligiendo o pulsa OK.`;
   const draw=()=>{
     b.innerHTML=`<div class="opts tap">${items.map((o,j)=>{const r=sel.indexOf(o[0]);return `<button class="opt" data-j="${j}" aria-pressed="${r>=0}"${r<0&&sel.length>=max?' data-full="1"':''}><span class="k">${r>=0?r+1:''}</span><span>${o[1]?`<b>${esc(o[0])}:</b> ${esc(o[1])}`:esc(o[0])}</span></button>`}).join('')}</div>
     <p class="count">${msg()}</p>
@@ -835,7 +842,7 @@ function tap(q,b){
   const toggle=j=>{const k=items[j][0],r=sel.indexOf(k);if(r>=0)sel.splice(r,1);else if(sel.length<max)sel.push(k);else return;commit(j)};
   onKey=e=>{const j='ABCDEFGHIJKLMNOPQRS'.indexOf(e.key.toUpperCase());if(j>=0&&j<items.length){toggle(j);return true}};
   draw();setOk('OK',sel.length>0);
-  hint.innerHTML='Toca por orden · otra vez para quitar';
+  hint.innerHTML='Elige por orden · otra vez para quitar';
 }
 /* Esto o aquello: dos tarjetas y un enlace para quien no quiere elegir */
 function pair(q,b){
@@ -848,7 +855,7 @@ function pair(q,b){
 }
 
 const RT={situacion:'Situación ahora',rol:'Papel principal',pago:'¿Les pagan por ello?',porcentaje:'Parte de su trabajo dedicada a la ciencia ciudadana',anios:'Años en ciencia ciudadana',temas:'Temas más frecuentes',fases:'Fases en las que participan',horas:'Tiempo que le dedican',publica:'¿Han firmado una publicación revisada?',motivos:'Qué les motiva',motivo3:'Motivación principal',impacto:'El impacto que ponen primero',logrado:'Impacto que ha tenido su proyecto',prefiere:'Qué tipo de proyecto prefieren',decide:'¿Pueden intervenir todos en las decisiones?',influir:'Cuánto les importa influir',
- propio:'¿Sienten el proyecto como suyo?',trato:'Cómo les trata el equipo',retorno:'¿Saben qué pasó con sus datos?',metodo:'¿Sabrían explicar cómo se validan los datos?',lee:'¿Leen artículos científicos?',origen:'Cómo nació el proyecto',financia:'De dónde viene el dinero',horizonte:'Financiación asegurada',tamano:'Personas que participan',abiertos_c:'¿Datos abiertos?',abiertos_i:'¿Datos abiertos?',consiente:'¿Piden consentimiento?',confia:'¿Se fían de los datos?',credito:'Cómo aparecen quienes participan',carrera:'Cómo cuenta en su carrera',dificil:'Lo más difícil, en primer lugar',
+ propio:'¿Sienten el proyecto como suyo?',trato:'Cómo les trata el equipo',retorno:'¿Saben qué pasó con sus datos?',metodo:'¿Sabrían explicar cómo se validan los datos?',seinforma:'¿Leen artículos de revistas científicas?',origen:'Cómo nació el proyecto',financia:'De dónde viene el dinero',horizonte:'Financiación asegurada',tamano:'Personas que participan',abiertos_c:'¿Datos abiertos?',abiertos_i:'¿Datos abiertos?',consiente:'¿Piden consentimiento?',codigoetico:'¿Tienen código ético?',confia:'¿Se fían de los datos?',credito:'Cómo aparecen quienes participan',carrera:'Cómo cuenta en su carrera',dificil:'Lo más difícil, en primer lugar',
  construyes:'Qué construyen',licencia:'¿Código abierto?',estandar:'¿Usan estándares de datos?',codiseno:'¿Diseñan con las personas usuarias?',mantiene:'Quién mantiene la herramienta',donde:'Dónde la usan',curriculo:'¿Está en el programa oficial?',materiales:'¿Encuentran materiales?',aprende:'¿Comprueban qué se aprende?',nivel:'Ámbito',usadatos:'¿Usan los datos para decidir?',frenadatos:'Qué frena su uso',convocatoria:'¿Financiación específica?',estrategia:'¿Hay una estrategia?',
  stack:'Herramientas más usadas',ia:'¿Usan inteligencia artificial?',iaopina:'Qué hará la IA',tecno:'La tecnología: ¿ayuda o barrera?',etica:'El aspecto ético que ponen primero',eticafreno:'¿Les ha frenado la ética?',organizacion:'Tipo de organización',sueldo:'Sueldo bruto anual',ingresos:'Ingresos anuales del hogar',justo:'¿Les parece justo lo que cobran?',deberia:'¿Deberían pagarles?',apoyo:'¿Apoyan las instituciones?',frena:'Qué les frena',porque:'Por qué lo dejaron',futuro:'¿Seguirán dentro de 5 años?',feliz:'Felicidad con la ciencia ciudadana'};
 const low=x=>x.charAt(0).toLowerCase()+x.slice(1);
@@ -863,6 +870,7 @@ function rowsFor(q){
   if(q.type==='tap'&&q.sample){const f=a[0];if(!f||f===q.noneLink)return null;const r=q.sample.map(([l,p])=>({l,p,me:l===f}));if(!r.some(x=>x.me))r.push({l:f,p:4,me:true});return r}
   if(q.type==='slider')return q.buckets.map(k=>({l:k[2],p:k[3],me:a>=k[0]&&a<k[1]}));
   if(q.type==='chips'&&q.sample){const r=q.sample.map(([l,p])=>({l,p,me:a.includes(l)}));return r}
+  if(q.type==='multi'&&q.cmpPart){const [k,p]=q.cmpPart,os=q.parts.find(x=>x[0]===k)[2];return a[k]?os.map((l,j)=>({l,p:p[j],me:l===a[k]})):null}
   if(q.type==='salary'){if(!(a.band<7))return null;const {lab}=bandLabels(a.mode);return lab.map((l,k)=>({l,p:SAL[k],me:a.band===k}))}
   return null;
 }
@@ -877,7 +885,7 @@ function fbScreen(k){
   const qs=vis().filter(q=>q.sec===k),resp=qs.filter(q=>{const a=S.a[q.id];return a!=null&&a!==''&&!(Array.isArray(a)&&!a.length)}).length;
   const blocks=qs.map(blockFor).join('');
   stage.innerHTML=`<div class="q wide in" style="--c:${SEC[k].c}"><p class="num">✓ Sección completada${resp===qs.length?' · todas respondidas':` · ${resp} de ${qs.length} respondidas`}</p>
-   <h1>Así encajas en «${esc(SEC[k].n)}»</h1><p class="help">Tus respuestas frente a las ${SEC[k].cmp?`de ${esc(SEC[k].cmp)}`:'del resto'}. Al final verás tu retrato completo.</p>
+   <h1>«${esc(SEC[k].n)}»: tus respuestas y las del resto</h1><p class="help">${SEC[k].cmp?`Aquí, el resto son ${esc(SEC[k].cmp)}. `:''}Al final verás tu retrato completo.</p>
    ${blocks?`<div class="rg">${blocks}</div>`:'<p class="help">En esta sección no hay comparativas con lo que has respondido.</p>'}
    ${DATO[k]?`<p class="dato"><b>¿Sabías que…?</b> ${esc(DATO[k])}</p>`:''}
    <p class="note">Prototipo · los porcentajes son datos de ejemplo.</p></div>`;
@@ -894,7 +902,7 @@ const CP={
  influir:l=>({'Mucho':'quiere tener mucha voz en el rumbo de su proyecto. Como yo.','Nada, prefiero que decidan otros':'prefiere que decidan otros. Como yo.'})[l],
  decide:l=>({'Sí, con mecanismos establecidos: asambleas, votaciones, un comité abierto…':'tiene mecanismos para decidir entre todos en su proyecto. Como yo.','No, decide un grupo reducido':'está en proyectos donde decide un grupo reducido. Como yo.'})[l],
  retorno:l=>({'Sí, he visto resultados concretos':'ha visto resultados concretos de su trabajo. Yo también.','Algo, me lo han contado por encima':'solo sabe por encima qué pasó con sus datos. Yo también.','No, nunca me lo han contado':'nunca ha sabido qué pasó con sus datos. Yo tampoco.'})[l],
- lee:l=>({'Nunca':'nunca lee artículos científicos. Yo tampoco.','Alguna vez al año':'lee algún artículo científico al año. Yo también.','Cada mes':'lee artículos científicos cada mes. Yo también.','Cada semana':'lee artículos científicos cada semana. Yo también.'})[l],
+ seinforma:l=>({'Nunca':'nunca lee artículos científicos. Yo tampoco.','Alguna vez al año':'lee algún artículo científico al año. Yo también.','Cada mes':'lee artículos científicos cada mes. Yo también.','Cada semana':'lee artículos científicos cada semana. Yo también.'})[l],
  ia:l=>({'No, nunca':'nunca usa IA en su actividad. Yo tampoco.','Alguna vez':'usa IA alguna vez. Yo también.','Cada semana':'usa IA cada semana. Yo también.','A diario':'usa IA a diario. Yo también.'})[l],
  tecno:l=>({'Una gran ayuda':'ve la tecnología como una gran ayuda. Yo también.','Más barrera que ayuda':'ve la tecnología más como barrera que como ayuda. Yo también.','Una barrera':'ve la tecnología como una barrera. Yo también.'})[l],
  futuro:l=>({'Seguro que sí':'tiene claro que seguirá dentro de 5 años. Yo también.','Probablemente sí':'cree que seguirá dentro de 5 años. Yo también.','No lo sé':'no sabe si seguirá dentro de 5 años. Yo tampoco.','Probablemente no':'cree que lo dejará en 5 años. Yo también.','Seguro que no':'tiene claro que lo dejará. Yo también.'})[l],
@@ -946,7 +954,7 @@ function end(){
       <div class="nets"><a id="n-li" target="_blank" rel="noopener">LinkedIn</a><a id="n-x" target="_blank" rel="noopener">X</a><a id="n-bs" target="_blank" rel="noopener">Bluesky</a><a id="n-wa" target="_blank" rel="noopener">WhatsApp</a></div></div>
      <p class="note" id="sh">Compartir es opcional. La imagen muestra una de tus respuestas, nunca sueldo, edad ni género.</p></div></aside>`:'';
   stage.innerHTML=`<div class="q wide in"><h1>¡Gracias! Estos son tus resultados.</h1>
-  <p class="help">Así encajas entre las personas que hacen ciencia ciudadana en el mundo. Tu respuesta se ha enviado sin datos que te identifiquen directamente.</p>
+  <p class="help">Este es tu perfil entre las personas que hacen ciencia ciudadana en el mundo. Tu respuesta se ha enviado sin datos que te identifiquen directamente.</p>
   ${hl.length?`<p class="secttl" style="margin-top:24px">Lo que te hace distinto<span class="noprint"> · toca una frase para ponerla en tu tarjeta</span></p><div class="hl" style="margin-top:10px">${hl.map((h,j)=>`<button data-k="${j}" style="--c:${h.c}" aria-pressed="${j===0}"><b>${h.p} %</b><span>${esc(tu(h.t))}</span></button>`).join('')}</div>`:''}
   <div class="eg"><div class="cta noprint"><h2>¿Te ha gustado? Comparte esta encuesta</h2>
     <p>Cuantas más personas respondan, y más distintas, mejor será el retrato. Tú llegas a gente a la que nosotros no llegamos: tu proyecto, tu asociación, quien participó contigo y lo dejó.</p>
@@ -958,14 +966,14 @@ function end(){
   <p class="note" style="margin-top:28px">Basado en 1.247 respuestas hasta hoy (datos de ejemplo en este prototipo). Se irá actualizando: vuelve cuando quieras. El informe completo se publicará en abierto.</p>
   <div class="priv"><h2>Tu privacidad</h2>
    <p>Tu código de respuesta es</p><div class="code" id="rcode"></div>
-   <p>Guárdalo: si algún día quieres que eliminemos tu respuesta, escríbenos a ${TODO('email de contacto')} con este código. Sin él no podemos saber cuál es la tuya.</p>
-   <div class="split" style="margin-top:12px"><button class="ghost" id="ccode">Copiar código</button><button class="ghost" id="wipe">Borrar mis respuestas de este dispositivo</button><button class="ghost" id="again">Volver a empezar</button></div>
+   <p>Guárdalo: si algún día quieres que eliminemos tu respuesta, escríbenos a <a href="mailto:ethics@ibercivis.es">ethics@ibercivis.es</a> con este código. Sin él no podemos saber cuál es la tuya.</p>
+   <div class="split noprint" style="margin-top:12px"><button class="ghost" id="ccode">Copiar código</button><button class="ghost" id="wipe">Borrar mis respuestas de este dispositivo</button><button class="ghost" id="again">Volver a empezar</button></div>
    <p id="pmsg" aria-live="polite"></p></div></div>`;
   grow(stage);
   /* Índice de secciones y botones para compartir la encuesta (no el resultado) */
   $('.jump').innerHTML=[...document.querySelectorAll('.res .rs')].map(x=>`<button data-t="${x.id}" style="--c:${getComputedStyle(x).getPropertyValue('--c')}"><i></i>${esc(x.dataset.n)}</button>`).join('');
   document.querySelectorAll('.jump button').forEach(x=>x.onclick=()=>document.getElementById(x.dataset.t).scrollIntoView({behavior:'smooth',block:'start'}));
-  {const T='¿Haces o has hecho ciencia ciudadana? Cuéntalo en 11 minutos, de forma anónima, y mira cómo encajas con el resto del mundo.',u=encodeURIComponent(URL0),t=encodeURIComponent(T);
+  {const T='¿Haces o has hecho ciencia ciudadana? Cuéntalo en 11 minutos, de forma anónima, y mira cómo es tu perfil respecto al resto del mundo.',u=encodeURIComponent(URL0),t=encodeURIComponent(T);
    $('#s-wa').href=`https://wa.me/?text=${t}%20${u}`;$('#s-li').href=`https://www.linkedin.com/sharing/share-offsite/?url=${u}`;
    $('#s-x').href=`https://twitter.com/intent/tweet?text=${t}&url=${u}`;$('#s-bs').href=`https://bsky.app/intent/compose?text=${t}%20${u}`;
    $('#s-em').href=`mailto:?subject=${encodeURIComponent('El estado de la ciencia ciudadana en el mundo')}&body=${t}%0A%0A${u}`;

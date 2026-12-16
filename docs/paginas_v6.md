@@ -1,6 +1,6 @@
 # Páginas que acompañan a la encuesta — textos v6
 
-Borrador de la v6, 16/12/2026. Parte de la v5 (`historico/paginas_v5.md`). Texto completo de cada página, listo para pasarlo a HTML. Lo que falta por saber va marcado así: **[PENDIENTE: …]**.
+Borrador de la v6, 16/12/2026. Parte de la v5 (`historico/paginas_v5.md`) y recoge la revisión de Maite del 13–14/12/2026. Texto completo de cada página, listo para pasarlo a HTML. Lo que falta por saber va marcado así: **[PENDIENTE: …]**.
 
 ## Cómo se organizan
 
@@ -27,19 +27,19 @@ Borrador de la v6, 16/12/2026. Parte de la v5 (`historico/paginas_v5.md`). Texto
 
 ### El estado de la ciencia ciudadana en el mundo
 
-Millones de personas hacen ciencia ciudadana: cuentan aves, miden el aire de su barrio, clasifican galaxias, coordinan proyectos, programan las aplicaciones o deciden qué se financia. Sabemos bastante de algunos proyectos concretos y muy poco del conjunto.
+Millones de personas hacen ciencia ciudadana: cuentan aves, miden la calidad del aire de su barrio, clasifican galaxias, coordinan proyectos, programan las aplicaciones o deciden qué se financia. Sabemos bastante de algunos proyectos concretos y muy poco del conjunto.
 
-Esta encuesta quiere ser un retrato del sector hecho con las respuestas de quienes lo forman, repetido cada año y con los datos en abierto.
+Esta encuesta quiere ser un retrato del sector hecho con las respuestas de quienes lo configuran, repetido cada año y con los datos en abierto.
 
 ### Qué queremos saber
 
 1. **Quién hace ciencia ciudadana.** En qué papel, desde dónde y desde cuándo.
-2. **Cuánta ciencia hay dentro.** Si se leen artículos, si se conoce el método, quién firma las publicaciones.
-3. **Amor a la ciencia o ganas de cambiar las cosas.** Qué mueve a la gente y qué impacto le importa.
+2. **Cuánta ciencia hay dentro.** Cómo se informa la gente sobre investigación, si se conoce el método, quién firma las publicaciones.
+3. **Amor a la ciencia y ganas de cambiar las cosas.** Qué mueve a la gente y qué impacto le importa.
 4. **Gobernanza.** Si los proyectos nacen dentro o fuera de las instituciones, quién puede intervenir en las decisiones y a quién le importa.
 5. **Tecnología e inteligencia artificial.** Qué herramientas se usan y si ayudan o son una barrera.
-6. **Ética.** Qué aspectos importan y cuándo frenan.
-7. **Cuánto y cómo se cobra.** Quién trabaja en esto, en qué organizaciones, con qué sueldo y si le parece justo. Y quién lo hace sin cobrar.
+6. **Ética.** Qué aspectos importan, cuándo favorecen y cuándo frenan.
+7. **Cuánto y cómo se cobra.** Quién trabaja en esto, en qué organizaciones, con qué sueldo y si le parece justo. Y quién lo hace sin cobrar. Preguntamos por el dinero para saber si la ciencia ciudadana está al alcance de todo el mundo o solo de quien puede permitírsela.
 8. **Qué frena al sector** y cómo está de ánimo.
 
 ### Para quién es
@@ -48,14 +48,13 @@ Para cualquier persona adulta que haga o haya hecho ciencia ciudadana, en cualqu
 
 ### Qué recibes a cambio
 
-Al terminar cada sección ves cómo encajan tus respuestas con las del resto, y al final, tu retrato completo, que puedes descargar y compartir. Cuando cierre la encuesta, el informe y los datos estarán a disposición de todo el mundo.
+Al terminar cada sección ves tus respuestas en relación con las del resto, y al final, tu retrato completo, que puedes descargar y compartir. Cuando cierre la encuesta, el informe y los datos estarán a disposición de todo el mundo.
 
 ### Lo que esta encuesta puede decir y lo que no
 
 Queremos ser claros con sus límites:
 
-- **Describe a quienes responden, no a todo el sector.** No es una muestra aleatoria: llega a quien la recibe por nuestros canales y decide contestar. Por eso los resultados se publicarán siempre como «entre quienes han respondido».
-- **No puede decir cuánta gente hace ciencia ciudadana en un país**, ni qué parte cobra por ello.
+- **Describe a quienes responden, no a todo el sector.** No es una muestra aleatoria: llega a quien la recibe por nuestros canales y decide contestar. Por eso los resultados se publicarán siempre como «entre quienes han respondido», y por eso no puede decir cuánta gente hace ciencia ciudadana en un país ni qué parte cobra por ello.
 - **Solo compararemos países con suficientes respuestas:** los diez con más participación y nunca con menos de 30 respuestas.
 - **Es una primera edición.** Su valor crecerá al repetirla: lo que cambie de un año a otro dirá más que una sola foto.
 
@@ -73,7 +72,7 @@ Queremos ser claros con sus límites:
 La organiza la **Fundación Ibercivis**. **[PENDIENTE: equipo investigador, con nombres si quieren aparecer.]**
 Financiación: **[PENDIENTE: fuente de financiación.]**
 Aprobación ética: **[PENDIENTE: comité y referencia.]**
-Contacto: **[PENDIENTE: email.]**
+Contacto: info@ibercivis.es
 
 El cuestionario se ha preparado a partir de una revisión de la literatura científica sobre motivaciones, abandono, demografía y encuestas de sector. Puedes verla en [Metodología y bibliografía].
 
@@ -93,7 +92,7 @@ El cuestionario se ha preparado a partir de una revisión de la literatura cient
 
 ### Quién es responsable de tus datos
 
-Fundación Ibercivis · **[PENDIENTE: NIF, domicilio]** · **[PENDIENTE: email de contacto]**
+Fundación Ibercivis · NIF G99330094 · **[PENDIENTE: domicilio]** · info@ibercivis.es
 Delegado/a de protección de datos: **[PENDIENTE: contacto, o indicar que no es obligatorio designarlo]**.
 
 ### Para qué los usamos
@@ -133,9 +132,9 @@ Mientras respondes, tus respuestas se guardan en el almacenamiento de tu navegad
 
 ### Tus derechos
 
-- **Dejarlo cuando quieras.** Si cierras la página antes de enviar, no recibimos nada.
-- **Pedir que borremos tu respuesta.** Escríbenos con tu código de respuesta a **[PENDIENTE: email]**. Sin el código no podemos saber cuál es la tuya, porque no sabemos quién eres. Podemos borrarla hasta que se publiquen los datos anonimizados; a partir de ese momento ya no es posible localizarla en el conjunto publicado.
-- **Acceso, rectificación, limitación y portabilidad.** Puedes ejercerlos igual, con tu código. Sin código no podemos identificarte (artículo 11 del Reglamento), y por tanto no podemos atender la petición.
+- **Dejarlo cuando quieras.** Puedes abandonar o retirar tu consentimiento en cualquier momento, sin que eso afecte a lo ya tratado. Si cierras la página antes de enviar, no recibimos nada.
+- **Pedir que borremos tu respuesta.** Escríbenos con tu código de respuesta a ethics@ibercivis.es. Sin el código no podemos saber cuál es la tuya, porque no sabemos quién eres. Podemos borrarla hasta que se publiquen los datos anonimizados; a partir de ese momento ya no es posible localizarla en el conjunto publicado.
+- **Acceso, rectificación, limitación y portabilidad.** Puedes ejercerlos igual, con tu código, en ethics@ibercivis.es. Sin código no podemos identificarte (artículo 11 del Reglamento), y por tanto no podemos atender la petición.
 - **Reclamar.** Si crees que no hemos tratado bien tus datos, puedes reclamar ante la Agencia Española de Protección de Datos (www.aepd.es) o ante la autoridad de tu país.
 
 ### Edad
@@ -144,7 +143,7 @@ La encuesta es solo para mayores de 18 años. Si indicas que eres menor, no se g
 
 ### Los resúmenes de sección
 
-Para saber si los resúmenes «Así encajas en…» influyen en las respuestas, a un 15 % de las personas, elegidas al azar, no se les muestran. Todo el mundo ve su retrato final. Se registra a qué grupo pertenece cada respuesta.
+Para saber si los resúmenes que aparecen al terminar cada sección influyen en las respuestas, a un 15 % de las personas, elegidas al azar, no se les muestran. Todo el mundo ve su retrato final. Se registra a qué grupo pertenece cada respuesta.
 
 ### Aprobación ética
 
@@ -200,7 +199,7 @@ Las franjas se definen una sola vez en dólares internacionales, ajustados por p
 
 - **Tipo de estudio:** encuesta web, abierta y voluntaria, a personas adultas que hacen o han hecho ciencia ciudadana.
 - **Periodo:** 3 meses, con la fecha de cierre fijada de antemano.
-- **Duración:** unos 11 minutos; entre 37 y 40 preguntas con un solo papel; unas 5 más por cada papel adicional.
+- **Duración:** unos 11 minutos; entre 37 y 42 preguntas con un solo papel; entre 5 y 7 más por cada papel adicional.
 - **Idiomas:** **[PENDIENTE: lista; mínimo español, inglés, francés y portugués.]**
 - **Estructura:** un tronco común y un bloque por cada papel que se tenga, empezando por el principal.
 
@@ -210,7 +209,7 @@ Las franjas se definen una sola vez en dólares internacionales, ajustados por p
 | 2. Tu actividad | Temas, fases de la investigación, horas, publicaciones |
 | 3. Por qué lo haces | Motivaciones, cuáles pesan más, impacto que importa e impacto logrado |
 | 4. Gobernanza | Preferencia por proyectos de arriba abajo o de abajo arriba, quién interviene en las decisiones, cuánto importa |
-| 5. Según tu papel | Seis bloques: voluntariado, coordinación, investigación, tecnología, educación, gestión pública |
+| 5. Según tu papel | Seis bloques: voluntariado, coordinación, investigación, tecnología, educación, gestión pública o financiación |
 | 6. Tecnología, ética y datos | Herramientas, inteligencia artificial, aspectos éticos |
 | 7. Trabajo y dinero | Organización, sueldo o ingresos en franjas, si es justo, apoyo institucional |
 | 8. Para terminar | Barreras, futuro, satisfacción, perfil |
@@ -225,7 +224,7 @@ El cuestionario completo está en **[PENDIENTE: enlace a `cuestionario_v6.md` o 
 - **Motivación principal por elección**, además de la lista: se pide ordenar hasta tres. En Galaxy Zoo, la pregunta de elección reveló lo que las escalas no mostraban (Raddick et al., 2013).
 - **Motivaciones y barreras** proceden de un banco de ítems elaborado a partir de la literatura (2006–2026), con una opción por dimensión. Es un inventario, no una escala validada.
 - **Sueldo en franjas** ajustadas por paridad de poder adquisitivo, con recordatorio de anonimato y una pregunta de reserva más general para quien no quiere dar la franja. Quien menos gana es quien más rechaza estas preguntas (Jabkowski y Piekut, 2023).
-- **Demografía mínima y al final,** siguiendo las recomendaciones de Laptain et al. (2026).
+- **Demografía mínima y situada al final,** siguiendo las recomendaciones de Laptain et al. (2026).
 - **Grupo de control.** Un 15 % de las personas, al azar, no ve los resúmenes de sección. Sirve para comprobar si ver las respuestas de los demás cambia las propias.
 
 ### Plan de análisis
@@ -236,6 +235,7 @@ Registrado en OSF antes del lanzamiento: **[PENDIENTE: enlace.]**
 - Los titulares del sector se calculan con quienes participan ahora. Quienes lo han dejado se analizan aparte.
 - Comparación entre países: solo los diez con más respuestas y nunca con menos de 30.
 - Comparación del grupo de control con el resto.
+- Herramientas equivalentes se analizan juntas: por ejemplo, Natusfera con iNaturalist.
 
 ### Limitaciones
 
@@ -332,7 +332,7 @@ Sí. Hay una opción para ti en la primera pregunta.
 Si has aportado datos, tiempo o conocimiento a un proyecto de investigación sin que fuera tu trabajo como científico o científica, o si coordinas, investigas, programas, enseñas o financias proyectos así, la encuesta es para ti. Da igual cómo lo llames: ciencia participativa, ciencia comunitaria, monitoreo comunitario, voluntariado científico.
 
 **¿Por qué preguntáis por el sueldo y los ingresos?**
-Porque nadie sabe cuánto se paga por este trabajo, ni quién puede permitirse hacerlo sin cobrar. Son preguntas voluntarias, en franjas, y nunca se publica la respuesta de nadie. Los sueldos solo se comparan dentro de un país y cuando hay al menos 30 respuestas.
+Porque nadie sabe cuánto se paga por este trabajo, ni quién puede permitirse y quiere hacerlo sin cobrar. Queremos saber si la ciencia ciudadana está al alcance de todo el mundo. Son preguntas voluntarias, en franjas, y nunca se publica la respuesta de nadie. Los sueldos solo se comparan dentro de un país y cuando hay al menos 30 respuestas.
 
 **¿Por qué las franjas de sueldo son distintas en cada país?**
 Para que signifiquen lo mismo. Las franjas se ajustan al coste de la vida de cada país y se muestran en su moneda.
@@ -347,7 +347,7 @@ No. A una de cada siete personas, elegida al azar, no se le muestran, para compr
 Sí, con el botón «Atrás», hasta que envíes la encuesta.
 
 **¿Puedo borrar mi respuesta después de enviarla?**
-Sí. Al final recibes un código. Escríbenos con él y la borramos, siempre que los datos anonimizados no se hayan publicado todavía.
+Sí. Al final recibes un código. Escríbenos con él y la borramos, siempre que los datos, siempre anonimizados, no se hayan publicado todavía.
 
 **¿Puedo responder más de una vez?**
 Te pedimos que no. Si te equivocaste, escríbenos con tu código para borrar la primera.
@@ -359,10 +359,13 @@ Lo lee el equipo investigador y no se publica nunca.
 Todo el mundo. El informe y los datos anonimizados se publican en abierto.
 
 **¿Quién está detrás?**
-La Fundación Ibercivis. **[PENDIENTE: financiación y contacto.]**
+La Fundación Ibercivis (info@ibercivis.es). **[PENDIENTE: financiación.]**
+
+**¿Ha pasado por un comité de ética?**
+Sí. El estudio y el cuestionario han sido aprobados por **[PENDIENTE: comité de ética y referencia]**.
 
 **¿Hay premio o compensación?**
-No. A cambio recibes tu retrato y, más adelante, los resultados.
+No hay ningún premio ni compensación material. A cambio recibes tu retrato en el contexto mundial de la ciencia ciudadana y, más adelante, los resultados.
 
 **Soy menor de 18 años.**
 Esta edición es solo para personas adultas. Nos alegra que hagas ciencia ciudadana.
@@ -389,11 +392,11 @@ La encuesta solo vale lo que valgan las voces que recoja. Cuanto más variada se
 ### Textos para copiar
 
 **Corto, para redes**
-> ¿Haces o has hecho ciencia ciudadana? Cuéntalo en 11 minutos, de forma anónima, y mira cómo encajas con el resto del mundo. Los datos serán abiertos. **[enlace]** #CienciaCiudadana #CitSci
+> ¿Haces o has hecho ciencia ciudadana? Cuéntalo en 11 minutos, de forma anónima, y mira cómo es tu perfil respecto al resto del mundo. Los datos serán abiertos. **[enlace]** #CienciaCiudadana #CitSci
 
 **Para una lista de correo o un boletín**
 > **El estado de la ciencia ciudadana en el mundo**
-> La Fundación Ibercivis ha lanzado una encuesta mundial para conocer a quienes hacen ciencia ciudadana: en qué condiciones participan o trabajan, quién decide en los proyectos, qué herramientas usan y qué les frena. Es anónima, dura unos 11 minutos y está abierta hasta el **[fecha]**. Al terminar, cada persona ve cómo encajan sus respuestas con las del resto. Los resultados y los datos se publicarán en abierto.
+> La Fundación Ibercivis ha lanzado una encuesta mundial para conocer a quienes hacen ciencia ciudadana: en qué condiciones participan o trabajan, quién decide en los proyectos, qué herramientas usan y qué les frena. Es anónima, dura unos 11 minutos y está abierta hasta el **[fecha]**. Al terminar, cada persona ve sus respuestas en relación con las del resto. Los resultados y los datos se publicarán en abierto.
 > Puede responder cualquier persona adulta que participe o haya participado, en cualquier papel. **[enlace]**
 
 **Para tu voluntariado**
@@ -415,7 +418,7 @@ Ejemplo: `…/encuesta-ciencia-ciudadana/?canal=tu-asociacion` **[PENDIENTE: imp
 
 1. **No obligues a nadie.** Responder es voluntario, y así debe decirse.
 2. **No ofrezcas incentivos** por responder.
-3. **Avísanos** de dónde la has difundido: **[PENDIENTE: email]**. Te mandaremos los resultados en cuanto salgan.
+3. **Avísanos** de dónde la has difundido: info@ibercivis.es. Te mandaremos los resultados en cuanto salgan.
 
 ---
 
@@ -426,10 +429,10 @@ Ejemplo: `…/encuesta-ciencia-ciudadana/?canal=tu-asociacion` **[PENDIENTE: imp
 En cumplimiento del artículo 10 de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico:
 
 - **Titular:** Fundación Ibercivis
-- **NIF:** **[PENDIENTE]**
+- **NIF:** G99330094
 - **Domicilio:** **[PENDIENTE]**
 - **Inscripción:** **[PENDIENTE: registro de fundaciones y número]**
-- **Contacto:** **[PENDIENTE: email]**
+- **Contacto:** info@ibercivis.es
 
 ### Finalidad
 
@@ -478,8 +481,9 @@ La legislación española. **[PENDIENTE: revisar con asesoría jurídica.]**
 ## Pendiente para poder publicar estas páginas
 
 **De Ibercivis**
-- Email de contacto y, si lo hay, delegado/a de protección de datos.
-- NIF, domicilio e inscripción registral.
+- Delegado/a de protección de datos, si lo hay, y confirmar el buzón ethics@ibercivis.es.
+- Domicilio e inscripción registral.
+- Persona de contacto con nombre, para el consentimiento.
 - Comité de ética y referencia.
 - Financiación.
 - Servidor: proveedor y ubicación.
