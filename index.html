@@ -257,6 +257,7 @@ footer.more #more{display:inline-flex}
 .why .qm{flex:none;width:24px;height:24px;display:grid;place-items:center;border-radius:50%;background:var(--acc);color:#fff;font-size:14px}
 .why p{margin:10px 0 0;max-width:70ch}
 .ss .sd.pj{font-weight:700;margin-top:10px}
+.ss .sd.cond{font-size:16px;opacity:.8;margin-top:-10px}
 .search+#cl{margin-top:18px}
 #cl .chips+.chips{margin-top:18px}
 .cta{padding:28px;border-radius:18px;background:var(--ink);color:var(--bg);display:flex;flex-direction:column;justify-content:center}
@@ -663,8 +664,12 @@ function minorEnd(){
 }
 function secScreen(k){
   setSec(k);const o=SEC[k],ks=secKeys(),j=ks.indexOf(k),n=vis().filter(q=>q.sec===k).length;
+  /* Los bloques por papel son las únicas secciones condicionales: se dice por qué respuesta aparecen, con el texto de la opción elegida */
+  let cond='';
+  if(k.startsWith('b_')){const qr=Q.find(x=>x.id==='rol'),v=ROL[k.slice(2)],ix=qr.opts.findIndex(x=>x[0]===v),rl=tr((past(S.a)&&qr.pastOpts&&qr.pastOpts[ix])||v);
+    cond=`<p class="sd cond">${esc(tr(principal(k)?'Ves esta sección porque has elegido «{r}» como papel principal.':'Ves esta sección porque has marcado «{r}» entre tus otros papeles.',{r:rl}))}</p>`}
   stage.innerHTML=`<section class="ss"><svg class="art" viewBox="0 0 100 100" aria-hidden="true">${o.art}</svg><div class="si">
-   <p class="sn">${tr('Sección {a} de {b}',{a:j+1,b:ks.length})}</p><h1>${esc(tr(o.n))}</h1><p class="sd">${esc(tr(o.d))}</p>${o.proj?`<p class="sd pj">${tr(k.startsWith('b_')&&!principal(k)?(past(S.a)?'Piensa en el último proyecto en el que tuviste este papel.':'Piensa en el proyecto en el que tienes este papel. Si son varios, en el que más tiempo te ocupa.'):past(S.a)?'Piensa en el último proyecto en el que participaste. Si eran varios, en el que más tiempo te ocupaba.':'Piensa en tu proyecto principal: el que más tiempo te ocupa ahora.')}</p>`:''}
+   <p class="sn">${tr('Sección {a} de {b}',{a:j+1,b:ks.length})}</p><h1>${esc(tr(o.n))}</h1><p class="sd">${esc(tr(o.d))}</p>${cond}${o.proj?`<p class="sd pj">${tr(k.startsWith('b_')&&!principal(k)?(past(S.a)?'Piensa en el último proyecto en el que tuviste este papel.':'Piensa en el proyecto en el que tienes este papel. Si son varios, en el que más tiempo te ocupa.'):past(S.a)?'Piensa en el último proyecto en el que participaste. Si eran varios, en el que más tiempo te ocupaba.':'Piensa en tu proyecto principal: el que más tiempo te ocupa ahora.')}</p>`:''}
    <p class="sm">${tr(n>1?'{n} preguntas · menos de {m} min':'{n} pregunta · menos de {m} min',{n,m:Math.max(1,Math.ceil(n*17/60))})}</p>
    <div class="dots" aria-hidden="true">${ks.map((x,m)=>`<span class="${m<j?'done':m==j?'now':''}"></span>`).join('')}</div></div></section>`;
   setOk(j===0?'Empezar':'Continuar',true);hint.innerHTML=tr('Pulsa <kbd>Enter ↵</kbd>');

@@ -5,6 +5,8 @@
 s:{
  "10":"10",
  "Sobre ti":"About you",
+ "Ves esta sección porque has elegido «{r}» como papel principal.":"You are seeing this section because you chose “{r}” as your main role.",
+ "Ves esta sección porque has marcado «{r}» entre tus otros papeles.":"You are seeing this section because you ticked “{r}” among your other roles.",
  "Empezamos por lo básico: si participas ahora, qué haces, desde cuándo y desde dónde.":"We start with the basics: whether you take part now, what you do, since when and from where.",
  "Tu actividad":"Your activity",
  "Sobre qué trabajas, en qué parte de la investigación y cuánto tiempo le dedicas.":"What you work on, in which part of the research, and how much time you give it.",
