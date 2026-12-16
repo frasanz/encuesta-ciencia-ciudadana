@@ -2,7 +2,7 @@
 
 > **Nota:** la estructura de preguntas de este documento quedó sustituida por `cuestionario_v5.md` («El estado de la ciencia ciudadana en el mundo»), que reduce el peso de motivaciones y abandono. Siguen valiendo las secciones de consentimiento, páginas, datos abiertos, calendario y análisis de la literatura.
 
-Propuesta de trabajo, 13/12/2026. Nada de esto está implementado todavía: el prototipo y `cuestionario.md` siguen en la v4.
+Propuesta de trabajo, 13/12/2026. Nada de esto está implementado todavía: el prototipo y `cuestionario_v4.md` siguen en la v4.
 
 ## Qué he leído
 
@@ -200,7 +200,7 @@ Pendiente de Ibercivis: persona de contacto y DPD, comité de ética, ubicación
 
 ## Qué dice la literatura
 
-Se analizaron 20 artículos (lista en `bibliografia/README.md`) con DeepSeek V4 Pro: una extracción por artículo con citas literales y página, y una síntesis final. De 678 citas, 676 se comprobaron contra el texto de los PDF; las 2 que no aparecen se descartaron. La síntesis completa está en `bibliografia/sintesis_deepseek.md`.
+Se analizaron 20 artículos (lista en `../../bibliografia/README.md`) con DeepSeek V4 Pro: una extracción por artículo con citas literales y página, y una síntesis final. De 678 citas, 676 se comprobaron contra el texto de los PDF; las 2 que no aparecen se descartaron. La síntesis completa está en `../../bibliografia/sintesis_deepseek.md`.
 
 Lo que respalda: separar motivo de entrada, de continuidad y lo que se recibe; medir el abandono por estados; buscar a quien lo dejó; elegir una motivación principal (decisiva en Raddick 2013); aleatorizar las listas; «Prefiero no decirlo» y texto libre; demografía mínima, al final y separada; unos 10 minutos.
 
@@ -244,7 +244,7 @@ Queda por decidir la longitud: la v5 crece unas 3–6 preguntas. Si hay que mant
 - Tabla del Banco Mundial para las franjas de sueldo.
 - Traducciones y adaptación cultural de «voluntario/a».
 - Servidor para guardar respuestas y calcular las comparativas con datos reales.
-- Redactar la justificación de cada pregunta con las citas verificadas de `bibliografia/extracciones_verificadas.json`.
+- Redactar la justificación de cada pregunta con las citas verificadas de `../../bibliografia/extracciones_verificadas.json`.
 
 ## Referencias citadas
 

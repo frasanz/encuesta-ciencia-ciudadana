@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Genera las páginas HTML que acompañan a la encuesta a partir de paginas_v5.md.
+"""Genera las páginas HTML que acompañan a la encuesta a partir de docs/paginas_v6.md.
 Uso: python3 tools/paginas.py   (desde la raíz del repositorio)"""
 import re, html, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -65,7 +65,7 @@ def nav(cur):
     return '<nav class="sf" aria-label="Más información">' + ''.join(f'<a href="{f}.html"{cur_attr if f == cur else ""}>{t}</a>' for f, t in PAGES) + '</nav>'
 
 def main():
-    src = (ROOT / 'paginas_v5.md').read_text()
+    src = (ROOT / 'docs' / 'paginas_v6.md').read_text()
     parts = re.split(r'\n---\n', src)
     secs = [p.strip() for p in parts if re.match(r'^## \d+\. ', p.strip())]
     assert len(secs) == len(PAGES), len(secs)
@@ -82,7 +82,7 @@ def main():
 <link rel="stylesheet" href="paginas.css">
 </head>
 <body>
-<!-- Generado con tools/paginas.py a partir de paginas_v5.md: no editar a mano -->
+<!-- Generado con tools/paginas.py a partir de docs/paginas_v6.md: no editar a mano -->
 <header class="top"><a class="home" href="./">El estado de la ciencia ciudadana en el mundo</a><a class="go" href="./">Responder la encuesta</a></header>
 <main>
 <p class="kick">{short}</p>

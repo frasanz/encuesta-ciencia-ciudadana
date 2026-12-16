@@ -200,9 +200,9 @@ Las franjas se definen una sola vez en dólares internacionales, ajustados por p
 
 - **Tipo de estudio:** encuesta web, abierta y voluntaria, a personas adultas que hacen o han hecho ciencia ciudadana.
 - **Periodo:** 3 meses, con la fecha de cierre fijada de antemano.
-- **Duración:** unos 11 minutos; entre 37 y 40 preguntas según el papel y las respuestas.
+- **Duración:** unos 11 minutos; entre 37 y 40 preguntas con un solo papel; unas 5 más por cada papel adicional.
 - **Idiomas:** **[PENDIENTE: lista; mínimo español, inglés, francés y portugués.]**
-- **Estructura:** un tronco común y un bloque distinto según el papel principal.
+- **Estructura:** un tronco común y un bloque por cada papel que se tenga, empezando por el principal.
 
 | Sección | Contenido |
 |---|---|

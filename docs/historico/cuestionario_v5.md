@@ -4,8 +4,8 @@ Borrador, 13/12/2026. Implementado en el prototipo (index.html), todavía sin su
 
 **Qué es:** un retrato anual del sector: quién hace ciencia ciudadana, dónde es una profesión y dónde se hace por amor a la ciencia, cuánto se cobra, quién decide en los proyectos, con qué herramientas se trabaja, cuánta ciencia hay dentro y qué la frena.
 **Público:** cualquier persona adulta que haga **o haya hecho** ciencia ciudadana, en cualquier papel.
-**Estructura:** un tronco común para todo el mundo y **un bloque distinto según el papel principal** (pregunta 2). Ver «El flujo».
-**Duración:** 37–40 preguntas según el papel y los saltos · ≈ 11 min.
+**Estructura:** un tronco común para todo el mundo y **un bloque por cada papel que se tenga**: el principal (pregunta 2) y los otros (pregunta 3). Ver «El flujo».
+**Duración:** 37–40 preguntas con un solo papel (≈ 11 min); unas 5 más por cada papel adicional.
 **Anónima:** sin nombre, email ni IP. Todas las preguntas se pueden saltar y las sensibles tienen «Prefiero no decirlo».
 
 ## Los titulares que queremos poder publicar
@@ -31,7 +31,7 @@ Tres preguntas del principio deciden el recorrido. La situación es la primera p
 
 ```
 1. ¿Cuál es tu situación ahora?            → presente o pasado, y «qué te frena» o «por qué lo dejaste»
-2. ¿Cuál es tu papel principal?            → decide el BLOQUE de la sección 5
+2. ¿Cuál es tu papel principal?            → decide el primer BLOQUE de la sección 5; los otros papeles (pregunta 3) añaden el suyo
 4. ¿Te pagan por lo que haces?             → decide las preguntas de DINERO de la sección 7
 ```
 
@@ -76,7 +76,7 @@ Este cruce da el titular de la profesionalización: **qué parte de quienes coor
 ## Reglas generales
 
 - **Una pregunta por pantalla**, en 8 secciones con pantalla de entrada, más la de resultados. Al terminar cada sección, salvo la última, la pantalla «Así encajas en…» compara las respuestas con las del resto y añade un dato curioso. En el bloque por papel, la comparación es con las personas del mismo papel.
-- **Bloque por papel.** Lo decide el papel principal (pregunta 2). Quien elige «Prefiero describirlo» no ve ningún bloque. Los otros papeles (pregunta 3) no abren bloques adicionales.
+- **Bloque por papel.** Se ve el bloque del papel principal (pregunta 2) y, a continuación, el de cada uno de los otros papeles marcados (pregunta 3). Quien solo elige «Prefiero describirlo» no ve ningún bloque. En los bloques de papeles secundarios se pide pensar «en el proyecto en el que tienes este papel».
 - **Grupo de control.** Un 15 % de las personas, al azar, no ve las pantallas «Así encajas en…» y recibe igualmente el retrato final.
 - **Presente y pasado.** La pregunta 1 (*situacion*) fija el tiempo verbal de toda la encuesta; nadie ve los dos mezclados.
   - **Preguntas de experiencia** (papel, temas, fases, horas, quién decide, pago, herramientas, bloque por papel…): en presente para quien participa; en pasado para quien participó una vez, está en pausa o lo ha dejado, referidas a «cuando participabas» o «antes de la pausa».
@@ -112,8 +112,8 @@ Pantalla de información y consentimiento, con la información completa desplega
 | # | id | Pregunta | Ayuda | Tipo | Opciones |
 |---|---|---|---|---|---|
 | 1 | situacion | ¿Cuál es tu situación ahora en la ciencia ciudadana? | Piensa en el último año. Si ahora no participas, te preguntaremos por cuando participabas. | Una | Participo con regularidad · Participo de vez en cuando · Participé una sola vez · Estoy en una pausa y pienso volver · Lo he dejado | «Participé una sola vez», «pausa» y «Lo he dejado» activan el pasado. Permite comparar la continuidad con los estudios de población (West et al. 2021; Pateman et al. 2021) |
-| 2 | rol | ¿Cuál es tu papel principal en la ciencia ciudadana? *(pasado: ¿Cuál era…?)* | Si tienes varios, elige el que más tiempo te ocupa *(pasado: ocupaba)*. Según tu respuesta verás unas preguntas u otras. | Una | Coordino proyectos · Investigo · Participo como voluntario/a · Tecnología y desarrollo · Educación y divulgación · Gestión pública o financiación · Prefiero describirlo *(en pasado: Coordinaba, Investigaba, Participaba…)* |
-| 3 | otrosroles | ¿Tienes otros papeles en ciencia ciudadana? *(pasado: ¿Tenías…?)* | Además del principal. | Varias | Los mismos papeles menos el principal · Prefiero describirlo · Ninguno, solo el principal (excluyente) |
+| 2 | rol | ¿Cuál es tu papel principal en la ciencia ciudadana? *(pasado: ¿Cuál era…?)* | Si tienes varios, elige el que más tiempo te ocupa *(pasado: ocupaba)*. Los demás te los preguntamos a continuación. | Una | Coordino proyectos · Investigo · Participo como voluntario/a · Tecnología y desarrollo · Educación y divulgación · Gestión pública o financiación · Prefiero describirlo *(en pasado: Coordinaba, Investigaba, Participaba…)* |
+| 3 | otrosroles | ¿Tienes otros papeles en ciencia ciudadana? *(pasado: ¿Tenías…?)* | Además del principal. Por cada papel que marques verás unas 5 preguntas más sobre él. | Varias | Los mismos papeles menos el principal · Prefiero describirlo · Ninguno, solo el principal (excluyente) |
 | 4 | pago | ¿Te pagan por lo que haces en ciencia ciudadana? *(pasado: ¿Te pagaban por lo que hacías…?)* | Vale para cualquier papel. Si te pagan por tu trabajo y además participas en otros proyectos por tu cuenta, elige una de las dos primeras. | Una | 1 Sí, es mi trabajo principal · 2 Sí, es una parte de mi trabajo · 3 A veces: con becas, contratos puntuales o encargos · 4 No, lo hago en mi tiempo libre · 5 No, y además pongo dinero de mi bolsillo · Prefiero no decirlo *(en pasado: era, lo hacía, ponía)* |
 | 4b | porcentaje | ¿Qué parte de tu tiempo de trabajo dedicas a la ciencia ciudadana? *(pasado: dedicabas)* | Aproximadamente, en un año normal. | Deslizador 5–100 %, de 5 en 5, sin valor inicial | **Nueva.** Solo si en *pago* responde 2 («una parte de mi trabajo») o 3 («a veces»). Permite leer el sueldo total junto con el peso real de la ciencia ciudadana en ese trabajo |
 | 5 | anios | ¿Cuánto tiempo llevas haciendo ciencia ciudadana? *(pasado: ¿Cuánto tiempo estuviste…?)* | Aunque haya sido con pausas. | Una | Menos de 1 año · De 1 a 3 años · De 3 a 5 años · De 5 a 10 años · De 10 a 20 años · De 20 a 30 años · Más de 30 años |
@@ -165,7 +165,7 @@ No contrapone «equipo científico» y «participantes», porque una misma perso
 
 ## 5. Bloque según tu papel
 
-Cada persona ve solo el bloque de su papel principal. Todas las preguntas tienen versión en pasado para quien participó una vez, está en pausa o lo ha dejado.
+Cada persona ve el bloque de su papel principal y, después, el de cada uno de sus otros papeles. Todas las preguntas tienen versión en pasado para quien participó una vez, está en pausa o lo ha dejado.
 
 ### 5A. Participo como voluntario/a — «Tu experiencia como voluntario/a»
 
@@ -304,7 +304,7 @@ Una barra con los enlaces a las ocho páginas que acompañan a la encuesta (para
 | Tronco común, siempre | 31: situacion, rol, otrosroles, pago, anios, pais, temas, fases, horas, publica, motivos, impacto, logrado, prefiere, decide, influir, stack, ia, iaopina, tecno, etica, eticafreno, sueldo o ingresos, apoyo, frena o porque, futuro, feliz, cambiar, perfil, canal |
 | Tronco, según respuestas | porcentaje, motivo3, organizacion, justo, deberia, sueldo2 |
 | Bloque por papel | 6 voluntariado · 5 los demás · 0 «Prefiero describirlo» |
-| Total habitual | 37–39 voluntariado · 37–40 profesionales |
+| Total habitual | 37–39 voluntariado · 37–40 profesionales · unas 5 más por cada papel adicional |
 
 Son unos 11 minutos. Decisión tomada: no se recorta. El piloto medirá el tiempo real y cuánta gente abandona a mitad.
 
